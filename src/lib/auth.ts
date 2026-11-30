@@ -9,7 +9,7 @@ import crypto from "node:crypto";
 const COOKIE = "vrap_session";
 const SECRET = process.env.VRAP_SESSION_SECRET || "vrap-dev-secret-change-me";
 
-export type Role = "admin" | "reviewer" | "approver" | "vendor";
+export type Role = "admin" | "reviewer" | "approver" | "vendor" | "auditor";
 
 export interface SessionUser {
   id: number;
@@ -27,7 +27,7 @@ export async function setSession(userId: number) {
   const payload = JSON.stringify({ uid: userId, t: Date.now() });
   const token = Buffer.from(payload).toString("base64url") + "." + sign(payload);
   const jar = await cookies();
-  jar.set(COOKIE, token, { httpOnly: true, sameSite: "lax", path: "/", maxAge: 60 * 60 * 24 * 7 });
+  jar.set(COOKIE, token, { httpOnly: true, secure: process.env.NODE_ENV === "production", sameSite: "lax", path: "/", maxAge: 60 * 60 * 24 * 7 });
 }
 
 export async function clearSession() {
@@ -47,9 +47,12 @@ export async function getSessionUser(): Promise<SessionUser | null> {
   } catch {
     return null;
   }
-  if (sign(payload) !== sig) return null;
+  const expected = Buffer.from(sign(payload), "hex");
+  const supplied = Buffer.from(sig, "hex");
+  if (expected.length !== supplied.length || !crypto.timingSafeEqual(expected, supplied)) return null;
   try {
-    const { uid } = JSON.parse(payload) as { uid: number };
+    const { uid, t } = JSON.parse(payload) as { uid: number; t: number };
+    if (!Number.isSafeInteger(uid) || !Number.isFinite(t) || t > Date.now() || Date.now() - t > 7 * 24 * 60 * 60 * 1000) return null;
     const user = await db.query.users.findFirst({ where: eq(users.id, uid) });
     if (!user) return null;
     return {

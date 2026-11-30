@@ -1,6 +1,7 @@
 /* VRAP demo seed - fictional vendors only. Safe to re-run: it wipes all tables. */
 import "dotenv/config";
 import { db, pool } from "./index";
+import { hashPassword } from "../lib/password";
 import {
   actions,
   answers,
@@ -41,9 +42,10 @@ async function main() {
   const [admin, reviewer, approver] = await db
     .insert(users)
     .values([
-      { name: "Sofia Raman", email: "sofia.raman@demo.vrap", role: "admin" },
-      { name: "Priya Nair", email: "priya.nair@demo.vrap", role: "reviewer" },
-      { name: "Arjun Rao", email: "arjun.rao@demo.vrap", role: "approver" },
+      { name: "Dhanraj Rana", email: "dhanraj.rana@demo.vrap", passwordHash: hashPassword("admin123"), role: "admin" },
+      { name: "Raj Jadav", email: "raj.jadav@demo.vrap", passwordHash: hashPassword("reviewer123"), role: "reviewer" },
+      { name: "Chaitanya Nagre", email: "chaitanya.nagre@demo.vrap", passwordHash: hashPassword("approver123"), role: "approver" },
+      { name: "Elena Rossi", email: "elena.rossi@demo.vrap", passwordHash: hashPassword("auditor123"), role: "auditor" },
     ])
     .returning();
 
@@ -212,7 +214,7 @@ async function main() {
 
   const [mayaRep] = await db
     .insert(users)
-    .values([{ name: "Maya Chen (Nimbus)", email: "maya.vendor@demo.vrap", role: "vendor", vendorId: nimbus.id }])
+    .values([{ name: "Jenil Dalal (Nimbus)", email: "jenil.dalal@demo.vrap", passwordHash: hashPassword("vendor123"), role: "vendor", vendorId: nimbus.id }])
     .returning();
 
   /* ------------------------- service dependencies -------------------------- */

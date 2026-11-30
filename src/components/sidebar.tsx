@@ -18,14 +18,14 @@ import {
 import { cn, ROLE_LABELS } from "@/lib/utils";
 
 const NAV = [
-  { href: "/", label: "Dashboard", icon: SquaresFour, roles: ["admin", "reviewer", "approver", "vendor"] },
-  { href: "/vendors", label: "Vendors", icon: Buildings, roles: ["admin", "reviewer", "approver", "vendor"] },
-  { href: "/assessments", label: "Assessments", icon: ClipboardText, roles: ["admin", "reviewer", "approver", "vendor"] },
-  { href: "/services", label: "Services", icon: Graph, roles: ["admin", "reviewer", "approver"] },
-  { href: "/actions", label: "Actions", icon: ListChecks, roles: ["admin", "reviewer", "approver", "vendor"] },
-  { href: "/exceptions", label: "Exceptions", icon: Scales, roles: ["admin", "reviewer", "approver"] },
-  { href: "/reports", label: "Reports", icon: ChartBar, roles: ["admin", "reviewer", "approver"] },
-  { href: "/roadmap", label: "Status", icon: FlagBanner, roles: ["admin", "reviewer", "approver", "vendor"] },
+  { href: "/", label: "Dashboard", icon: SquaresFour, roles: ["admin", "reviewer", "approver", "vendor", "auditor"] },
+  { href: "/vendors", label: "Vendors", icon: Buildings, roles: ["admin", "reviewer", "approver", "vendor", "auditor"] },
+  { href: "/assessments", label: "Assessments", icon: ClipboardText, roles: ["admin", "reviewer", "approver", "vendor", "auditor"] },
+  { href: "/services", label: "Services", icon: Graph, roles: ["admin", "reviewer", "approver", "auditor"] },
+  { href: "/actions", label: "Actions", icon: ListChecks, roles: ["admin", "reviewer", "approver", "vendor", "auditor"] },
+  { href: "/exceptions", label: "Exceptions", icon: Scales, roles: ["admin", "reviewer", "approver", "auditor"] },
+  { href: "/reports", label: "Reports", icon: ChartBar, roles: ["admin", "reviewer", "approver", "auditor"] },
+  { href: "/roadmap", label: "Status", icon: FlagBanner, roles: ["admin", "reviewer", "approver", "vendor", "auditor"] },
 ];
 
 export function Sidebar({
@@ -38,10 +38,6 @@ export function Sidebar({
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
   const items = NAV.filter((n) => n.roles.includes(user.role));
-
-  useEffect(() => {
-    setMobileOpen(false);
-  }, [pathname]);
 
   useEffect(() => {
     if (mobileOpen) {
@@ -201,6 +197,7 @@ export function Sidebar({
               >
                 <Link
                   href={item.href}
+                  onClick={() => setMobileOpen(false)}
                   aria-current={active ? "page" : undefined}
                   className={cn(
                     "title-2 flex items-center gap-3 rounded-xl px-4 py-3 transition-colors duration-300",

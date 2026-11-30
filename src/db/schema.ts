@@ -16,7 +16,8 @@ export const users = pgTable("users", {
   id: serial("id").primaryKey(),
   name: text("name").notNull(),
   email: text("email").notNull().unique(),
-  // admin | reviewer | approver | vendor
+  passwordHash: text("password_hash"),
+  // admin | reviewer | approver | vendor | auditor
   role: text("role").notNull().default("reviewer"),
   // for vendor representatives: which vendor they belong to
   vendorId: integer("vendor_id"),

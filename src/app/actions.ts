@@ -19,6 +19,7 @@ import { and, desc, eq } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { can, clearSession, getSessionUser, setSession } from "@/lib/auth";
+import { verifyPassword } from "@/lib/password";
 
 /* -------------------------------- helpers --------------------------------- */
 
@@ -40,6 +41,7 @@ async function audit(
 async function mustUser() {
   const u = await getSessionUser();
   if (!u) throw new Error("Not signed in");
+  if (u.role === "auditor") throw new Error("Auditor access is read-only");
   return u;
 }
 
@@ -59,12 +61,12 @@ function dateOrNull(v: string): Date | null {
 /* --------------------------------- auth ----------------------------------- */
 
 export async function loginAction(formData: FormData) {
-  const userId = intOrNull(str(formData, "userId"));
-  if (!userId) redirect("/login?error=1");
-  const user = await db.query.users.findFirst({ where: eq(users.id, userId) });
-  if (!user) redirect("/login?error=1");
+  const email = str(formData, "email").toLowerCase();
+  const password = String(formData.get("password") ?? "");
+  const user = email ? await db.query.users.findFirst({ where: eq(users.email, email) }) : null;
+  if (!user || !verifyPassword(password, user.passwordHash)) redirect("/login?error=invalid");
   await setSession(user.id);
-  await audit("user", user.id, "Sign in", `${user.name} signed in (demo login).`, user.id);
+  await audit("user", user.id, "Sign in", `${user.name} signed in with credentials.`, user.id);
   redirect("/");
 }
 

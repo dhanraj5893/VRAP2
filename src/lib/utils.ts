@@ -113,4 +113,5 @@ export const ROLE_LABELS: Record<string, string> = {
   reviewer: "Reviewer",
   approver: "Approver",
   vendor: "Vendor representative",
+  auditor: "Auditor (read-only)",
 };

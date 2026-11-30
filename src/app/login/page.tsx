@@ -1,6 +1,5 @@
-import { db } from "@/db";
-import { users } from "@/db/schema";
-import { getSessionUser, setSession, clearSession } from "@/lib/auth";
+import { getSessionUser } from "@/lib/auth";
+import { loginAction } from "@/app/actions";
 import { redirect } from "next/navigation";
 import {
   ShieldCheck,
@@ -10,7 +9,6 @@ import {
   Scales,
   ArrowsClockwise,
 } from "@phosphor-icons/react/dist/ssr";
-import { ROLE_LABELS } from "@/lib/utils";
 import { Reveal, TaglineReveal } from "@/components/motion";
 
 export const dynamic = "force-dynamic";
@@ -84,21 +82,10 @@ const FAQS = [
   },
 ];
 
-export default async function LoginPage() {
+export default async function LoginPage({ searchParams }: { searchParams: Promise<{ error?: string }> }) {
   const existing = await getSessionUser();
   if (existing) redirect("/");
-
-  const allUsers = await db.select().from(users);
-
-  async function login(formData: FormData) {
-    "use server";
-    const uid = parseInt(String(formData.get("userId") ?? ""), 10);
-    if (Number.isFinite(uid)) {
-      await clearSession();
-      await setSession(uid);
-    }
-    redirect("/");
-  }
+  const { error } = await searchParams;
 
   return (
     <div className="min-h-screen bg-[#000000] text-zinc-100">
@@ -171,49 +158,32 @@ export default async function LoginPage() {
             <div id="signin-panel" className="card p-6 sm:p-8">
               <h2 className="heading-5 text-zinc-100">Sign in to workspace</h2>
               <p className="body-6 mt-2 text-zinc-400">
-                Pick a seeded demonstration persona to explore the role based workflow.
+                Enter your assigned user ID (email) and password to continue.
               </p>
 
-              <form action={login} className="mt-6 space-y-3">
-                {allUsers.map((u) => (
-                  <label
-                    key={u.id}
-                    className="group flex cursor-pointer items-center gap-3 rounded-xl border border-white/8 bg-[#1f1f1f] px-4 py-3 transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-teal-400/40 hover:bg-[#272727] has-checked:border-teal-400/60 has-checked:bg-[#272727]"
-                  >
-                    <input
-                      type="radio"
-                      name="userId"
-                      value={u.id}
-                      defaultChecked={u.role === "admin"}
-                      className="h-4 w-4 accent-teal-400"
-                    />
-                    <div className="caption-3 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#313131] text-zinc-100">
-                      {u.name
-                        .split(" ")
-                        .map((p) => p[0])
-                        .slice(0, 2)
-                        .join("")}
-                    </div>
-                    <div className="min-w-0 flex-1">
-                      <div className="body-5 truncate text-zinc-100">{u.name}</div>
-                      <div className="caption-5 text-zinc-400">{ROLE_LABELS[u.role] ?? u.role}</div>
-                    </div>
-                    <ArrowRight
-                      size={16}
-                      weight="bold"
-                      className="shrink-0 text-zinc-500 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1 group-has-checked:text-teal-300"
-                    />
-                  </label>
-                ))}
-
-                <button type="submit" className="btn btn-primary button-md mt-4 w-full">
-                  Continue to workspace
+              {error === "invalid" && (
+                <p role="alert" className="mt-4 rounded-lg border border-rose-400/30 bg-rose-400/10 px-3 py-2 text-sm text-rose-200">
+                  Sign-in failed. Check your user ID and password, then try again.
+                </p>
+              )}
+              <form action={loginAction} className="mt-6 space-y-4">
+                <label className="block">
+                  <span className="caption-4 mb-2 block text-zinc-300">User ID / email</span>
+                  <input name="email" type="email" autoComplete="username" required className="input w-full" placeholder="name@example.com" />
+                </label>
+                <label className="block">
+                  <span className="caption-4 mb-2 block text-zinc-300">Password</span>
+                  <input name="password" type="password" autoComplete="current-password" required className="input w-full" placeholder="Enter your password" />
+                </label>
+                <button type="submit" className="btn btn-primary button-md mt-2 w-full">
+                  Sign in
                   <ArrowRight size={16} weight="bold" />
                 </button>
+                <p className="caption-5 text-zinc-500">Use the demonstration credentials in the project README.</p>
               </form>
 
               <p className="caption-5 mt-6 text-zinc-500">
-                Roles included: administrator, reviewer, approver, and vendor representative.
+                Roles included: administrator, reviewer, approver, vendor representative, and read-only auditor.
               </p>
             </div>
           </div>

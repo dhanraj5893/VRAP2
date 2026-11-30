@@ -21,14 +21,6 @@ export function Reveal({
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    const prefersReduced =
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (prefersReduced) {
-      setVisible(true);
-      return;
-    }
-
     const el = ref.current;
     if (!el) return;
 
@@ -75,19 +67,9 @@ export function TaglineReveal({
 }) {
   const containerRef = useRef<HTMLParagraphElement>(null);
   const [activeCount, setActiveCount] = useState(0);
-  const [reducedMotion, setReducedMotion] = useState(false);
   const words = text.split(/\s+/).filter(Boolean);
 
   useEffect(() => {
-    const prefersReduced =
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (prefersReduced) {
-      setReducedMotion(true);
-      setActiveCount(words.length);
-      return;
-    }
-
     let rafId = 0;
 
     const updateProgress = () => {
@@ -137,12 +119,12 @@ export function TaglineReveal({
   return (
     <p ref={containerRef} className={cn("heading-3 max-w-[680px]", className)}>
       {words.map((word, idx) => {
-        const isLit = reducedMotion || idx < activeCount;
+        const isLit = idx < activeCount;
         return (
           <span
             key={`${word}-${idx}`}
             className={cn(
-              "inline-block transition-opacity duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
+              "inline-block transition-opacity duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none motion-reduce:opacity-100",
               isLit ? "text-zinc-50 opacity-100" : "text-zinc-50 opacity-30",
             )}
           >
