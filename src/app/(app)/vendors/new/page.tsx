@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowLeft, Info } from "lucide-react";
+import { ArrowLeft, Info } from "@phosphor-icons/react/dist/ssr";
 import { requireUser } from "@/lib/auth";
 import { db } from "@/db";
 import { businessServices } from "@/db/schema";
@@ -48,17 +48,17 @@ export default async function NewVendorPage() {
   const services = await db.select().from(businessServices).orderBy(asc(businessServices.name));
 
   return (
-    <div className="mx-auto max-w-4xl space-y-5">
-      <Link href="/vendors" className="inline-flex items-center gap-1.5 text-[12px] text-zinc-500 hover:text-zinc-300">
-        <ArrowLeft className="h-3.5 w-3.5" /> Back to register
+    <div className="mx-auto max-w-4xl space-y-6">
+      <Link href="/vendors" className="caption-4 inline-flex items-center gap-1.5 text-zinc-400 transition-colors hover:text-zinc-100">
+        <ArrowLeft size={14} weight="bold" /> Back to register
       </Link>
 
       <header>
-        <div className="text-[11px] font-medium uppercase tracking-[0.18em] text-teal-400/90">Module 1 · Intake</div>
-        <h1 className="font-display mt-1 text-2xl font-bold tracking-tight text-zinc-50">Vendor intake &amp; classification</h1>
-        <p className="mt-1 text-[13px] text-zinc-500">
+        <div className="caption-4 uppercase tracking-widest text-teal-400">Module 1 · Intake</div>
+        <h1 className="heading-4 hero-text-gradient mt-2">Vendor intake &amp; classification</h1>
+        <p className="caption-2 mt-1 text-zinc-400">
           Register the supplier, record exposure factors and map the business services that depend on them.
-          These inputs drive the explainable inherent-exposure score.
+          These inputs drive the explainable inherent exposure score.
         </p>
       </header>
 
@@ -122,8 +122,8 @@ export default async function NewVendorPage() {
             <FactorSelect name="systemAccess" label="System access / integration" weight={INHERENT_WEIGHTS.systemAccess} defaultValue={3} help="Depth of access: none → data feed → API integration → privileged admin." />
             <FactorSelect name="geographicExposure" label="Geographic exposure" weight={INHERENT_WEIGHTS.geographicExposure} defaultValue={2} help="Jurisdictional, concentration and third-country transfer considerations." />
           </div>
-          <div className="mt-3 flex items-start gap-2 rounded-lg border border-white/6 bg-white/2 px-3 py-2.5 text-[11.5px] leading-relaxed text-zinc-500">
-            <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-teal-400" strokeWidth={1.8} />
+          <div className="mt-3 flex items-start gap-2 rounded-lg border border-white/8 bg-[#1f1f1f] px-3 py-2.5 caption-5 text-zinc-400">
+            <Info size={16} weight="duotone" className="mt-0.5 shrink-0 text-teal-400" />
             Dependency / concentration (15%) is derived automatically from the service mapping below:
             a primary provider with high concentration scores highest. Nothing is hidden.
           </div>
@@ -133,7 +133,7 @@ export default async function NewVendorPage() {
           <SectionTitle title="Business service mapping" hint="Which of our services depend on this vendor, and how heavily?" />
           <div className="space-y-2.5">
             {services.map((s) => (
-              <div key={s.id} className="grid grid-cols-[1fr_150px_120px] items-center gap-3 rounded-lg border border-white/6 bg-white/2 px-3.5 py-2.5">
+              <div key={s.id} className="grid grid-cols-1 items-center gap-3 rounded-lg border border-white/8 bg-[#1f1f1f] px-3.5 py-2.5 sm:grid-cols-[1fr_150px_120px]">
                 <label className="flex items-center gap-2.5 text-[13px] text-zinc-200">
                   <input type="checkbox" name="serviceIds" value={s.id} className="accent-teal-400" />
                   <span>

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Network, ShieldAlert } from "lucide-react";
+import { Graph, ShieldWarning } from "@phosphor-icons/react/dist/ssr";
 import { requireUser } from "@/lib/auth";
 import { redirect } from "next/navigation";
 import { listServicesWithDeps } from "@/lib/data";
@@ -21,12 +21,12 @@ export default async function ServicesPage() {
   const rows = await listServicesWithDeps();
 
   return (
-    <div className="mx-auto max-w-6xl space-y-6">
+    <div className="space-y-6">
       <header>
-        <div className="text-[11px] font-medium uppercase tracking-[0.18em] text-teal-400/90">Dependency map</div>
-        <h1 className="font-display mt-1 text-2xl font-bold tracking-tight text-zinc-50">Business services &amp; vendor dependencies</h1>
-        <p className="mt-1 text-[13px] text-zinc-500">
-          Vendor risk is prioritised by the services that depend on each supplier — concentration points are surfaced, not buried.
+        <div className="caption-4 uppercase tracking-widest text-teal-400">Dependency map</div>
+        <h1 className="heading-4 hero-text-gradient mt-2">Business services &amp; vendor dependencies</h1>
+        <p className="caption-2 mt-1 text-zinc-400">
+          Vendor risk is prioritised by the services that depend on each supplier so concentration points stay visible.
         </p>
       </header>
 
@@ -39,8 +39,8 @@ export default async function ServicesPage() {
               <div className="flex items-start justify-between gap-3">
                 <div>
                   <div className="flex items-center gap-2">
-                    <Network className="h-4 w-4 text-teal-400" strokeWidth={1.8} />
-                    <h3 className="font-display text-[15px] font-semibold text-zinc-100">{service.name}</h3>
+                    <Graph size={16} weight="duotone" className="text-teal-400" />
+                    <h3 className="title-3 font-semibold text-zinc-100">{service.name}</h3>
                   </div>
                   <p className="mt-1 text-[12px] leading-snug text-zinc-500">{service.description}</p>
                 </div>
@@ -63,16 +63,16 @@ export default async function ServicesPage() {
                           {d.vs.dependencyLevel}{d.vs.concentration != null ? ` · ~${d.vs.concentration}%` : ""}
                         </span>
                         {d.vs.concentration != null && d.vs.concentration >= 75 && (
-                          <ShieldAlert className="h-3.5 w-3.5 text-amber-300" strokeWidth={1.8} />
+                          <ShieldWarning size={14} weight="duotone" className="text-amber-300" />
                         )}
                       </li>
                     ))}
                   </ul>
                 )}
                 {singlePoint && (
-                  <p className="mt-2.5 flex items-start gap-1.5 rounded-lg border border-amber-400/15 bg-amber-400/5 px-2.5 py-1.5 text-[11px] leading-snug text-amber-200/90">
-                    <ShieldAlert className="mt-px h-3.5 w-3.5 shrink-0" />
-                    Single-point dependency on a {service.criticality} service — consider a documented exit or fallback plan.
+                  <p className="caption-5 mt-3 flex items-start gap-2 rounded-lg border border-amber-400/20 bg-[#1f1f1f] px-3 py-2 text-amber-200">
+                    <ShieldWarning size={15} weight="duotone" className="mt-px shrink-0 text-amber-300" />
+                    Single point dependency on a {service.criticality} service. Consider a documented exit or fallback plan.
                   </p>
                 )}
                 {totalConc > 100 && deps.length > 1 && (

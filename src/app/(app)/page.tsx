@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { ArrowRight, CalendarClock, AlertTriangle, Flame } from "lucide-react";
+import { ArrowRight, CalendarBlank, Warning, Fire } from "@phosphor-icons/react/dist/ssr";
 import { requireUser } from "@/lib/auth";
 import { listVendorSummaries, listEvidenceWithVendors } from "@/lib/data";
 import { db } from "@/db";
@@ -8,6 +8,7 @@ import { actions, assessments, auditEvents } from "@/db/schema";
 import { desc, eq } from "drizzle-orm";
 import { Card, SectionTitle, KpiCard, TierBadge, VendorStatusPill, EmptyState, EvidencePill } from "@/components/ui";
 import { TierDistributionChart, EvidenceDonut } from "@/components/charts";
+import { Reveal } from "@/components/motion";
 import { TIER_META } from "@/lib/scoring";
 import { cn, daysFromNow, effectiveEvidenceStatus, fmtDate } from "@/lib/utils";
 
@@ -68,16 +69,16 @@ export default async function DashboardPage() {
   const resilienceAtRisk = summaries.filter((s) => s.resilience.status === "at_risk");
 
   return (
-    <div className="mx-auto max-w-6xl space-y-6">
-      <header className="flex items-end justify-between">
+    <div className="space-y-8">
+      <header className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <div className="text-[11px] font-medium uppercase tracking-[0.18em] text-teal-400/90">Portfolio overview</div>
-          <h1 className="font-display mt-1 text-3xl font-bold tracking-tight text-zinc-50">Third-party risk dashboard</h1>
-          <p className="mt-1 text-[13px] text-zinc-500">
-            {fmtDate(new Date())} · single-organisation workspace · demonstration data
+          <div className="caption-4 uppercase tracking-widest text-teal-400">Portfolio overview</div>
+          <h1 className="heading-4 hero-text-gradient mt-2">Third party risk dashboard</h1>
+          <p className="caption-2 mt-1 text-zinc-400">
+            {fmtDate(new Date())} · single organisation workspace · demonstration data
           </p>
         </div>
-        <Link href="/vendors/new" className="btn btn-primary">New vendor intake</Link>
+        <Link href="/vendors/new" className="btn btn-primary button-sm">New vendor intake</Link>
       </header>
 
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-6">
@@ -123,15 +124,15 @@ export default async function DashboardPage() {
             <ul className="space-y-2.5">
               {resilienceAtRisk.slice(0, 5).map((s) => (
                 <li key={s.vendor.id}>
-                  <Link href={`/vendors/${s.vendor.id}#resilience`} className="group flex items-center gap-3 rounded-lg border border-white/6 bg-white/2 px-3 py-2.5 transition-colors hover:border-rose-400/25">
-                    <Flame className="h-4 w-4 shrink-0 text-rose-400" strokeWidth={1.8} />
+                  <Link href={`/vendors/${s.vendor.id}#resilience`} className="group flex items-center gap-3 rounded-lg border border-white/8 bg-[#1f1f1f] px-3 py-2.5 transition-colors duration-300 hover:border-rose-400/35 hover:bg-[#272727]">
+                    <Fire size={16} weight="duotone" className="shrink-0 text-rose-400" />
                     <div className="min-w-0 flex-1">
-                      <div className="truncate text-[13px] font-medium text-zinc-100">{s.vendor.name}</div>
-                      <div className="text-[11px] text-zinc-500">
+                      <div className="body-5 truncate text-zinc-100">{s.vendor.name}</div>
+                      <div className="caption-5 text-zinc-500">
                         Readiness <span className="font-mono">{s.resilience.score ?? "—"}</span>/100
                       </div>
                     </div>
-                    <ArrowRight className="h-3.5 w-3.5 text-zinc-600 transition-transform group-hover:translate-x-0.5" />
+                    <ArrowRight size={14} weight="bold" className="text-zinc-500 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-0.5" />
                   </Link>
                 </li>
               ))}
@@ -173,12 +174,12 @@ export default async function DashboardPage() {
                       <td className="px-5 py-3">
                         {s.vendor.nextReassessmentAt ? (
                           <span className={cn("flex items-center gap-1.5 text-[12px]", due != null && due <= 30 ? "text-amber-300" : "text-zinc-400")}>
-                            <CalendarClock className="h-3.5 w-3.5" strokeWidth={1.8} />
+                            <CalendarBlank size={14} weight="regular" />
                             {fmtDate(s.vendor.nextReassessmentAt)}
-                            {due != null && due <= 30 && <span className="font-mono text-[10px]">({due}d)</span>}
+                            {due != null && due <= 30 && <span className="caption-5 font-mono">({due}d)</span>}
                           </span>
                         ) : (
-                          <span className="text-[12px] text-zinc-600">Not scheduled</span>
+                          <span className="caption-5 text-zinc-600">Not scheduled</span>
                         )}
                       </td>
                     </tr>
@@ -194,13 +195,13 @@ export default async function DashboardPage() {
           {recent.length === 0 ? (
             <EmptyState title="No activity yet" />
           ) : (
-            <ol className="relative space-y-4 border-l border-white/8 pl-5">
+            <ol className="relative space-y-4 border-l border-white/10 pl-5">
               {recent.map((e) => (
                 <li key={e.id} className="relative">
-                  <span className="absolute -left-[26px] top-1 h-2.5 w-2.5 rounded-full border-2 border-[#10161d] bg-teal-400" />
-                  <div className="text-[12px] font-medium text-zinc-200">{e.action}</div>
-                  <div className="mt-0.5 line-clamp-2 text-[11px] leading-snug text-zinc-500">{e.detail}</div>
-                  <div className="mt-1 text-[10px] uppercase tracking-wider text-zinc-600">
+                  <span className="absolute -left-[25px] top-1 h-2.5 w-2.5 rounded-full border-2 border-[#181818] bg-teal-400" />
+                  <div className="caption-4 text-zinc-200">{e.action}</div>
+                  <div className="caption-5 mt-0.5 line-clamp-2 text-zinc-400">{e.detail}</div>
+                  <div className="caption-5 mt-1 uppercase tracking-wider text-zinc-600">
                     {e.actorName} · {fmtDate(e.createdAt)}
                   </div>
                 </li>
@@ -211,30 +212,32 @@ export default async function DashboardPage() {
       </div>
 
       {attentionEvidence.length > 0 && (
-        <Card className="border-amber-400/15">
-          <SectionTitle
-            title="Evidence needing attention"
-            hint="Expired or unverified items reduce assessment confidence — they do not auto-fail a control"
-            right={<AlertTriangle className="h-4 w-4 text-amber-300" strokeWidth={1.8} />}
-          />
-          <div className="grid gap-2 md:grid-cols-2 lg:grid-cols-3">
-            {attentionEvidence.slice(0, 6).map(({ ev, vendorName }) => (
-              <Link
-                key={ev.id}
-                href={`/vendors/${ev.vendorId}#evidence`}
-                className="rounded-lg border border-white/6 bg-white/2 px-3.5 py-3 transition-colors hover:border-amber-400/25"
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <span className="truncate text-[12.5px] font-medium text-zinc-100">{ev.title}</span>
-                  <EvidencePill status={effectiveEvidenceStatus(ev.status, ev.validUntil)} />
-                </div>
-                <div className="mt-1 text-[11px] text-zinc-500">
-                  {vendorName} · valid until {fmtDate(ev.validUntil)}
-                </div>
-              </Link>
-            ))}
-          </div>
-        </Card>
+        <Reveal>
+          <Card className="border-amber-400/20">
+            <SectionTitle
+              title="Evidence needing attention"
+              hint="Expired or unverified items reduce assessment confidence without automatically failing a control"
+              right={<Warning size={18} weight="duotone" className="text-amber-300" />}
+            />
+            <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
+              {attentionEvidence.slice(0, 6).map(({ ev, vendorName }) => (
+                <Link
+                  key={ev.id}
+                  href={`/vendors/${ev.vendorId}#evidence`}
+                  className="rounded-lg border border-white/8 bg-[#1f1f1f] px-4 py-3 transition-colors duration-300 hover:border-amber-400/35 hover:bg-[#272727]"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="body-5 truncate text-zinc-100">{ev.title}</span>
+                    <EvidencePill status={effectiveEvidenceStatus(ev.status, ev.validUntil)} />
+                  </div>
+                  <div className="caption-5 mt-1 text-zinc-400">
+                    {vendorName} · valid until {fmtDate(ev.validUntil)}
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </Card>
+        </Reveal>
       )}
     </div>
   );

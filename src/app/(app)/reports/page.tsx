@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { FileBarChart, TrendingUp, AlertTriangle, Shield, Activity, ChevronRight } from "lucide-react";
+import { ChartBar as FileBarChart, TrendUp as TrendingUp, Warning as AlertTriangle, Shield, Pulse as Activity, CaretRight as ChevronRight } from "@phosphor-icons/react/dist/ssr";
 import { requireUser } from "@/lib/auth";
 import { listVendorSummaries } from "@/lib/data";
 import { db } from "@/db";
@@ -53,11 +53,11 @@ export default async function ReportsPage() {
     <div className="mx-auto max-w-6xl space-y-6">
       {/* Header */}
       <header>
-        <div className="text-[11px] font-medium uppercase tracking-[0.18em] text-teal-400/90">
-          Reporting &amp; Analytics
+        <div className="caption-4 uppercase tracking-widest text-teal-400">
+          Reporting &amp; analytics
         </div>
-        <h1 className="font-display mt-1 text-2xl font-bold tracking-tight text-zinc-50">
-          Portfolio Risk Summary
+        <h1 className="heading-4 hero-text-gradient mt-2">
+          Portfolio risk summary
         </h1>
         <p className="mt-1 text-[13px] text-zinc-500">
           Organisation-wide risk posture across {totalVendors} vendors — click a vendor to open its

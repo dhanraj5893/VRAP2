@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import { Printer } from "lucide-react";
+import { Printer } from "@phosphor-icons/react";
 
 /** Select that auto-submits its parent form on change (used for status inline edits). */
 export function AutoSubmitSelect({
@@ -21,7 +21,7 @@ export function AutoSubmitSelect({
       ref={ref}
       name={name}
       defaultValue={defaultValue}
-      className={className ?? "select !w-auto !py-1 !text-[11px]"}
+      className={className ?? "select !w-auto !py-1.5 caption-4"}
       onChange={() => ref.current?.form?.requestSubmit()}
     >
       {options.map((o) => (
@@ -37,10 +37,10 @@ export function PrintButton() {
   return (
     <button
       onClick={() => window.print()}
-      className="btn btn-ghost flex items-center gap-1.5"
+      className="btn btn-ghost button-sm"
       title="Print or save as PDF"
     >
-      <Printer className="h-3.5 w-3.5" strokeWidth={1.8} />
+      <Printer size={16} weight="regular" />
       Print / Export PDF
     </button>
   );

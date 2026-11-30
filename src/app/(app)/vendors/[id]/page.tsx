@@ -1,9 +1,9 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import {
-  ArrowLeft, ArrowUpRight, CalendarClock, FileText, Mail, RefreshCcw,
-  ShieldAlert, User,
-} from "lucide-react";
+  ArrowLeft, ArrowUpRight, CalendarBlank as CalendarClock, FileText, Envelope as Mail, ArrowsClockwise as RefreshCcw,
+  ShieldWarning as ShieldAlert, User,
+} from "@phosphor-icons/react/dist/ssr";
 import { requireUser } from "@/lib/auth";
 import { getVendorBundle } from "@/lib/data";
 import { db } from "@/db";

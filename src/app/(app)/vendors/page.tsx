@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Plus, Search } from "lucide-react";
+import { Plus, MagnifyingGlass } from "@phosphor-icons/react/dist/ssr";
 import { requireUser } from "@/lib/auth";
 import { listVendorSummaries } from "@/lib/data";
 import { Card, TierBadge, VendorStatusPill, EmptyState } from "@/components/ui";
@@ -32,16 +32,18 @@ export default async function VendorsPage({
   const canIntake = user.role === "admin" || user.role === "reviewer";
 
   return (
-    <div className="mx-auto max-w-6xl space-y-5">
-      <header className="flex items-end justify-between">
+    <div className="space-y-6">
+      <header className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <div className="text-[11px] font-medium uppercase tracking-[0.18em] text-teal-400/90">Inventory</div>
-          <h1 className="font-display mt-1 text-2xl font-bold tracking-tight text-zinc-50">Vendor register</h1>
-          <p className="mt-1 text-[13px] text-zinc-500">{summaries.length} vendor{summaries.length === 1 ? "" : "s"} · linked to business services and assessments</p>
+          <div className="caption-4 uppercase tracking-widest text-teal-400">Inventory</div>
+          <h1 className="heading-4 hero-text-gradient mt-2">Vendor register</h1>
+          <p className="caption-2 mt-1 text-zinc-400">
+            {summaries.length} vendor{summaries.length === 1 ? "" : "s"} · linked to business services and assessments
+          </p>
         </div>
         {canIntake && (
-          <Link href="/vendors/new" className="btn btn-primary">
-            <Plus className="h-4 w-4" strokeWidth={2} /> New vendor
+          <Link href="/vendors/new" className="btn btn-primary button-sm">
+            <Plus size={16} weight="bold" /> New vendor
           </Link>
         )}
       </header>
@@ -49,8 +51,8 @@ export default async function VendorsPage({
       {user.role !== "vendor" && (
         <form method="GET" className="flex flex-wrap items-center gap-2">
           <div className="relative">
-            <Search className="absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-zinc-500" strokeWidth={1.8} />
-            <input name="q" defaultValue={sp.q ?? ""} placeholder="Search name or category…" className="input !w-64 !pl-8" />
+            <MagnifyingGlass size={14} weight="bold" className="absolute left-3 top-1/2 -translate-y-1/2 text-zinc-500" />
+            <input name="q" defaultValue={sp.q ?? ""} placeholder="Search name or category…" className="input !w-64 !pl-9" />
           </div>
           <select name="tier" defaultValue={sp.tier ?? ""} className="select !w-auto">
             <option value="">All tiers</option>

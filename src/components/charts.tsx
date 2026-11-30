@@ -13,21 +13,21 @@ import {
 } from "recharts";
 
 const tooltipStyle = {
-  backgroundColor: "#10161d",
+  backgroundColor: "#181818",
   border: "1px solid rgba(255,255,255,0.12)",
   borderRadius: 8,
   fontSize: 12,
-  color: "#e2e8f0",
+  color: "#f4f4f5",
 };
 
 export function TierDistributionChart({ data }: { data: { name: string; value: number; fill: string }[] }) {
   return (
     <ResponsiveContainer width="100%" height={190}>
       <BarChart data={data} margin={{ top: 8, right: 8, left: -22, bottom: 0 }}>
-        <XAxis dataKey="name" tick={{ fill: "#64748b", fontSize: 11 }} axisLine={false} tickLine={false} />
-        <YAxis allowDecimals={false} tick={{ fill: "#64748b", fontSize: 11 }} axisLine={false} tickLine={false} />
+        <XAxis dataKey="name" tick={{ fill: "#a1a1aa", fontSize: 12 }} axisLine={false} tickLine={false} />
+        <YAxis allowDecimals={false} tick={{ fill: "#a1a1aa", fontSize: 12 }} axisLine={false} tickLine={false} />
         <Tooltip contentStyle={tooltipStyle} cursor={{ fill: "rgba(255,255,255,0.04)" }} />
-        <Bar dataKey="value" radius={[5, 5, 0, 0]} name="Vendors">
+        <Bar dataKey="value" radius={[6, 6, 0, 0]} name="Vendors">
           {data.map((d, i) => (
             <Cell key={i} fill={d.fill} />
           ))}
@@ -52,8 +52,8 @@ export function EvidenceDonut({ data }: { data: { name: string; value: number; f
         </PieChart>
       </ResponsiveContainer>
       <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
-        <span className="font-mono text-xl font-semibold text-zinc-100">{total}</span>
-        <span className="text-[10px] uppercase tracking-wider text-zinc-500">evidence items</span>
+        <span className="title-1 font-mono font-semibold text-zinc-100">{total}</span>
+        <span className="caption-5 uppercase tracking-wider text-zinc-500">evidence items</span>
       </div>
     </div>
   );

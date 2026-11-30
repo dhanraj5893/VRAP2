@@ -1,4 +1,4 @@
-import { CheckCircle2, CircleDashed, FlaskConical, Lock } from "lucide-react";
+import { CheckCircle, CircleDashed, Flask, Lock } from "@phosphor-icons/react/dist/ssr";
 import { requireUser } from "@/lib/auth";
 import { Card, Pill, SectionTitle } from "@/components/ui";
 import { cn } from "@/lib/utils";
@@ -82,8 +82,8 @@ const MODULES: { name: string; detail: string; status: Status; demo: string }[] 
   },
 ];
 
-const statusMeta: Record<Status, { label: string; cls: string; icon: typeof CheckCircle2 }> = {
-  done: { label: "Working in prototype", cls: "border-emerald-400/30 bg-emerald-400/10 text-emerald-300", icon: CheckCircle2 },
+const statusMeta: Record<Status, { label: string; cls: string; icon: typeof CheckCircle }> = {
+  done: { label: "Working in prototype", cls: "border-emerald-400/30 bg-emerald-400/10 text-emerald-300", icon: CheckCircle },
   progress: { label: "In progress", cls: "border-amber-400/30 bg-amber-400/10 text-amber-300", icon: CircleDashed },
   planned: { label: "Planned extension", cls: "border-zinc-500/40 bg-zinc-500/10 text-zinc-400", icon: Lock },
 };
@@ -95,26 +95,25 @@ export default async function RoadmapPage() {
   return (
     <div className="mx-auto max-w-5xl space-y-6">
       <header>
-        <div className="text-[11px] font-medium uppercase tracking-[0.18em] text-teal-400/90">Mid-semester review</div>
-        <h1 className="font-display mt-1 text-2xl font-bold tracking-tight text-zinc-50">Implementation status</h1>
-        <p className="mt-1 max-w-2xl text-[13px] leading-relaxed text-zinc-500">
+        <div className="caption-4 uppercase tracking-widest text-teal-400">Implementation review</div>
+        <h1 className="heading-4 hero-text-gradient mt-2">Implementation status</h1>
+        <p className="caption-2 mt-1 max-w-2xl text-zinc-400">
           Requirements and design are established; the prototype core is operational and being evaluated.
-          {done} of {MODULES.length} tracked modules are working in this build — roughly the first half of the project plan,
-          with user evaluation and reporting ahead.
+          {done} of {MODULES.length} tracked modules are working in this build.
         </p>
       </header>
 
-      <div className="grid grid-cols-3 gap-3">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
         {(["done", "progress", "planned"] as Status[]).map((s) => {
           const meta = statusMeta[s];
           const n = MODULES.filter((m) => m.status === s).length;
           return (
             <div key={s} className="card p-4">
-              <div className="flex items-center gap-2 text-[11px] font-medium uppercase tracking-wider text-zinc-500">
-                <meta.icon className="h-3.5 w-3.5" strokeWidth={1.8} />
+              <div className="caption-4 flex items-center gap-2 uppercase tracking-wider text-zinc-400">
+                <meta.icon size={15} weight="duotone" />
                 {meta.label}
               </div>
-              <div className="mt-2 font-mono text-2xl font-semibold text-zinc-100">{n}</div>
+              <div className="heading-5 mt-2 font-mono text-zinc-100">{n}</div>
             </div>
           );
         })}
@@ -159,9 +158,9 @@ export default async function RoadmapPage() {
             </ul>
           </div>
         </div>
-        <p className="mt-4 flex items-start gap-2 border-t border-white/6 pt-3 text-[11.5px] leading-relaxed text-zinc-500">
-          <FlaskConical className="mt-0.5 h-4 w-4 shrink-0 text-teal-400" strokeWidth={1.8} />
-          Evaluation proceeds only after faculty-guide and any required institutional approvals, using fictional vendor data.
+        <p className="caption-5 mt-4 flex items-start gap-2 border-t border-white/8 pt-3 text-zinc-400">
+          <Flask size={16} weight="duotone" className="mt-0.5 shrink-0 text-teal-400" />
+          Evaluation proceeds only after faculty guide and any required institutional approvals, using fictional vendor data.
         </p>
       </Card>
     </div>

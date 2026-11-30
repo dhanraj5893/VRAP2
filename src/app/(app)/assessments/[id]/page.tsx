@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
-import { ArrowLeft, ArrowRight, BadgeCheck, CalendarClock, CircleCheck, Send, ShieldQuestion } from "lucide-react";
+import {
+  ArrowLeft, ArrowRight, SealCheck as BadgeCheck, CalendarBlank as CalendarClock, CheckCircle as CircleCheck, PaperPlaneTilt as Send, ShieldWarning as ShieldQuestion,
+} from "@phosphor-icons/react/dist/ssr";
 import { requireUser } from "@/lib/auth";
 import { can } from "@/lib/auth";
 import { getAssessmentBundle } from "@/lib/data";

@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
-import { ArrowLeft, Shield, FileText, AlertTriangle, CheckCircle2, XCircle, Clock, Building2, Calendar, User, Mail, Globe, Activity, TrendingUp, TrendingDown, Minus } from "lucide-react";
+import {
+  ArrowLeft, Shield, FileText, Warning as AlertTriangle, CheckCircle as CheckCircle2, XCircle, Clock, Buildings as Building2, CalendarBlank as Calendar, User, Envelope as Mail, Globe,
+} from "@phosphor-icons/react/dist/ssr";
 import { requireUser } from "@/lib/auth";
 import { getVendorBundle, getAssessmentBundle } from "@/lib/data";
 import { PrintButton } from "@/components/client-bits";

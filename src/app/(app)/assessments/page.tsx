@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
 import { requireUser } from "@/lib/auth";
 import { db } from "@/db";
 import { assessments, vendors } from "@/db/schema";
@@ -29,11 +29,11 @@ export default async function AssessmentsPage() {
   ];
 
   return (
-    <div className="mx-auto max-w-6xl space-y-6">
+    <div className="space-y-6">
       <header>
-        <div className="text-[11px] font-medium uppercase tracking-[0.18em] text-teal-400/90">Workflow</div>
-        <h1 className="font-display mt-1 text-2xl font-bold tracking-tight text-zinc-50">Assessments</h1>
-        <p className="mt-1 text-[13px] text-zinc-500">
+        <div className="caption-4 uppercase tracking-widest text-teal-400">Workflow</div>
+        <h1 className="heading-4 hero-text-gradient mt-2">Assessments</h1>
+        <p className="caption-2 mt-1 text-zinc-400">
           Versioned questionnaire lifecycle: issued → responses → review → human decision → monitoring.
         </p>
       </header>
@@ -71,7 +71,7 @@ export default async function AssessmentsPage() {
                       </div>
                       {a.decidedAt && <div className="text-zinc-600">decided {fmtDate(a.decidedAt)}</div>}
                     </div>
-                    <ArrowUpRight className="h-4 w-4 shrink-0 text-zinc-600 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-teal-300" />
+                    <ArrowUpRight size={16} weight="bold" className="shrink-0 text-zinc-500 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-teal-300" />
                   </Link>
                 );
               })}

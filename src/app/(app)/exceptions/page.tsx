@@ -4,7 +4,7 @@ import { redirect } from "next/navigation";
 import { listExceptionsWithVendors } from "@/lib/data";
 import { decideExceptionAction } from "@/app/actions";
 import { Card, Pill } from "@/components/ui";
-import { Check, X } from "lucide-react";
+import { Check, X } from "@phosphor-icons/react/dist/ssr";
 import { cn, daysFromNow, fmtDate } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
@@ -18,10 +18,10 @@ export default async function ExceptionsPage() {
   return (
     <div className="mx-auto max-w-5xl space-y-6">
       <header>
-        <div className="text-[11px] font-medium uppercase tracking-[0.18em] text-teal-400/90">Risk acceptance</div>
-        <h1 className="font-display mt-1 text-2xl font-bold tracking-tight text-zinc-50">Exceptions register</h1>
-        <p className="mt-1 text-[13px] text-zinc-500">
-          Time-boxed risk acceptances with compensating controls. Expired exceptions must be renewed or retired — never silent.
+        <div className="caption-4 uppercase tracking-widest text-teal-400">Risk acceptance</div>
+        <h1 className="heading-4 hero-text-gradient mt-2">Exceptions register</h1>
+        <p className="caption-2 mt-1 text-zinc-400">
+          Time boxed risk acceptances with compensating controls. Expired exceptions must be renewed or retired.
         </p>
       </header>
 
@@ -64,12 +64,12 @@ export default async function ExceptionsPage() {
                     <form action={decideExceptionAction}>
                       <input type="hidden" name="id" value={ex.id} />
                       <input type="hidden" name="status" value="active" />
-                      <button className="btn btn-ghost !text-emerald-300 hover:!border-emerald-400/40"><Check className="h-3.5 w-3.5" />Activate</button>
+                      <button className="btn btn-ghost button-sm !text-emerald-300 hover:!border-emerald-400/40"><Check size={14} weight="bold" />Activate</button>
                     </form>
                     <form action={decideExceptionAction}>
                       <input type="hidden" name="id" value={ex.id} />
                       <input type="hidden" name="status" value="retired" />
-                      <button className="btn btn-danger"><X className="h-3.5 w-3.5" />Decline</button>
+                      <button className="btn btn-danger button-sm"><X size={14} weight="bold" />Decline</button>
                     </form>
                   </div>
                 )}

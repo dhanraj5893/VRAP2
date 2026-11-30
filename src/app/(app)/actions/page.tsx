@@ -28,11 +28,11 @@ export default async function ActionsPage({
   const openFindings = findingRows.filter((r) => !["closed", "mitigated"].includes(r.finding.status));
 
   return (
-    <div className="mx-auto max-w-6xl space-y-6">
+    <div className="space-y-6">
       <header>
-        <div className="text-[11px] font-medium uppercase tracking-[0.18em] text-teal-400/90">Follow-up</div>
-        <h1 className="font-display mt-1 text-2xl font-bold tracking-tight text-zinc-50">Findings &amp; remediation actions</h1>
-        <p className="mt-1 text-[13px] text-zinc-500">
+        <div className="caption-4 uppercase tracking-widest text-teal-400">Follow up</div>
+        <h1 className="heading-4 hero-text-gradient mt-2">Findings &amp; remediation actions</h1>
+        <p className="caption-2 mt-1 text-zinc-400">
           {openActions.length} open actions ({overdue.length} overdue) · {openFindings.length} open findings
         </p>
       </header>
