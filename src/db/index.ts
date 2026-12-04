@@ -31,13 +31,17 @@ const globalForDb = globalThis as typeof globalThis & {
 
 let db: PgDb;
 
+const isBuildPhase = process.env.NEXT_PHASE === "phase-production-build";
+
 if (usePglite) {
   if (!globalForDb.__arenaPgliteDb) {
-    // In serverless (Vercel), /tmp is writable and persists across warm
-    // invocations on the same container; locally, persist to ./.pglite-data.
-    const dataDir = isServerless
-      ? "/tmp/.pglite-data"
-      : process.env.PGLITE_DATA_DIR ?? `${process.cwd()}/.pglite-data`;
+    // In serverless (Vercel) or during Next.js build-time page data collection,
+    // use in-memory PGlite so parallel workers/lambdas never contend on a
+    // filesystem lockfile. Locally at runtime, persist to ./.pglite-data.
+    const dataDir =
+      isServerless || isBuildPhase
+        ? undefined
+        : process.env.PGLITE_DATA_DIR ?? `${process.cwd()}/.pglite-data`;
     const client = new PGlite(dataDir ? { dataDir } : {});
     const pgliteDb = drizzlePglite(client, { schema }) as unknown as PgDb;
     globalForDb.__arenaPgliteDb = pgliteDb;

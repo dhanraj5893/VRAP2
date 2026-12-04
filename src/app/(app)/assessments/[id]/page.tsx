@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { ArrowLeft, ArrowRight, BadgeCheck, CalendarClock, CircleCheck, Send, ShieldQuestion } from "lucide-react";
-import { requireUser } from "@/lib/auth";
-import { can } from "@/lib/auth";
+import { requireUser, can } from "@/lib/auth";
+import { isServerlessDemo } from "@/db";
 import { getAssessmentBundle } from "@/lib/data";
 import {
   decideAssessmentAction, sendForDecisionAction, submitAssessmentAction,
@@ -23,7 +23,10 @@ export default async function AssessmentDetailPage({ params }: { params: Promise
   if (!Number.isFinite(assessmentId)) notFound();
 
   const bundle = await getAssessmentBundle(assessmentId);
-  if (!bundle) notFound();
+  if (!bundle) {
+    if (isServerlessDemo) redirect("/assessments");
+    notFound();
+  }
   const { assessment, vendor, domains, evidence, resilienceScore, scores, reviewer, decider, trail, deps } = bundle;
 
   // Vendor reps only see their own vendor's assessment

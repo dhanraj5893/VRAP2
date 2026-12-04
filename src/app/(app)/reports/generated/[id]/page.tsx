@@ -1,5 +1,6 @@
 import { notFound, redirect } from "next/navigation";
 import { requireUser } from "@/lib/auth";
+import { isServerlessDemo } from "@/db";
 import { getAuditReport } from "@/lib/data";
 import { PrintButton } from "@/components/client-bits";
 import { Card, SectionTitle, Pill } from "@/components/ui";
@@ -16,7 +17,10 @@ export default async function GeneratedReportPage({ params }: { params: Promise<
   const { id } = await params;
   const numId = Number(id);
   const report = await getAuditReport(numId);
-  if (!report) notFound();
+  if (!report) {
+    if (isServerlessDemo) redirect("/reports/generated");
+    notFound();
+  }
 
   const snap = (() => {
     try { return JSON.parse(report.snapshot); } catch { return {}; }
