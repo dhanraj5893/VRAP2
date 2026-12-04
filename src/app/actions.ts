@@ -67,14 +67,16 @@ async function syncVendorCompliance(vendorId: number) {
   if (!vendor) return;
   const stds = await db.select().from(standards).where(eq(standards.active, true));
   const existing = await db.select().from(vendorCompliance).where(eq(vendorCompliance.vendorId, vendorId));
-  for (const s of stds) {
-    if (existing.some((e) => e.standardId === s.id)) continue;
-    const applicable = isStandardApplicable(s.applicability, vendor);
-    await db.insert(vendorCompliance).values({
+  const existingIds = new Set(existing.map((e) => e.standardId));
+  const toInsert = stds
+    .filter((s) => !existingIds.has(s.id))
+    .map((s) => ({
       vendorId,
       standardId: s.id,
-      status: applicable ? "not_assessed" : "na",
-    }).onConflictDoNothing();
+      status: isStandardApplicable(s.applicability, vendor) ? "not_assessed" : "na",
+    }));
+  if (toInsert.length > 0) {
+    await db.insert(vendorCompliance).values(toInsert).onConflictDoNothing();
   }
 }
 
