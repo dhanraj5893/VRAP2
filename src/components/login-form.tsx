@@ -36,8 +36,8 @@ export function LoginForm({ loginAction }: { loginAction: (formData: FormData) =
               onClick={() => pickPersona(p)}
               className={`rounded-lg border px-2.5 py-1.5 text-[11.5px] font-medium transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                 selected === p.label
-                  ? "border-white/30 bg-white/12 text-white"
-                  : "border-white/10 bg-[#1f1f1f] text-zinc-400 hover:border-white/20 hover:text-zinc-200"
+                  ? "border-blue-300/40 bg-blue-400/20 text-blue-50"
+                  : "border-blue-200/15 bg-blue-950/35 text-slate-300 hover:border-blue-200/30 hover:text-white"
               }`}
             >
               {p.label}

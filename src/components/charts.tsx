@@ -13,11 +13,11 @@ import {
 } from "recharts";
 
 const tooltipStyle = {
-  backgroundColor: "#181818",
-  border: "1px solid rgba(255,255,255,0.12)",
+  backgroundColor: "rgba(12, 23, 44, 0.9)",
+  border: "1px solid rgba(147, 197, 253, 0.2)",
   borderRadius: 10,
   fontSize: 12,
-  color: "#e2e8f0",
+  color: "#f1f5f9",
 };
 
 export function TierDistributionChart({ data }: { data: { name: string; value: number; fill: string }[] }) {

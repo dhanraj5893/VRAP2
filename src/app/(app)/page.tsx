@@ -115,7 +115,7 @@ export default async function DashboardPage() {
           <div className="text-[11px] font-medium uppercase tracking-[0.18em] text-zinc-500">
             Portfolio command center · {fmtDate(new Date())}
           </div>
-          <h1 className="font-display mt-2 bg-gradient-to-r from-white to-[#9B9B9B] bg-clip-text text-3xl font-semibold leading-[1.1] tracking-tight text-transparent sm:text-4xl">
+          <h1 className="font-display mt-2 bg-gradient-to-r from-white via-blue-100 to-blue-300 bg-clip-text text-3xl font-semibold leading-[1.1] tracking-tight text-transparent sm:text-4xl">
             Welcome back, {firstName}.
           </h1>
           <p className="mt-2 max-w-[680px] text-[13.5px] leading-relaxed text-zinc-400">
@@ -274,12 +274,12 @@ export default async function DashboardPage() {
                   className="mb-0"
                 />
               </div>
-              <div className="grid gap-px bg-white/[0.06] sm:grid-cols-2">
+              <div className="grid gap-px bg-blue-200/10 sm:grid-cols-2">
                 {attentionEvidence.slice(0, 6).map(({ ev, vendorName }) => (
                   <Link
                     key={ev.id}
                     href={`/vendors/${ev.vendorId}#evidence`}
-                    className="bg-[#181818] px-5 py-3.5 transition-colors duration-300 hover:bg-[#1f1f1f]"
+                    className="bg-[#0a1529]/80 px-5 py-3.5 transition-colors duration-300 hover:bg-[#10203d]/85"
                   >
                     <div className="flex items-center justify-between gap-2">
                       <span className="truncate text-[12.5px] font-medium text-zinc-100">{ev.title}</span>
@@ -332,7 +332,7 @@ export default async function DashboardPage() {
                 <ul className="space-y-2">
                   {resilienceAtRisk.slice(0, 5).map((s) => (
                     <li key={s.vendor.id}>
-                      <Link href={`/vendors/${s.vendor.id}#resilience`} className="group flex items-center gap-3 rounded-xl border border-white/8 bg-[#1f1f1f] px-3.5 py-2.5 transition-colors duration-300 hover:border-white/20">
+                      <Link href={`/vendors/${s.vendor.id}#resilience`} className="group flex items-center gap-3 rounded-xl border border-blue-200/12 bg-blue-950/35 px-3.5 py-2.5 transition-colors duration-300 hover:border-blue-200/25 hover:bg-blue-900/40">
                         <Flame className="h-4 w-4 shrink-0 text-rose-400/80" strokeWidth={1.8} />
                         <div className="min-w-0 flex-1">
                           <div className="truncate text-[13px] font-medium text-zinc-100">{s.vendor.name}</div>
@@ -357,10 +357,10 @@ export default async function DashboardPage() {
               {recent.length === 0 ? (
                 <EmptyState title="No activity yet" />
               ) : (
-                <ol className="relative space-y-4 border-l border-white/10 pl-5">
+                <ol className="relative space-y-4 border-l border-blue-200/15 pl-5">
                   {recent.map((e) => (
                     <li key={e.id} className="relative">
-                      <span className="absolute -left-[25px] top-1.5 h-2 w-2 rounded-full border-2 border-[#181818] bg-zinc-400" />
+                      <span className="absolute -left-[25px] top-1.5 h-2 w-2 rounded-full border-2 border-[#0c172c] bg-blue-300/80" />
                       <div className="text-[12px] font-medium text-zinc-200">{e.action}</div>
                       <div className="mt-0.5 line-clamp-2 text-[11px] leading-snug text-zinc-500">{e.detail}</div>
                       <div className="mt-1 text-[10px] uppercase tracking-wider text-zinc-600">

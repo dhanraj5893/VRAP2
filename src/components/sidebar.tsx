@@ -195,18 +195,18 @@ export function Sidebar({
 
           {/* User + Mobile toggle */}
           <div className="flex items-center gap-2.5">
-            <div className="hidden items-center gap-2.5 rounded-xl border border-white/8 bg-[#1f1f1f] py-1 pl-2 pr-1.5 sm:flex">
-              <div className="flex h-6 w-6 items-center justify-center rounded-md bg-white/10 text-[10px] font-semibold text-zinc-200">
+            <div className="hidden items-center gap-2.5 rounded-xl border border-blue-200/15 bg-blue-950/40 py-1 pl-2 pr-1.5 sm:flex">
+              <div className="flex h-6 w-6 items-center justify-center rounded-md bg-blue-400/15 text-[10px] font-semibold text-blue-100">
                 {user.name.split(" ").map((p) => p[0]).slice(0, 2).join("")}
               </div>
               <div className="leading-tight">
-                <div className="text-[12px] font-medium text-zinc-200">{user.name}</div>
-                <div className="text-[10px] text-zinc-500">{ROLE_LABELS[user.role] ?? user.role}</div>
+                <div className="text-[12px] font-medium text-slate-100">{user.name}</div>
+                <div className="text-[10px] text-slate-400">{ROLE_LABELS[user.role] ?? user.role}</div>
               </div>
               <form action={logoutAction}>
                 <button
                   title="Sign out"
-                  className="ml-1 rounded-lg p-1.5 text-zinc-500 transition-colors duration-300 hover:bg-white/8 hover:text-zinc-200"
+                  className="ml-1 rounded-lg p-1.5 text-slate-400 transition-colors duration-300 hover:bg-blue-400/15 hover:text-blue-100"
                 >
                   <LogOut className="h-3.5 w-3.5" strokeWidth={1.8} />
                 </button>
@@ -217,7 +217,7 @@ export function Sidebar({
               type="button"
               onClick={() => setMobileOpen((v) => !v)}
               aria-label={mobileOpen ? "Close navigation" : "Open navigation"}
-              className="rounded-lg border border-white/10 bg-[#1f1f1f] p-2 text-zinc-300 transition-colors duration-300 hover:bg-[#272727] lg:hidden"
+              className="rounded-lg border border-blue-200/15 bg-blue-950/40 p-2 text-slate-200 transition-colors duration-300 hover:bg-blue-900/50 lg:hidden"
             >
               {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
             </button>
@@ -227,7 +227,7 @@ export function Sidebar({
 
       {/* Full-height mobile menu */}
       {mobileOpen && (
-        <div className="fixed inset-0 z-50 flex flex-col bg-[#181818]/95 backdrop-blur-xl lg:hidden no-print">
+        <div className="fixed inset-0 z-50 flex flex-col bg-[#040914]/90 backdrop-blur-2xl lg:hidden no-print">
           <div className="flex items-center justify-between border-b border-white/8 px-6 py-4">
             <div className="flex items-center gap-2.5">
               <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 bg-white/[0.06] text-zinc-100">

@@ -83,9 +83,9 @@ export default async function AboutPage() {
         <div className="border-b border-white/8 px-5 py-4">
           <SectionTitle title="What VRAP does" hint="Core capabilities at a glance" className="mb-0" />
         </div>
-        <div className="grid gap-px bg-white/5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-px bg-blue-200/10 sm:grid-cols-2 lg:grid-cols-3">
           {CAPABILITIES.map((c) => (
-            <div key={c.title} className="bg-[#181818] p-5">
+            <div key={c.title} className="bg-[#0a1529]/80 p-5">
               <c.icon className="h-4.5 w-4.5 text-zinc-200" strokeWidth={1.6} />
               <div className="mt-2.5 text-[13px] font-semibold text-zinc-100">{c.title}</div>
               <div className="mt-1 text-[11.5px] leading-relaxed text-zinc-500">{c.detail}</div>

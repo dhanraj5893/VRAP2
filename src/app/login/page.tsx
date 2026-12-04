@@ -26,19 +26,19 @@ export default async function LoginPage({
   const errorMessage = errorKey ? (ERROR_MESSAGES[errorKey] ?? "Sign-in failed. Please try again.") : null;
 
   return (
-    <div className="flex min-h-screen flex-col justify-between bg-[#000000] px-4 py-8 sm:px-8">
+    <div className="flex min-h-screen flex-col justify-between px-4 py-8 sm:px-8">
       {/* Top minimal bar */}
       <header className="mx-auto flex w-full max-w-5xl items-center justify-between">
         <div className="flex items-center gap-2.5">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-[#181818] text-zinc-100">
+          <div className="glass-surface flex h-9 w-9 items-center justify-center rounded-xl text-blue-100">
             <ShieldCheck className="h-4.5 w-4.5" strokeWidth={2} />
           </div>
           <div>
-            <div className="font-display text-[15px] font-semibold tracking-tight text-zinc-100">VRAP</div>
-            <div className="text-[10px] uppercase tracking-[0.18em] text-zinc-500">Vendor Risk Portal</div>
+            <div className="font-display text-[15px] font-semibold tracking-tight text-slate-100">VRAP</div>
+            <div className="text-[10px] uppercase tracking-[0.18em] text-slate-400">Vendor Risk Portal</div>
           </div>
         </div>
-        <span className="rounded-full border border-white/10 bg-[#181818] px-3 py-1 text-[11px] font-medium text-zinc-400">
+        <span className="glass-surface rounded-full px-3 py-1 text-[11px] font-medium text-blue-100/80">
           Hackathon Showcase
         </span>
       </header>
@@ -46,7 +46,7 @@ export default async function LoginPage({
       {/* Main centered split */}
       <main className="mx-auto my-10 grid w-full max-w-5xl items-center gap-12 lg:grid-cols-[1.15fr_0.85fr]">
         <div className="max-w-[680px]">
-          <h1 className="font-display bg-gradient-to-r from-white to-[#9B9B9B] bg-clip-text text-4xl font-semibold leading-[1.08] tracking-tight text-transparent sm:text-5xl">
+          <h1 className="font-display bg-gradient-to-r from-white via-blue-100 to-blue-300 bg-clip-text text-4xl font-semibold leading-[1.08] tracking-tight text-transparent sm:text-5xl">
             Traceable third party
             <br />
             risk governance,
