@@ -18,16 +18,16 @@ export default async function ExceptionsPage() {
   return (
     <div className="mx-auto max-w-5xl space-y-6">
       <header>
-        <div className="text-[11px] font-medium uppercase tracking-[0.18em] text-zinc-400">Risk acceptance</div>
+        <div className="text-[12.5px] font-medium uppercase tracking-[0.18em] text-zinc-400">Risk acceptance</div>
         <h1 className="font-display mt-1 text-2xl font-bold tracking-tight text-zinc-50">Exceptions register</h1>
-        <p className="mt-1 text-[13px] text-zinc-500">
+        <p className="mt-1 text-[14.5px] text-zinc-500">
           Time-boxed risk acceptances with compensating controls. Expired exceptions must be renewed or retired — never silent.
         </p>
       </header>
 
       <div className="space-y-3">
         {rows.length === 0 && (
-          <Card><p className="py-6 text-center text-[13px] text-zinc-500">No exceptions on record.</p></Card>
+          <Card><p className="py-6 text-center text-[14.5px] text-zinc-500">No exceptions on record.</p></Card>
         )}
         {rows.map(({ exception: ex, vendorName }) => {
           const d = daysFromNow(ex.expiresAt);
@@ -46,15 +46,15 @@ export default async function ExceptionsPage() {
                         "border-zinc-500/40 bg-zinc-500/10 text-zinc-400": ex.status === "retired",
                       })}
                     />
-                    <span className="text-[11px] text-zinc-500">{vendorName}</span>
+                    <span className="text-[12.5px] text-zinc-500">{vendorName}</span>
                   </div>
-                  <p className="mt-1.5 text-[12.5px] leading-relaxed text-zinc-400">{ex.rationale}</p>
+                  <p className="mt-1.5 text-[14px] leading-relaxed text-zinc-400">{ex.rationale}</p>
                   {ex.compensatingControls && (
-                    <p className="mt-1.5 text-[12px] leading-relaxed text-zinc-500">
+                    <p className="mt-1.5 text-[13.5px] leading-relaxed text-zinc-500">
                       <span className="font-medium text-zinc-400">Compensating controls:</span> {ex.compensatingControls}
                     </p>
                   )}
-                  <p className={cn("mt-2 text-[11px]", expired ? "font-medium text-amber-300" : "text-zinc-500")}>
+                  <p className={cn("mt-2 text-[12.5px]", expired ? "font-medium text-amber-300" : "text-zinc-500")}>
                     Registered {fmtDate(ex.createdAt)} · expires {fmtDate(ex.expiresAt)}
                     {d != null && !expired && ex.status === "active" && <span className="font-mono"> ({d}d left)</span>}
                   </p>

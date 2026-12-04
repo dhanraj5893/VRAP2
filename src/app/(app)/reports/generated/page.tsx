@@ -34,13 +34,13 @@ export default async function GeneratedReportsPage() {
     <div className="mx-auto max-w-6xl space-y-6">
       <header className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div>
-          <div className="text-[11px] font-medium uppercase tracking-[0.18em] text-zinc-400">
+          <div className="text-[12.5px] font-medium uppercase tracking-[0.18em] text-zinc-400">
             Audit report generation
           </div>
           <h1 className="font-display mt-1 text-2xl font-bold tracking-tight text-zinc-50">
             Generated reports
           </h1>
-          <p className="mt-1 text-[13px] text-zinc-500">
+          <p className="mt-1 text-[14.5px] text-zinc-500">
             Produce a point-in-time audit report from the current portfolio data. Each report is
             stored with a reproducible snapshot and appears in the audit trail.{" "}
             <span className="text-zinc-400">Reviewer / Approver / Auditor</span>.
@@ -50,7 +50,7 @@ export default async function GeneratedReportsPage() {
         <form action={generateReportAction} className="flex flex-wrap items-center gap-2">
           <select
             name="reportType"
-            className="rounded-lg border border-white/10 bg-white/4 px-3 py-2 text-[12px] text-zinc-100 outline-none focus:border-white/35"
+            className="rounded-lg border border-white/10 bg-white/4 px-3 py-2 text-[13.5px] text-zinc-100 outline-none focus:border-white/35"
           >
             <option value="portfolio">Portfolio risk report</option>
             <option value="vendor">Vendor due-diligence report</option>
@@ -61,7 +61,7 @@ export default async function GeneratedReportsPage() {
             <option value="access">Access control & RBAC report</option>
             <option value="evaluation">Walkthrough & feedback report</option>
           </select>
-          <select name="vendorId" className="rounded-lg border border-white/10 bg-white/4 px-3 py-2 text-[12px] text-zinc-100 outline-none focus:border-white/35">
+          <select name="vendorId" className="rounded-lg border border-white/10 bg-white/4 px-3 py-2 text-[13.5px] text-zinc-100 outline-none focus:border-white/35">
             <option value="">All vendors</option>
             {allVendors.map((v) => (
               <option key={v.id} value={String(v.id)}>
@@ -72,9 +72,9 @@ export default async function GeneratedReportsPage() {
           <input
             name="title"
             placeholder="Optional report title"
-            className="min-w-[180px] flex-1 rounded-lg border border-white/10 bg-white/4 px-3 py-2 text-[12px] text-zinc-100 placeholder-zinc-500 outline-none focus:border-white/35"
+            className="min-w-[180px] flex-1 rounded-lg border border-white/10 bg-white/4 px-3 py-2 text-[13.5px] text-zinc-100 placeholder-zinc-500 outline-none focus:border-white/35"
           />
-          <button className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-white/15 bg-white/[0.08] px-4 py-2 text-[12px] font-medium text-zinc-200 transition-colors hover:bg-white/15">
+          <button className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-white/15 bg-white/[0.08] px-4 py-2 text-[13.5px] font-medium text-zinc-200 transition-colors hover:bg-white/15">
             <Play className="h-3.5 w-3.5" /> Generate
           </button>
         </form>
@@ -94,7 +94,7 @@ export default async function GeneratedReportsPage() {
         <div className="divide-y divide-white/6">
           {reports.length === 0 ? (
             <div className="p-10 text-center">
-              <p className="text-[12px] text-zinc-500">No reports generated yet. Create one above.</p>
+              <p className="text-[13.5px] text-zinc-500">No reports generated yet. Create one above.</p>
             </div>
           ) : (
             reports.map((r) => (
@@ -106,14 +106,14 @@ export default async function GeneratedReportsPage() {
                   >
                     {r.title}
                   </Link>
-                  <div className="flex items-center gap-2 mt-1 text-[11px] text-zinc-500">
-                    <Pill label={TYPE_LABELS[r.reportType] ?? r.reportType} cls="border-white/8 bg-white/5 text-zinc-400 text-[10px] px-2 py-0.5" />
+                  <div className="flex items-center gap-2 mt-1 text-[12.5px] text-zinc-500">
+                    <Pill label={TYPE_LABELS[r.reportType] ?? r.reportType} cls="border-white/8 bg-white/5 text-zinc-400 text-[11.5px] px-2 py-0.5" />
                     <span>{r.generatedByName}</span>
                     <span>·</span>
                     <span>{fmtDate(r.createdAt)}</span>
                   </div>
                 </div>
-                <div className="text-[11px] text-right text-zinc-400">
+                <div className="text-[12.5px] text-right text-zinc-400">
                   {r.vendorId ? `Vendor #${r.vendorId}` : "Portfolio"}
                 </div>
               </div>
@@ -122,7 +122,7 @@ export default async function GeneratedReportsPage() {
         </div>
       </Card>
 
-      <div className="rounded-lg border border-white/8 bg-white/4 p-5 text-[11.5px] leading-relaxed text-zinc-500">
+      <div className="rounded-lg border border-white/8 bg-white/4 p-5 text-[13px] leading-relaxed text-zinc-500">
         <span className="font-medium text-zinc-200">How it works.</span>{" "}
         Generating a report snapshots the current portfolio: tier distribution, open findings and
         actions, overdue items, evidence verification rate, resilience at-risk count, and
@@ -137,7 +137,7 @@ function Stat({ card, label, value, tone = "default" }: { card?: boolean; label:
   const toneCls = tone === "danger" ? "text-rose-300 border-rose-400/20" : tone === "warn" ? "text-amber-300 border-amber-400/20" : tone === "good" ? "text-emerald-300 border-emerald-400/20" : "text-zinc-100 border-white/8";
   return (
     <div className="rounded-lg border px-4 py-4">
-      <div className="text-[11px] uppercase tracking-wider text-zinc-500 font-medium">{label}</div>
+      <div className="text-[12.5px] uppercase tracking-wider text-zinc-500 font-medium">{label}</div>
       <div className="mt-2 font-mono text-[24px] font-semibold leading-none {toneCls}">{value}</div>
     </div>
   );

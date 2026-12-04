@@ -112,13 +112,13 @@ export default async function DashboardPage() {
       {/* ================= EDITORIAL HEADER ================= */}
       <header className="flex flex-wrap items-end justify-between gap-5 border-b border-white/8 pb-6 pt-2">
         <div className="max-w-[680px]">
-          <div className="text-[11px] font-medium uppercase tracking-[0.18em] text-zinc-500">
+          <div className="text-[12.5px] font-medium uppercase tracking-[0.18em] text-zinc-500">
             Portfolio command center · {fmtDate(new Date())}
           </div>
           <h1 className="font-display mt-2 bg-gradient-to-r from-white via-blue-100 to-blue-300 bg-clip-text text-3xl font-semibold leading-[1.1] tracking-tight text-transparent sm:text-4xl">
             Welcome back, {firstName}.
           </h1>
-          <p className="mt-2 max-w-[680px] text-[13.5px] leading-relaxed text-zinc-400">
+          <p className="mt-2 max-w-[680px] text-[15px] leading-relaxed text-zinc-400">
             Signed in as <span className="font-medium text-zinc-200">{ROLE_LABELS[user.role] ?? user.role}</span> —
             workspace views and actions are scoped to your permissions.
           </p>
@@ -148,9 +148,9 @@ export default async function DashboardPage() {
         <div className="grid grid-cols-2 divide-y divide-white/[0.06] sm:grid-cols-4 xl:grid-cols-7 xl:divide-y-0 xl:divide-x">
           {metrics.map((m) => (
             <div key={m.label} className="px-4 py-4">
-              <div className="text-[10.5px] font-medium uppercase tracking-wider text-zinc-500">{m.label}</div>
+              <div className="text-[12px] font-medium uppercase tracking-wider text-zinc-500">{m.label}</div>
               <div className={cn("mt-1.5 font-mono text-2xl font-semibold tabular-nums leading-none", m.tone)}>{m.value}</div>
-              <div className="mt-1 text-[11px] text-zinc-500">{m.sub}</div>
+              <div className="mt-1 text-[12.5px] text-zinc-500">{m.sub}</div>
             </div>
           ))}
         </div>
@@ -168,8 +168,8 @@ export default async function DashboardPage() {
               <f.icon className="h-4 w-4" strokeWidth={1.8} />
             </div>
             <div className="min-w-0 flex-1">
-              <div className="text-[13px] font-semibold text-zinc-100">{f.title}</div>
-              <div className="text-[11px] leading-snug text-zinc-500">{f.sub}</div>
+              <div className="text-[14.5px] font-semibold text-zinc-100">{f.title}</div>
+              <div className="text-[12.5px] leading-snug text-zinc-500">{f.sub}</div>
             </div>
             <ArrowRight className="h-4 w-4 shrink-0 text-zinc-600 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:text-zinc-200" strokeWidth={1.8} />
           </Link>
@@ -199,10 +199,10 @@ export default async function DashboardPage() {
                   >
                     <ClipboardCheck className="h-4 w-4 shrink-0 text-zinc-400" strokeWidth={1.8} />
                     <div className="min-w-0 flex-1">
-                      <div className="truncate text-[13px] font-medium text-zinc-100">
+                      <div className="truncate text-[14.5px] font-medium text-zinc-100">
                         {vendorName.get(a.vendorId) ?? `Vendor #${a.vendorId}`} · v{a.version}
                       </div>
-                      <div className="text-[11px] text-zinc-500">
+                      <div className="text-[12.5px] text-zinc-500">
                         Decision pending{a.submittedAt ? ` · submitted ${fmtDate(a.submittedAt)}` : ""}
                       </div>
                     </div>
@@ -218,14 +218,14 @@ export default async function DashboardPage() {
               <SectionTitle
                 title="Priority review queue"
                 hint="Ranked by inherent exposure score"
-                right={<Link href="/vendors" className="text-[12px] font-medium text-zinc-300 hover:text-white">Full register →</Link>}
+                right={<Link href="/vendors" className="text-[13.5px] font-medium text-zinc-300 hover:text-white">Full register →</Link>}
                 className="mb-0"
               />
             </div>
             <div className="overflow-x-auto">
-              <table className="w-full text-left text-[13px]">
+              <table className="w-full text-left text-[14.5px]">
                 <thead>
-                  <tr className="border-b border-white/8 text-[10px] uppercase tracking-wider text-zinc-500">
+                  <tr className="border-b border-white/8 text-[11.5px] uppercase tracking-wider text-zinc-500">
                     <th className="px-5 py-2.5 font-medium">Vendor</th>
                     <th className="px-3 py-2.5 font-medium">Services</th>
                     <th className="px-3 py-2.5 font-medium">Inherent</th>
@@ -240,20 +240,20 @@ export default async function DashboardPage() {
                       <tr key={s.vendor.id} className="hover-row">
                         <td className="px-5 py-3.5">
                           <Link href={`/vendors/${s.vendor.id}`} className="font-medium text-zinc-100 hover:text-white">{s.vendor.name}</Link>
-                          <div className="text-[11px] text-zinc-500">{s.vendor.category}</div>
+                          <div className="text-[12.5px] text-zinc-500">{s.vendor.category}</div>
                         </td>
-                        <td className="px-3 py-3.5 text-[12px] text-zinc-400">{s.deps.length} service{s.deps.length === 1 ? "" : "s"}</td>
+                        <td className="px-3 py-3.5 text-[13.5px] text-zinc-400">{s.deps.length} service{s.deps.length === 1 ? "" : "s"}</td>
                         <td className="px-3 py-3.5"><TierBadge tier={s.inherent.tier} score={s.inherent.score} /></td>
                         <td className="px-3 py-3.5"><VendorStatusPill status={s.vendor.status} /></td>
                         <td className="px-5 py-3.5">
                           {s.vendor.nextReassessmentAt ? (
-                            <span className={cn("flex items-center gap-1.5 text-[12px]", due != null && due <= 30 ? "text-amber-300/90" : "text-zinc-400")}>
+                            <span className={cn("flex items-center gap-1.5 text-[13.5px]", due != null && due <= 30 ? "text-amber-300/90" : "text-zinc-400")}>
                               <CalendarClock className="h-3.5 w-3.5" strokeWidth={1.8} />
                               {fmtDate(s.vendor.nextReassessmentAt)}
-                              {due != null && due <= 30 && <span className="font-mono text-[10px]">({due}d)</span>}
+                              {due != null && due <= 30 && <span className="font-mono text-[11.5px]">({due}d)</span>}
                             </span>
                           ) : (
-                            <span className="text-[12px] text-zinc-600">Not scheduled</span>
+                            <span className="text-[13.5px] text-zinc-600">Not scheduled</span>
                           )}
                         </td>
                       </tr>
@@ -282,10 +282,10 @@ export default async function DashboardPage() {
                     className="bg-[#0a1529]/80 px-5 py-3.5 transition-colors duration-300 hover:bg-[#10203d]/85"
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <span className="truncate text-[12.5px] font-medium text-zinc-100">{ev.title}</span>
+                      <span className="truncate text-[14px] font-medium text-zinc-100">{ev.title}</span>
                       <EvidencePill status={effectiveEvidenceStatus(ev.status, ev.validUntil)} />
                     </div>
-                    <div className="mt-1 text-[11px] text-zinc-500">
+                    <div className="mt-1 text-[12.5px] text-zinc-500">
                       {vendorName} · valid until {fmtDate(ev.validUntil)}
                     </div>
                   </Link>
@@ -303,15 +303,15 @@ export default async function DashboardPage() {
             </div>
             <div className="divide-y divide-white/8">
               <div className="p-5">
-                <div className="mb-2 text-[11px] font-medium uppercase tracking-wider text-zinc-500">Inherent exposure by tier</div>
+                <div className="mb-2 text-[12.5px] font-medium uppercase tracking-wider text-zinc-500">Inherent exposure by tier</div>
                 <TierDistributionChart data={tierData} />
               </div>
               <div className="p-5">
-                <div className="mb-2 text-[11px] font-medium uppercase tracking-wider text-zinc-400">Evidence freshness</div>
+                <div className="mb-2 text-[12.5px] font-medium uppercase tracking-wider text-zinc-400">Evidence freshness</div>
                 <EvidenceDonut data={evData} />
                 <div className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 border-t border-blue-200/10 pt-3">
                   {evData.map((d) => (
-                    <div key={d.name} className="flex items-center justify-between gap-2 text-[11.5px] text-slate-300">
+                    <div key={d.name} className="flex items-center justify-between gap-2 text-[13px] text-slate-300">
                       <span className="flex items-center gap-1.5 truncate">
                         <span className="h-2 w-2 shrink-0 rounded-full" style={{ background: d.fill }} />
                         <span className="truncate">{d.name}</span>
@@ -338,8 +338,8 @@ export default async function DashboardPage() {
                       <Link href={`/vendors/${s.vendor.id}#resilience`} className="group flex items-center gap-3 rounded-xl border border-blue-200/12 bg-blue-950/35 px-3.5 py-2.5 transition-colors duration-300 hover:border-blue-200/25 hover:bg-blue-900/40">
                         <Flame className="h-4 w-4 shrink-0 text-rose-400/80" strokeWidth={1.8} />
                         <div className="min-w-0 flex-1">
-                          <div className="truncate text-[13px] font-medium text-zinc-100">{s.vendor.name}</div>
-                          <div className="text-[11px] text-zinc-500">
+                          <div className="truncate text-[14.5px] font-medium text-zinc-100">{s.vendor.name}</div>
+                          <div className="text-[12.5px] text-zinc-500">
                             Readiness <span className="font-mono">{s.resilience.score ?? "—"}</span>/100
                           </div>
                         </div>
@@ -364,9 +364,9 @@ export default async function DashboardPage() {
                   {recent.map((e) => (
                     <li key={e.id} className="relative">
                       <span className="absolute -left-[25px] top-1.5 h-2 w-2 rounded-full border-2 border-[#0c172c] bg-blue-300/80" />
-                      <div className="text-[12px] font-medium text-zinc-200">{e.action}</div>
-                      <div className="mt-0.5 line-clamp-2 text-[11px] leading-snug text-zinc-500">{e.detail}</div>
-                      <div className="mt-1 text-[10px] uppercase tracking-wider text-zinc-600">
+                      <div className="text-[13.5px] font-medium text-zinc-200">{e.action}</div>
+                      <div className="mt-0.5 line-clamp-2 text-[12.5px] leading-snug text-zinc-500">{e.detail}</div>
+                      <div className="mt-1 text-[11.5px] uppercase tracking-wider text-zinc-600">
                         {e.actorName} · {fmtDate(e.createdAt)}
                       </div>
                     </li>

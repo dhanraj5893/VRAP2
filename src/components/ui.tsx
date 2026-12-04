@@ -29,7 +29,7 @@ export function SectionTitle({
     <div className={cn("mb-4 flex items-start justify-between gap-4", className)}>
       <div>
         <h2 className="font-display text-base font-semibold tracking-tight text-zinc-100">{title}</h2>
-        {hint ? <p className="mt-0.5 text-[13px] text-zinc-500">{hint}</p> : null}
+        {hint ? <p className="mt-0.5 text-[14.5px] text-zinc-500">{hint}</p> : null}
       </div>
       {right}
     </div>
@@ -40,7 +40,7 @@ export function Pill({ label, cls }: { label: string; cls: string }) {
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11px] font-medium",
+        "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[12.5px] font-medium",
         cls,
       )}
     >
@@ -52,7 +52,7 @@ export function Pill({ label, cls }: { label: string; cls: string }) {
 export function TierBadge({ tier, score }: { tier: Tier; score?: number | null }) {
   const meta = TIER_META[tier];
   return (
-    <span className={cn("inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11px] font-semibold", meta.cls)}>
+    <span className={cn("inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[12.5px] font-semibold", meta.cls)}>
       {score != null && <span className="font-mono">{score}</span>}
       {meta.label}
     </span>
@@ -66,7 +66,7 @@ export function TierDot({ tier }: { tier: Tier }) {
 export function EvidencePill({ status }: { status: string }) {
   const meta = EVIDENCE_META[status] ?? EVIDENCE_META.missing;
   return (
-    <span className={cn("inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11px] font-medium", meta.cls)}>
+    <span className={cn("inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[12.5px] font-medium", meta.cls)}>
       <span className={cn("h-1.5 w-1.5 rounded-full", meta.dot)} />
       {meta.label}
     </span>
@@ -101,16 +101,16 @@ export function ScoreDial({
   const t = score == null ? null : TIER_META[tier ?? (score >= 80 ? "critical" : score >= 60 ? "high" : score >= 40 ? "moderate" : "low")];
   return (
     <div className="card relative overflow-hidden p-4">
-      <div className="text-[11px] font-medium uppercase tracking-wider text-zinc-500">{label}</div>
+      <div className="text-[12.5px] font-medium uppercase tracking-wider text-zinc-500">{label}</div>
       <div className="mt-2 flex items-end gap-2">
         <span className={cn("font-mono text-3xl font-semibold leading-none", score == null ? "text-zinc-600" : t?.cls.split(" ")[0])}>
           {score == null ? "—" : score}
         </span>
         {score != null && t && (
-          <span className={cn("mb-0.5 rounded-full border px-2 py-px text-[10px] font-semibold", t.cls)}>{t.label}</span>
+          <span className={cn("mb-0.5 rounded-full border px-2 py-px text-[11.5px] font-semibold", t.cls)}>{t.label}</span>
         )}
       </div>
-      {hint && <div className="mt-1.5 text-[11px] leading-snug text-zinc-500">{hint}</div>}
+      {hint && <div className="mt-1.5 text-[12.5px] leading-snug text-zinc-500">{hint}</div>}
       <div className="mt-3 h-1 rounded-full bg-white/5">
         <div
           className={cn("h-1 rounded-full transition-all duration-700", t?.bar ?? "bg-zinc-600")}

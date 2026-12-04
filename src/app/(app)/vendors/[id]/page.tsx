@@ -45,7 +45,7 @@ export default async function VendorDetailPage({ params }: { params: Promise<{ i
 
   return (
     <div className="mx-auto max-w-6xl space-y-6">
-      <Link href="/vendors" className="no-print inline-flex items-center gap-1.5 text-[12px] text-zinc-500 hover:text-zinc-300">
+      <Link href="/vendors" className="no-print inline-flex items-center gap-1.5 text-[13.5px] text-zinc-500 hover:text-zinc-300">
         <ArrowLeft className="h-3.5 w-3.5" /> Vendor register
       </Link>
 
@@ -59,8 +59,8 @@ export default async function VendorDetailPage({ params }: { params: Promise<{ i
               {vendor.personalDataFlag && <Pill label="Processes personal data" cls="border-violet-400/30 bg-violet-400/10 text-violet-300" />}
               {vendor.aiUseFlag && <Pill label="AI in service" cls="border-sky-400/30 bg-sky-400/10 text-sky-300" />}
             </div>
-            <p className="mt-1 text-[13px] text-zinc-500">{vendor.category} · {vendor.country}</p>
-            <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-[12px] text-zinc-400">
+            <p className="mt-1 text-[14.5px] text-zinc-500">{vendor.category} · {vendor.country}</p>
+            <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-[13.5px] text-zinc-400">
               <span className="flex items-center gap-1.5"><User className="h-3.5 w-3.5 text-zinc-500" />{vendor.ownerName}</span>
               <span className="flex items-center gap-1.5"><Mail className="h-3.5 w-3.5 text-zinc-500" />{vendor.contactName} · {vendor.contactEmail}</span>
               {vendor.nextReassessmentAt && (
@@ -76,44 +76,44 @@ export default async function VendorDetailPage({ params }: { params: Promise<{ i
             </form>
           )}
         </div>
-        {vendor.notes && <p className="mt-4 border-t border-white/6 pt-3 text-[12.5px] leading-relaxed text-zinc-400">{vendor.notes}</p>}
+        {vendor.notes && <p className="mt-4 border-t border-white/6 pt-3 text-[14px] leading-relaxed text-zinc-400">{vendor.notes}</p>}
       </header>
 
       {/* Score overview */}
       <div className="grid gap-3 lg:grid-cols-4">
         <div className="card p-4">
-          <div className="text-[11px] font-medium uppercase tracking-wider text-zinc-500">Inherent exposure</div>
+          <div className="text-[12.5px] font-medium uppercase tracking-wider text-zinc-500">Inherent exposure</div>
           <div className="mt-2 flex items-end gap-2">
             <span className={cn("font-mono text-3xl font-semibold leading-none", tierMeta.cls.split(" ")[0])}>{inherent.score}</span>
-            <span className={cn("mb-0.5 rounded-full border px-2 py-px text-[10px] font-semibold", tierMeta.cls)}>{tierMeta.label}</span>
+            <span className={cn("mb-0.5 rounded-full border px-2 py-px text-[11.5px] font-semibold", tierMeta.cls)}>{tierMeta.label}</span>
           </div>
-          <div className="mt-2 text-[11px] text-zinc-500">From intake factors, before controls</div>
+          <div className="mt-2 text-[12.5px] text-zinc-500">From intake factors, before controls</div>
         </div>
         <div className="card p-4">
-          <div className="text-[11px] font-medium uppercase tracking-wider text-zinc-500">Assessments</div>
+          <div className="text-[12.5px] font-medium uppercase tracking-wider text-zinc-500">Assessments</div>
           <div className="mt-2 flex items-end gap-2">
             <span className="font-mono text-3xl font-semibold leading-none text-zinc-100">{vAssessments.length}</span>
           </div>
-          <div className="mt-2 text-[11px] text-zinc-500">
+          <div className="mt-2 text-[12.5px] text-zinc-500">
             Latest: {vAssessments[0] ? <>v{vAssessments[0].version} · {vAssessments[0].status.replaceAll("_", " ")}</> : "none yet"}
           </div>
         </div>
         <div className="card p-4">
-          <div className="text-[11px] font-medium uppercase tracking-wider text-zinc-500">Resilience readiness</div>
+          <div className="text-[12.5px] font-medium uppercase tracking-wider text-zinc-500">Resilience readiness</div>
           <div className="mt-2 flex items-end gap-2">
             <span className="font-mono text-3xl font-semibold leading-none text-zinc-100">{resilienceScore.score ?? "—"}</span>
-            <span className={cn("mb-0.5 rounded-full border px-2 py-px text-[10px] font-semibold", RESILIENCE_META[resilienceScore.status].cls)}>
+            <span className={cn("mb-0.5 rounded-full border px-2 py-px text-[11.5px] font-semibold", RESILIENCE_META[resilienceScore.status].cls)}>
               {RESILIENCE_META[resilienceScore.status].label}
             </span>
           </div>
-          <div className="mt-2 text-[11px] text-zinc-500">Separate from cyber risk rating</div>
+          <div className="mt-2 text-[12.5px] text-zinc-500">Separate from cyber risk rating</div>
         </div>
         <div className="card p-4">
-          <div className="text-[11px] font-medium uppercase tracking-wider text-zinc-500">Open follow-up</div>
+          <div className="text-[12.5px] font-medium uppercase tracking-wider text-zinc-500">Open follow-up</div>
           <div className="mt-2 flex items-end gap-2">
             <span className="font-mono text-3xl font-semibold leading-none text-zinc-100">{vActions.filter((a) => a.status !== "done").length}</span>
           </div>
-          <div className="mt-2 text-[11px] text-zinc-500">
+          <div className="mt-2 text-[12.5px] text-zinc-500">
             {vFindings.filter((f) => !["closed", "mitigated"].includes(f.status)).length} open findings · {vExceptions.filter((e) => e.status !== "retired").length} exceptions
           </div>
         </div>
@@ -126,19 +126,19 @@ export default async function VendorDetailPage({ params }: { params: Promise<{ i
           <div className="space-y-3">
             {inherent.contributions.map((c) => (
               <div key={c.key}>
-                <div className="flex items-baseline justify-between text-[12px]">
+                <div className="flex items-baseline justify-between text-[13.5px]">
                   <span className="font-medium text-zinc-300">{c.label}</span>
-                  <span className="font-mono text-[11px] text-zinc-500">
+                  <span className="font-mono text-[12.5px] text-zinc-500">
                     {c.value} × {(c.weight * 100).toFixed(0)}% = <span className="text-zinc-200">{c.points}</span> pts
                   </span>
                 </div>
                 <div className="mt-1 h-1.5 rounded-full bg-white/5">
                   <div className="h-1.5 rounded-full bg-zinc-200/80" style={{ width: `${c.value}%` }} />
                 </div>
-                <div className="mt-0.5 text-[10.5px] text-zinc-600">{c.inputLabel}</div>
+                <div className="mt-0.5 text-[12px] text-zinc-600">{c.inputLabel}</div>
               </div>
             ))}
-            <div className="flex items-center justify-between border-t border-white/8 pt-3 text-[12.5px]">
+            <div className="flex items-center justify-between border-t border-white/8 pt-3 text-[14px]">
               <span className="font-medium text-zinc-300">Total inherent exposure</span>
               <span className={cn("font-mono font-semibold", tierMeta.cls.split(" ")[0])}>{inherent.score} / 100</span>
             </div>
@@ -155,7 +155,7 @@ export default async function VendorDetailPage({ params }: { params: Promise<{ i
               {deps.map(({ vs, service }) => (
                 <div key={vs.id} className="flex items-center gap-3 rounded-lg border border-white/6 bg-white/2 px-3.5 py-2.5">
                   <div className="min-w-0 flex-1">
-                    <div className="flex items-center gap-2 text-[13px] font-medium text-zinc-100">
+                    <div className="flex items-center gap-2 text-[14.5px] font-medium text-zinc-100">
                       {service.name}
                       <Pill
                         label={service.criticality}
@@ -166,20 +166,20 @@ export default async function VendorDetailPage({ params }: { params: Promise<{ i
                           "border-sky-400/30 bg-sky-400/10 text-sky-300": service.criticality === "low",
                         })}
                       />
-                      {service.rtoHours != null && <span className="text-[10px] text-zinc-500">RTO {service.rtoHours}h</span>}
+                      {service.rtoHours != null && <span className="text-[11.5px] text-zinc-500">RTO {service.rtoHours}h</span>}
                     </div>
-                    <div className="mt-0.5 text-[11px] text-zinc-500">
+                    <div className="mt-0.5 text-[12.5px] text-zinc-500">
                       {vs.dependencyLevel} provider{vs.concentration != null ? ` · ~${vs.concentration}% concentration` : ""}{vs.notes ? ` — ${vs.notes}` : ""}
                     </div>
                   </div>
                   {vs.concentration != null && vs.concentration >= 75 && (
-                    <span className="flex items-center gap-1 text-[10.5px] font-medium text-amber-300"><ShieldAlert className="h-3.5 w-3.5" />concentration</span>
+                    <span className="flex items-center gap-1 text-[12px] font-medium text-amber-300"><ShieldAlert className="h-3.5 w-3.5" />concentration</span>
                   )}
                   {canManage && (
                     <form action={removeVendorServiceAction} className="no-print">
                       <input type="hidden" name="id" value={vs.id} />
                       <input type="hidden" name="vendorId" value={vendor.id} />
-                      <button className="text-[11px] text-zinc-600 hover:text-rose-300">Remove</button>
+                      <button className="text-[12.5px] text-zinc-600 hover:text-rose-300">Remove</button>
                     </form>
                   )}
                 </div>
@@ -189,16 +189,16 @@ export default async function VendorDetailPage({ params }: { params: Promise<{ i
           {canManage && unmapped.length > 0 && (
             <form action={addVendorServiceAction} className="no-print mt-4 grid grid-cols-[1fr_130px_90px_auto] items-end gap-2 border-t border-white/6 pt-3">
               <input type="hidden" name="vendorId" value={vendor.id} />
-              <select name="serviceId" className="select !py-1.5 !text-[12px]">
+              <select name="serviceId" className="select !py-1.5 !text-[13.5px]">
                 {unmapped.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
               </select>
-              <select name="dependencyLevel" className="select !py-1.5 !text-[12px]" defaultValue="partial">
+              <select name="dependencyLevel" className="select !py-1.5 !text-[13.5px]" defaultValue="partial">
                 <option value="primary">Primary</option>
                 <option value="partial">Partial</option>
                 <option value="backup">Backup</option>
               </select>
-              <input name="concentration" type="number" min={0} max={100} placeholder="Conc. %" className="input !py-1.5 !text-[12px]" />
-              <button className="btn btn-ghost !py-1.5 !text-[12px]">Map</button>
+              <input name="concentration" type="number" min={0} max={100} placeholder="Conc. %" className="input !py-1.5 !text-[13.5px]" />
+              <button className="btn btn-ghost !py-1.5 !text-[13.5px]">Map</button>
             </form>
           )}
         </Card>
@@ -217,12 +217,12 @@ export default async function VendorDetailPage({ params }: { params: Promise<{ i
                 href={`/assessments/${a.id}`}
                 className="group flex items-center gap-4 rounded-lg border border-white/6 bg-white/2 px-4 py-3 transition-colors hover:border-white/15"
               >
-                <span className="font-mono text-[12px] font-semibold text-zinc-300">v{a.version}</span>
+                <span className="font-mono text-[13.5px] font-semibold text-zinc-300">v{a.version}</span>
                 <div className="min-w-0 flex-1">
-                  <div className="truncate text-[13px] font-medium text-zinc-100 group-hover:text-white">
+                  <div className="truncate text-[14.5px] font-medium text-zinc-100 group-hover:text-white">
                     {a.triggerReason ?? "Assessment"}
                   </div>
-                  <div className="mt-0.5 text-[11px] text-zinc-500">
+                  <div className="mt-0.5 text-[12.5px] text-zinc-500">
                     Issued {fmtDate(a.issuedAt)} · due {fmtDate(a.dueAt)}
                     {a.decidedAt && <> · decided {fmtDate(a.decidedAt)}</>}
                   </div>
@@ -245,9 +245,9 @@ export default async function VendorDetailPage({ params }: { params: Promise<{ i
           <EmptyState title="No evidence registered" />
         ) : (
           <div className="overflow-x-auto">
-            <table className="w-full text-left text-[12.5px]">
+            <table className="w-full text-left text-[14px]">
               <thead>
-                <tr className="border-b border-white/8 text-[10px] uppercase tracking-wider text-zinc-500">
+                <tr className="border-b border-white/8 text-[11.5px] uppercase tracking-wider text-zinc-500">
                   <th className="py-2 pr-3 font-medium">Item</th>
                   <th className="px-3 py-2 font-medium">Owner</th>
                   <th className="px-3 py-2 font-medium">Valid until</th>
@@ -264,14 +264,14 @@ export default async function VendorDetailPage({ params }: { params: Promise<{ i
                       <td className="py-2.5 pr-3">
                         <div className="flex items-center gap-1.5 font-medium text-zinc-100">
                           <FileText className="h-3.5 w-3.5 shrink-0 text-zinc-500" />
-                          {ev.title} <span className="font-mono text-[10px] text-zinc-500">v{ev.version}</span>
+                          {ev.title} <span className="font-mono text-[11.5px] text-zinc-500">v{ev.version}</span>
                         </div>
-                        <div className="mt-0.5 pl-5 text-[10.5px] text-zinc-600">{ev.type}{ev.fileName ? ` · ${ev.fileName}` : ""}</div>
+                        <div className="mt-0.5 pl-5 text-[12px] text-zinc-600">{ev.type}{ev.fileName ? ` · ${ev.fileName}` : ""}</div>
                       </td>
                       <td className="px-3 py-2.5 text-zinc-400">{ev.owner}</td>
                       <td className={cn("px-3 py-2.5", eff === "stale" ? "text-amber-300" : "text-zinc-400")}>{fmtDate(ev.validUntil)}</td>
                       <td className="px-3 py-2.5"><EvidencePill status={eff} /></td>
-                      <td className="max-w-56 px-3 py-2.5 text-[11.5px] leading-snug text-zinc-500">{ev.reviewerNote || "—"}</td>
+                      <td className="max-w-56 px-3 py-2.5 text-[13px] leading-snug text-zinc-500">{ev.reviewerNote || "—"}</td>
                       {canManage && (
                         <td className="py-2.5 pl-3 no-print">
                           <form action={reviewEvidenceAction} className="flex items-center gap-1.5">
@@ -301,24 +301,24 @@ export default async function VendorDetailPage({ params }: { params: Promise<{ i
           <form action={registerEvidenceAction} className="no-print mt-4 grid grid-cols-[1.4fr_130px_1fr_130px_auto] items-end gap-2 border-t border-white/6 pt-3">
             <input type="hidden" name="vendorId" value={vendor.id} />
             <div>
-              <label className="mb-1 block text-[10px] uppercase tracking-wider text-zinc-500">Evidence title</label>
-              <input name="title" required className="input !py-1.5 !text-[12px]" placeholder="e.g. Penetration test summary 2025" />
+              <label className="mb-1 block text-[11.5px] uppercase tracking-wider text-zinc-500">Evidence title</label>
+              <input name="title" required className="input !py-1.5 !text-[13.5px]" placeholder="e.g. Penetration test summary 2025" />
             </div>
             <div>
-              <label className="mb-1 block text-[10px] uppercase tracking-wider text-zinc-500">Type</label>
-              <select name="type" className="select !py-1.5 !text-[12px]">
+              <label className="mb-1 block text-[11.5px] uppercase tracking-wider text-zinc-500">Type</label>
+              <select name="type" className="select !py-1.5 !text-[13.5px]">
                 {["policy", "certificate", "report", "test", "contract", "other"].map((t) => <option key={t}>{t}</option>)}
               </select>
             </div>
             <div>
-              <label className="mb-1 block text-[10px] uppercase tracking-wider text-zinc-500">File reference</label>
-              <input name="fileName" className="input !py-1.5 !text-[12px]" placeholder="document.pdf (metadata only)" />
+              <label className="mb-1 block text-[11.5px] uppercase tracking-wider text-zinc-500">File reference</label>
+              <input name="fileName" className="input !py-1.5 !text-[13.5px]" placeholder="document.pdf (metadata only)" />
             </div>
             <div>
-              <label className="mb-1 block text-[10px] uppercase tracking-wider text-zinc-500">Valid until</label>
-              <input name="validUntil" type="date" className="input !py-1.5 !text-[12px]" />
+              <label className="mb-1 block text-[11.5px] uppercase tracking-wider text-zinc-500">Valid until</label>
+              <input name="validUntil" type="date" className="input !py-1.5 !text-[13.5px]" />
             </div>
-            <button className="btn btn-ghost !py-1.5 !text-[12px]">Register</button>
+            <button className="btn btn-ghost !py-1.5 !text-[13.5px]">Register</button>
           </form>
         )}
       </Card>
@@ -336,22 +336,22 @@ export default async function VendorDetailPage({ params }: { params: Promise<{ i
               <InfoRow label="Last exercise" value={resilience.lastExerciseAt ? fmtDate(resilience.lastExerciseAt) : "not run"} />
               <InfoRow label="Exercise outcome" value={resilience.exerciseOutcome.replaceAll("_", " ")} warn={resilience.exerciseOutcome === "failed" || resilience.exerciseOutcome === "partial"} />
               <InfoRow label="Vendor RTO" value={resilience.rtoHours != null ? `${resilience.rtoHours} hours` : "—"} />
-              {resilience.notes && <p className="rounded-lg border border-amber-400/15 bg-amber-400/5 px-3 py-2 text-[11.5px] leading-relaxed text-amber-200/80">{resilience.notes}</p>}
+              {resilience.notes && <p className="rounded-lg border border-amber-400/15 bg-amber-400/5 px-3 py-2 text-[13px] leading-relaxed text-amber-200/80">{resilience.notes}</p>}
             </div>
             <div>
-              <div className="mb-2 text-[11px] uppercase tracking-wider text-zinc-500">Readiness composition</div>
+              <div className="mb-2 text-[12.5px] uppercase tracking-wider text-zinc-500">Readiness composition</div>
               <div className="space-y-2">
                 {resilienceScore.parts.map((p) => (
                   <div key={p.label} className="flex items-center gap-3">
-                    <span className="w-40 text-[11.5px] text-zinc-400">{p.label}</span>
+                    <span className="w-40 text-[13px] text-zinc-400">{p.label}</span>
                     <div className="h-1.5 flex-1 rounded-full bg-white/5">
                       <div className={cn("h-1.5 rounded-full", p.value >= 80 ? "bg-emerald-400" : p.value >= 50 ? "bg-amber-400" : "bg-rose-400")} style={{ width: `${p.value}%` }} />
                     </div>
-                    <span className="w-10 text-right font-mono text-[11px] text-zinc-400">{p.value}</span>
+                    <span className="w-10 text-right font-mono text-[12.5px] text-zinc-400">{p.value}</span>
                   </div>
                 ))}
               </div>
-              <div className="mt-3 text-[11px] text-zinc-600">Readiness {resilienceScore.score ?? "—"}/100 → {RESILIENCE_META[resilienceScore.status].label}</div>
+              <div className="mt-3 text-[12.5px] text-zinc-600">Readiness {resilienceScore.score ?? "—"}/100 → {RESILIENCE_META[resilienceScore.status].label}</div>
             </div>
           </div>
         ) : (
@@ -361,26 +361,26 @@ export default async function VendorDetailPage({ params }: { params: Promise<{ i
           <form action={updateResilienceAction} className="no-print mt-4 grid grid-cols-[1fr_1fr_130px_100px_auto] items-end gap-2 border-t border-white/6 pt-3">
             <input type="hidden" name="vendorId" value={vendor.id} />
             <div>
-              <label className="mb-1 block text-[10px] uppercase tracking-wider text-zinc-500">Plan status</label>
-              <select name="continuityPlanStatus" className="select !py-1.5 !text-[12px]" defaultValue={resilience?.continuityPlanStatus ?? "none"}>
+              <label className="mb-1 block text-[11.5px] uppercase tracking-wider text-zinc-500">Plan status</label>
+              <select name="continuityPlanStatus" className="select !py-1.5 !text-[13.5px]" defaultValue={resilience?.continuityPlanStatus ?? "none"}>
                 {["none", "draft", "approved", "tested"].map((s) => <option key={s}>{s}</option>)}
               </select>
             </div>
             <div>
-              <label className="mb-1 block text-[10px] uppercase tracking-wider text-zinc-500">Exercise outcome</label>
-              <select name="exerciseOutcome" className="select !py-1.5 !text-[12px]" defaultValue={resilience?.exerciseOutcome ?? "not_run"}>
+              <label className="mb-1 block text-[11.5px] uppercase tracking-wider text-zinc-500">Exercise outcome</label>
+              <select name="exerciseOutcome" className="select !py-1.5 !text-[13.5px]" defaultValue={resilience?.exerciseOutcome ?? "not_run"}>
                 {["not_run", "failed", "partial", "passed"].map((s) => <option key={s}>{s}</option>)}
               </select>
             </div>
             <div>
-              <label className="mb-1 block text-[10px] uppercase tracking-wider text-zinc-500">Exercise date</label>
-              <input name="lastExerciseAt" type="date" className="input !py-1.5 !text-[12px]" />
+              <label className="mb-1 block text-[11.5px] uppercase tracking-wider text-zinc-500">Exercise date</label>
+              <input name="lastExerciseAt" type="date" className="input !py-1.5 !text-[13.5px]" />
             </div>
             <div>
-              <label className="mb-1 block text-[10px] uppercase tracking-wider text-zinc-500">RTO (h)</label>
-              <input name="rtoHours" type="number" min={0} className="input !py-1.5 !text-[12px]" defaultValue={resilience?.rtoHours ?? undefined} />
+              <label className="mb-1 block text-[11.5px] uppercase tracking-wider text-zinc-500">RTO (h)</label>
+              <input name="rtoHours" type="number" min={0} className="input !py-1.5 !text-[13.5px]" defaultValue={resilience?.rtoHours ?? undefined} />
             </div>
-            <button className="btn btn-ghost !py-1.5 !text-[12px]">Update</button>
+            <button className="btn btn-ghost !py-1.5 !text-[13.5px]">Update</button>
           </form>
         )}
       </Card>
@@ -396,13 +396,13 @@ export default async function VendorDetailPage({ params }: { params: Promise<{ i
               {vFindings.map((f) => (
                 <div key={f.id} className="rounded-lg border border-white/6 bg-white/2 px-3.5 py-2.5">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-[12.5px] font-medium text-zinc-100">{f.title}</span>
+                    <span className="text-[14px] font-medium text-zinc-100">{f.title}</span>
                     <div className="flex shrink-0 items-center gap-1.5">
                       <SeverityPill severity={f.severity} />
                       <Pill label={f.status.replaceAll("_", " ")} cls="border-white/10 bg-white/4 text-zinc-300" />
                     </div>
                   </div>
-                  {f.description && <p className="mt-1 text-[11.5px] leading-snug text-zinc-500">{f.description}</p>}
+                  {f.description && <p className="mt-1 text-[13px] leading-snug text-zinc-500">{f.description}</p>}
                 </div>
               ))}
             </div>
@@ -412,10 +412,10 @@ export default async function VendorDetailPage({ params }: { params: Promise<{ i
               {vActions.map((a) => {
                 const overdue = a.status !== "done" && a.dueAt && daysFromNow(a.dueAt)! < 0;
                 return (
-                  <div key={a.id} className="flex items-center gap-3 text-[12px]">
+                  <div key={a.id} className="flex items-center gap-3 text-[13.5px]">
                     <span className={cn("h-1.5 w-1.5 shrink-0 rounded-full", a.status === "done" ? "bg-emerald-400" : overdue ? "bg-rose-400" : "bg-amber-400")} />
                     <span className={cn("flex-1", a.status === "done" ? "text-zinc-500 line-through" : "text-zinc-300")}>{a.title}</span>
-                    <span className={cn("shrink-0 font-mono text-[10.5px]", overdue ? "text-rose-300" : "text-zinc-500")}>
+                    <span className={cn("shrink-0 font-mono text-[12px]", overdue ? "text-rose-300" : "text-zinc-500")}>
                       {a.dueAt ? fmtDate(a.dueAt) : "no due date"}
                     </span>
                   </div>
@@ -425,25 +425,25 @@ export default async function VendorDetailPage({ params }: { params: Promise<{ i
           )}
           {canManage && (
             <details className="no-print rounded-lg border border-white/6 bg-white/2 px-3.5 py-2.5">
-              <summary className="cursor-pointer text-[12px] font-medium text-zinc-200">+ Add finding or action</summary>
+              <summary className="cursor-pointer text-[13.5px] font-medium text-zinc-200">+ Add finding or action</summary>
               <div className="mt-3 grid gap-3 md:grid-cols-2">
                 <form action={addFindingAction} className="space-y-2">
                   <input type="hidden" name="vendorId" value={vendor.id} />
-                  <div className="text-[10px] font-semibold uppercase tracking-wider text-zinc-500">New finding</div>
-                  <input name="title" required className="input !py-1.5 !text-[12px]" placeholder="Finding title" />
-                  <select name="severity" className="select !py-1.5 !text-[12px]">
+                  <div className="text-[11.5px] font-semibold uppercase tracking-wider text-zinc-500">New finding</div>
+                  <input name="title" required className="input !py-1.5 !text-[13.5px]" placeholder="Finding title" />
+                  <select name="severity" className="select !py-1.5 !text-[13.5px]">
                     {["low", "medium", "high", "critical"].map((s) => <option key={s}>{s}</option>)}
                   </select>
-                  <textarea name="description" rows={2} className="textarea !text-[12px]" placeholder="Description / impact" />
-                  <button className="btn btn-ghost !py-1.5 !text-[12px]">Raise finding</button>
+                  <textarea name="description" rows={2} className="textarea !text-[13.5px]" placeholder="Description / impact" />
+                  <button className="btn btn-ghost !py-1.5 !text-[13.5px]">Raise finding</button>
                 </form>
                 <form action={addActionItemAction} className="space-y-2">
                   <input type="hidden" name="vendorId" value={vendor.id} />
-                  <div className="text-[10px] font-semibold uppercase tracking-wider text-zinc-500">New action</div>
-                  <input name="title" required className="input !py-1.5 !text-[12px]" placeholder="Action title" />
-                  <input name="ownerName" className="input !py-1.5 !text-[12px]" placeholder="Owner" />
-                  <input name="dueAt" type="date" className="input !py-1.5 !text-[12px]" />
-                  <button className="btn btn-ghost !py-1.5 !text-[12px]">Create action</button>
+                  <div className="text-[11.5px] font-semibold uppercase tracking-wider text-zinc-500">New action</div>
+                  <input name="title" required className="input !py-1.5 !text-[13.5px]" placeholder="Action title" />
+                  <input name="ownerName" className="input !py-1.5 !text-[13.5px]" placeholder="Owner" />
+                  <input name="dueAt" type="date" className="input !py-1.5 !text-[13.5px]" />
+                  <button className="btn btn-ghost !py-1.5 !text-[13.5px]">Create action</button>
                 </form>
               </div>
             </details>
@@ -464,7 +464,7 @@ export default async function VendorDetailPage({ params }: { params: Promise<{ i
                   return (
                     <div key={ex.id} className="rounded-lg border border-white/6 bg-white/2 px-3.5 py-2.5">
                       <div className="flex items-center justify-between gap-2">
-                        <span className="text-[12.5px] font-medium text-zinc-100">{ex.title}</span>
+                        <span className="text-[14px] font-medium text-zinc-100">{ex.title}</span>
                         <Pill
                           label={expired ? "expired" : ex.status}
                           cls={cn({
@@ -474,9 +474,9 @@ export default async function VendorDetailPage({ params }: { params: Promise<{ i
                           })}
                         />
                       </div>
-                      <p className="mt-1 text-[11.5px] leading-snug text-zinc-500">{ex.rationale}</p>
-                      {ex.compensatingControls && <p className="mt-1 text-[11px] text-zinc-500"><span className="font-medium text-zinc-400">Compensating:</span> {ex.compensatingControls}</p>}
-                      <div className={cn("mt-1.5 text-[10.5px]", expired ? "text-amber-300" : "text-zinc-600")}>Expires {fmtDate(ex.expiresAt)}</div>
+                      <p className="mt-1 text-[13px] leading-snug text-zinc-500">{ex.rationale}</p>
+                      {ex.compensatingControls && <p className="mt-1 text-[12.5px] text-zinc-500"><span className="font-medium text-zinc-400">Compensating:</span> {ex.compensatingControls}</p>}
+                      <div className={cn("mt-1.5 text-[12px]", expired ? "text-amber-300" : "text-zinc-600")}>Expires {fmtDate(ex.expiresAt)}</div>
                     </div>
                   );
                 })}
@@ -484,14 +484,14 @@ export default async function VendorDetailPage({ params }: { params: Promise<{ i
             )}
             {canManage && (
               <details className="no-print mt-3 rounded-lg border border-white/6 bg-white/2 px-3.5 py-2.5">
-                <summary className="cursor-pointer text-[12px] font-medium text-zinc-200">+ Propose exception</summary>
+                <summary className="cursor-pointer text-[13.5px] font-medium text-zinc-200">+ Propose exception</summary>
                 <form action={addExceptionAction} className="mt-3 space-y-2">
                   <input type="hidden" name="vendorId" value={vendor.id} />
-                  <input name="title" required className="input !py-1.5 !text-[12px]" placeholder="Exception title" />
-                  <textarea name="rationale" rows={2} className="textarea !text-[12px]" placeholder="Why is this risk being accepted?" />
-                  <textarea name="compensatingControls" rows={2} className="textarea !text-[12px]" placeholder="Compensating controls" />
-                  <input name="expiresAt" type="date" className="input !py-1.5 !text-[12px]" />
-                  <button className="btn btn-ghost !py-1.5 !text-[12px]">Propose exception</button>
+                  <input name="title" required className="input !py-1.5 !text-[13.5px]" placeholder="Exception title" />
+                  <textarea name="rationale" rows={2} className="textarea !text-[13.5px]" placeholder="Why is this risk being accepted?" />
+                  <textarea name="compensatingControls" rows={2} className="textarea !text-[13.5px]" placeholder="Compensating controls" />
+                  <input name="expiresAt" type="date" className="input !py-1.5 !text-[13.5px]" />
+                  <button className="btn btn-ghost !py-1.5 !text-[13.5px]">Propose exception</button>
                 </form>
               </details>
             )}
@@ -506,9 +506,9 @@ export default async function VendorDetailPage({ params }: { params: Promise<{ i
                 {trail.map((e) => (
                   <li key={e.id} className="relative">
                     <span className="absolute -left-[26px] top-1 h-2.5 w-2.5 rounded-full border-2 border-[#10161d] bg-zinc-200/70" />
-                    <div className="text-[12px] font-medium text-zinc-200">{e.action}</div>
-                    <div className="mt-0.5 text-[11px] leading-snug text-zinc-500">{e.detail}</div>
-                    <div className="mt-0.5 text-[10px] uppercase tracking-wider text-zinc-600">{e.actorName} · {fmtDate(e.createdAt)}</div>
+                    <div className="text-[13.5px] font-medium text-zinc-200">{e.action}</div>
+                    <div className="mt-0.5 text-[12.5px] leading-snug text-zinc-500">{e.detail}</div>
+                    <div className="mt-0.5 text-[11.5px] uppercase tracking-wider text-zinc-600">{e.actorName} · {fmtDate(e.createdAt)}</div>
                   </li>
                 ))}
               </ol>
@@ -523,8 +523,8 @@ export default async function VendorDetailPage({ params }: { params: Promise<{ i
 function InfoRow({ label, value, warn }: { label: string; value: string; warn?: boolean }) {
   return (
     <div className="flex items-center justify-between rounded-lg border border-white/6 bg-white/2 px-3.5 py-2">
-      <span className="text-[12px] text-zinc-400">{label}</span>
-      <span className={cn("text-[12px] font-medium capitalize", warn ? "text-amber-300" : "text-zinc-100")}>{value}</span>
+      <span className="text-[13.5px] text-zinc-400">{label}</span>
+      <span className={cn("text-[13.5px] font-medium capitalize", warn ? "text-amber-300" : "text-zinc-100")}>{value}</span>
     </div>
   );
 }

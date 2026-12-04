@@ -40,7 +40,7 @@ export function AnswerRow({
         {response ? (
           <>
             <span
-              className={cn("rounded-full border px-2.5 py-0.5 text-[11px] font-semibold capitalize", {
+              className={cn("rounded-full border px-2.5 py-0.5 text-[12.5px] font-semibold capitalize", {
                 "border-emerald-400/40 bg-emerald-400/10 text-emerald-200": response === "yes",
                 "border-amber-400/40 bg-amber-400/10 text-amber-200": response === "partial",
                 "border-rose-400/40 bg-rose-400/10 text-rose-200": response === "no",
@@ -49,11 +49,11 @@ export function AnswerRow({
             >
               {response === "na" ? "N/A" : response}
             </span>
-            {comment && <span className="text-[11.5px] text-zinc-500">“{comment}”</span>}
+            {comment && <span className="text-[13px] text-zinc-500">“{comment}”</span>}
             {effectiveStatus && <EvidencePill status={effectiveStatus} />}
           </>
         ) : (
-          <span className="text-[11.5px] text-zinc-600">Not answered yet</span>
+          <span className="text-[13px] text-zinc-600">Not answered yet</span>
         )}
       </div>
     );
@@ -74,13 +74,13 @@ export function AnswerRow({
               className="peer sr-only"
               onChange={auto}
             />
-            <span className={cn("inline-block rounded-full border border-white/10 px-2.5 py-0.5 text-[11px] font-medium text-zinc-400 transition-all hover:border-white/25", r.cls)}>
+            <span className={cn("inline-block rounded-full border border-white/10 px-2.5 py-0.5 text-[12.5px] font-medium text-zinc-400 transition-all hover:border-white/25", r.cls)}>
               {r.label}
             </span>
           </label>
         ))}
         {effectiveStatus && (
-          <span className="ml-2 flex items-center gap-1.5 text-[11px] text-zinc-500">
+          <span className="ml-2 flex items-center gap-1.5 text-[12.5px] text-zinc-500">
             evidence: <EvidencePill status={effectiveStatus} />
           </span>
         )}
@@ -89,7 +89,7 @@ export function AnswerRow({
         <select
           name="evidenceId"
           defaultValue={evidenceId ?? ""}
-          className="select !w-56 !py-1 !text-[11px]"
+          className="select !w-56 !py-1 !text-[12.5px]"
           onChange={auto}
         >
           <option value="">Link evidence…</option>
@@ -103,7 +103,7 @@ export function AnswerRow({
           name="comment"
           defaultValue={comment}
           placeholder="Add a comment…"
-          className="input flex-1 !py-1 !text-[11px]"
+          className="input flex-1 !py-1 !text-[12.5px]"
           onBlur={auto}
         />
       </div>

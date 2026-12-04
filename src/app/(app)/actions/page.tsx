@@ -32,21 +32,21 @@ export default async function ActionsPage({
   return (
     <div className="mx-auto max-w-6xl space-y-6">
       <header>
-        <div className="text-[11px] font-medium uppercase tracking-[0.18em] text-zinc-400">Follow-up</div>
+        <div className="text-[12.5px] font-medium uppercase tracking-[0.18em] text-zinc-400">Follow-up</div>
         <h1 className="font-display mt-1 text-2xl font-bold tracking-tight text-zinc-50">Findings &amp; remediation actions</h1>
-        <p className="mt-1 text-[13px] text-zinc-500">
+        <p className="mt-1 text-[14.5px] text-zinc-500">
           {openActions.length} open actions ({overdue.length} overdue) · {openFindings.length} open findings
         </p>
       </header>
 
       <Card className="!p-0">
         <div className="border-b border-white/8 px-5 py-3">
-          <span className="text-[11px] font-semibold uppercase tracking-wider text-zinc-500">Actions register</span>
+          <span className="text-[12.5px] font-semibold uppercase tracking-wider text-zinc-500">Actions register</span>
         </div>
         <div className="overflow-x-auto">
-          <table className="w-full text-left text-[12.5px]">
+          <table className="w-full text-left text-[14px]">
             <thead>
-              <tr className="border-b border-white/8 text-[10px] uppercase tracking-wider text-zinc-500">
+              <tr className="border-b border-white/8 text-[11.5px] uppercase tracking-wider text-zinc-500">
                 <th className="px-5 py-2.5 font-medium">Action</th>
                 <th className="px-3 py-2.5 font-medium">Vendor</th>
                 <th className="px-3 py-2.5 font-medium">Owner</th>
@@ -68,7 +68,7 @@ export default async function ActionsPage({
                       <Link href={`/vendors/${a.vendorId}`} className="text-zinc-300 hover:text-white">{vendorName}</Link>
                     </td>
                     <td className="px-3 py-3 text-zinc-400">{a.ownerName}</td>
-                    <td className={cn("px-3 py-3 font-mono text-[11.5px]", isOverdue ? "text-rose-300" : "text-zinc-400")}>
+                    <td className={cn("px-3 py-3 font-mono text-[13px]", isOverdue ? "text-rose-300" : "text-zinc-400")}>
                       {a.dueAt ? fmtDate(a.dueAt) : "—"}{isOverdue ? " · overdue" : ""}
                     </td>
                     <td className="px-5 py-3">
@@ -95,18 +95,18 @@ export default async function ActionsPage({
 
       <Card className="!p-0">
         <div className="border-b border-white/8 px-5 py-3">
-          <span className="text-[11px] font-semibold uppercase tracking-wider text-zinc-500">Findings register</span>
+          <span className="text-[12.5px] font-semibold uppercase tracking-wider text-zinc-500">Findings register</span>
         </div>
         <div className="divide-y divide-white/5">
-          {findingRows.length === 0 && <p className="px-5 py-8 text-center text-[12.5px] text-zinc-500">No findings recorded.</p>}
+          {findingRows.length === 0 && <p className="px-5 py-8 text-center text-[14px] text-zinc-500">No findings recorded.</p>}
           {findingRows.map(({ finding: f, vendorName }) => (
             <div key={f.id} className="hover-row flex flex-wrap items-center gap-3 px-5 py-3.5">
               <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-2">
-                  <Link href={`/vendors/${f.vendorId}`} className="text-[13px] font-medium text-zinc-100 hover:text-white">{f.title}</Link>
+                  <Link href={`/vendors/${f.vendorId}`} className="text-[14.5px] font-medium text-zinc-100 hover:text-white">{f.title}</Link>
                   <SeverityPill severity={f.severity} />
                 </div>
-                <div className="mt-0.5 text-[11.5px] text-zinc-500">
+                <div className="mt-0.5 text-[13px] text-zinc-500">
                   {vendorName} · raised {fmtDate(f.createdAt)}{f.description ? ` — ${f.description}` : ""}
                 </div>
               </div>

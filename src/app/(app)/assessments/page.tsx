@@ -31,9 +31,9 @@ export default async function AssessmentsPage() {
   return (
     <div className="mx-auto max-w-6xl space-y-6">
       <header>
-        <div className="text-[11px] font-medium uppercase tracking-[0.18em] text-zinc-400">Workflow</div>
+        <div className="text-[12.5px] font-medium uppercase tracking-[0.18em] text-zinc-400">Workflow</div>
         <h1 className="font-display mt-1 text-2xl font-bold tracking-tight text-zinc-50">Assessments</h1>
-        <p className="mt-1 text-[13px] text-zinc-500">
+        <p className="mt-1 text-[14.5px] text-zinc-500">
           Versioned questionnaire lifecycle: issued → responses → review → human decision → monitoring.
         </p>
       </header>
@@ -44,8 +44,8 @@ export default async function AssessmentsPage() {
         return (
           <Card key={key} className="!p-0">
             <div className="border-b border-white/8 px-5 py-3">
-              <span className="text-[11px] font-semibold uppercase tracking-wider text-zinc-500">{label}</span>
-              <span className="ml-2 font-mono text-[11px] text-zinc-600">{list.length}</span>
+              <span className="text-[12.5px] font-semibold uppercase tracking-wider text-zinc-500">{label}</span>
+              <span className="ml-2 font-mono text-[12.5px] text-zinc-600">{list.length}</span>
             </div>
             <div>
               {list.map(({ a, vendorName }) => {
@@ -57,15 +57,15 @@ export default async function AssessmentsPage() {
                     href={`/assessments/${a.id}`}
                     className="hover-row group flex items-center gap-4 border-b border-white/5 px-5 py-3.5 last:border-0"
                   >
-                    <span className="w-10 shrink-0 font-mono text-[12px] font-semibold text-zinc-400">v{a.version}</span>
+                    <span className="w-10 shrink-0 font-mono text-[13.5px] font-semibold text-zinc-400">v{a.version}</span>
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-2">
-                        <span className="truncate text-[13.5px] font-medium text-zinc-100 group-hover:text-white">{vendorName}</span>
+                        <span className="truncate text-[15px] font-medium text-zinc-100 group-hover:text-white">{vendorName}</span>
                         <AssessmentStatusPill status={a.status} />
                       </div>
-                      <div className="mt-0.5 truncate text-[11.5px] text-zinc-500">{a.triggerReason ?? "Assessment"}</div>
+                      <div className="mt-0.5 truncate text-[13px] text-zinc-500">{a.triggerReason ?? "Assessment"}</div>
                     </div>
-                    <div className="hidden text-right text-[11.5px] sm:block">
+                    <div className="hidden text-right text-[13px] sm:block">
                       <div className={cn(overdue ? "text-rose-300" : "text-zinc-400")}>
                         due {fmtDate(a.dueAt)}{overdue ? " (overdue)" : due != null ? ` (${due}d)` : ""}
                       </div>

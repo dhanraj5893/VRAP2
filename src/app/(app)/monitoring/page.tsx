@@ -27,13 +27,13 @@ export default async function MonitoringPage() {
   return (
     <div className="mx-auto max-w-7xl space-y-6">
       <header>
-        <div className="text-[11px] font-medium uppercase tracking-[0.18em] text-zinc-400">
+        <div className="text-[12.5px] font-medium uppercase tracking-[0.18em] text-zinc-400">
           Continuous monitoring
         </div>
         <h1 className="font-display mt-1 text-2xl font-bold tracking-tight text-zinc-50">
           Incidents, fourth parties & triggers
         </h1>
-        <p className="mt-1 text-[13px] text-zinc-500">
+        <p className="mt-1 text-[14.5px] text-zinc-500">
           Track vendor incidents, sub-processors (fourth parties), and reassessment triggers.
           High/critical incidents automatically raise a trigger.{" "}
           <span className="text-zinc-400">Reviewer+</span> only.
@@ -55,13 +55,13 @@ export default async function MonitoringPage() {
           </div>
           {canManage && (
             <form action={addIncidentAction} className="space-y-2 border-b border-white/8 bg-white/[0.015] px-5 py-4">
-              <select name="vendorId" required defaultValue="" className="w-full rounded-lg border border-white/10 bg-white/4 px-2.5 py-2 text-[11.5px] text-zinc-100 outline-none focus:border-white/35">
+              <select name="vendorId" required defaultValue="" className="w-full rounded-lg border border-white/10 bg-white/4 px-2.5 py-2 text-[13px] text-zinc-100 outline-none focus:border-white/35">
                 <option value="" disabled>Select vendor…</option>
                 {vends.map((v) => <option key={v.id} value={v.id}>{v.name}</option>)}
               </select>
               <div className="grid gap-2 sm:grid-cols-2">
-                <input name="title" placeholder="Incident title" className="w-full rounded-lg border border-white/10 bg-white/4 px-2.5 py-2 text-[11.5px] text-zinc-100 placeholder-zinc-500 outline-none focus:border-white/35" required />
-                <select name="severity" className="w-full rounded-lg border border-white/10 bg-white/4 px-2.5 py-2 text-[11.5px] text-zinc-100 outline-none focus:border-white/35">
+                <input name="title" placeholder="Incident title" className="w-full rounded-lg border border-white/10 bg-white/4 px-2.5 py-2 text-[13px] text-zinc-100 placeholder-zinc-500 outline-none focus:border-white/35" required />
+                <select name="severity" className="w-full rounded-lg border border-white/10 bg-white/4 px-2.5 py-2 text-[13px] text-zinc-100 outline-none focus:border-white/35">
                   <option value="low">Low</option>
                   <option value="medium">Medium</option>
                   <option value="high">High</option>
@@ -69,24 +69,24 @@ export default async function MonitoringPage() {
                 </select>
               </div>
               <div className="flex items-center gap-2">
-                <input name="occurredAt" type="date" className="flex-1 rounded-lg border border-white/10 bg-white/4 px-2.5 py-2 text-[11.5px] text-zinc-100 outline-none focus:border-white/35" />
-                <button className="shrink-0 rounded-lg border border-white/15 bg-white/[0.08] px-3 py-2 text-[11px] font-medium text-zinc-200 transition-colors hover:bg-white/15">Record</button>
+                <input name="occurredAt" type="date" className="flex-1 rounded-lg border border-white/10 bg-white/4 px-2.5 py-2 text-[13px] text-zinc-100 outline-none focus:border-white/35" />
+                <button className="shrink-0 rounded-lg border border-white/15 bg-white/[0.08] px-3 py-2 text-[12.5px] font-medium text-zinc-200 transition-colors hover:bg-white/15">Record</button>
               </div>
             </form>
           )}
           <div className="flex-1 divide-y divide-white/5 px-5 py-3 max-h-[420px] overflow-y-auto">
             {incidents.length === 0 ? (
-              <div className="text-[11px] text-zinc-500 text-center py-6">No incidents recorded.</div>
+              <div className="text-[12.5px] text-zinc-500 text-center py-6">No incidents recorded.</div>
             ) : (
               incidents.map((i) => {
                 const v = vendorById.get(i.inc.vendorId);
                 return (
                   <div key={i.inc.id} className="py-3 first:pt-1 last:pb-1">
                     <div className="flex items-center justify-between gap-2 mb-1">
-                      <div className="text-[12px] font-medium text-zinc-200 truncate">{i.inc.title}</div>
+                      <div className="text-[13.5px] font-medium text-zinc-200 truncate">{i.inc.title}</div>
                       <SeverityPill severity={i.inc.severity} />
                     </div>
-                    <div className="flex flex-wrap items-center gap-2 text-[10.5px] text-zinc-500">
+                    <div className="flex flex-wrap items-center gap-2 text-[12px] text-zinc-500">
                       <span>{v}</span>
                       <span>·</span>
                       <span>{i.inc.status}</span>
@@ -95,13 +95,13 @@ export default async function MonitoringPage() {
                     </div>
                     <form action={updateIncidentStatusAction} className="mt-2 flex gap-1.5">
                       <input type="hidden" name="id" value={String(i.inc.id)} />
-                      <select name="status" defaultValue={i.inc.status} className="rounded-lg border border-white/10 bg-white/4 px-2 py-1 text-[10.5px] text-zinc-200 outline-none focus:border-white/35">
+                      <select name="status" defaultValue={i.inc.status} className="rounded-lg border border-white/10 bg-white/4 px-2 py-1 text-[12px] text-zinc-200 outline-none focus:border-white/35">
                         <option value="open">Open</option>
                         <option value="investigating">Investigating</option>
                         <option value="contained">Contained</option>
                         <option value="closed">Closed</option>
                       </select>
-                      <button className="rounded-lg bg-white/5 px-2.5 py-1 text-[10.5px] font-medium text-zinc-300 hover:bg-white/10">Save</button>
+                      <button className="rounded-lg bg-white/5 px-2.5 py-1 text-[12px] font-medium text-zinc-300 hover:bg-white/10">Save</button>
                     </form>
                   </div>
                 );
@@ -117,29 +117,29 @@ export default async function MonitoringPage() {
           </div>
           {canManage && (
             <form action={addSubProcessorAction} className="space-y-2 border-b border-white/8 bg-white/[0.015] px-5 py-4">
-              <select name="vendorId" required defaultValue="" className="w-full rounded-lg border border-white/10 bg-white/4 px-2.5 py-2 text-[11.5px] text-zinc-100 outline-none focus:border-white/35">
+              <select name="vendorId" required defaultValue="" className="w-full rounded-lg border border-white/10 bg-white/4 px-2.5 py-2 text-[13px] text-zinc-100 outline-none focus:border-white/35">
                 <option value="" disabled>Select vendor…</option>
                 {vends.map((v) => <option key={v.id} value={v.id}>{v.name}</option>)}
               </select>
               <div className="grid gap-2 sm:grid-cols-2">
-                <input name="name" placeholder="Name" className="w-full rounded-lg border border-white/10 bg-white/4 px-2.5 py-2 text-[11.5px] text-zinc-100 placeholder-zinc-500 outline-none focus:border-white/35" required />
-                <input name="country" placeholder="Country" className="w-full rounded-lg border border-white/10 bg-white/4 px-2.5 py-2 text-[11.5px] text-zinc-100 placeholder-zinc-500 outline-none focus:border-white/35" />
+                <input name="name" placeholder="Name" className="w-full rounded-lg border border-white/10 bg-white/4 px-2.5 py-2 text-[13px] text-zinc-100 placeholder-zinc-500 outline-none focus:border-white/35" required />
+                <input name="country" placeholder="Country" className="w-full rounded-lg border border-white/10 bg-white/4 px-2.5 py-2 text-[13px] text-zinc-100 placeholder-zinc-500 outline-none focus:border-white/35" />
               </div>
-              <input name="purpose" placeholder="Purpose" className="w-full rounded-lg border border-white/10 bg-white/4 px-2.5 py-2 text-[11.5px] text-zinc-100 placeholder-zinc-500 outline-none focus:border-white/35" />
+              <input name="purpose" placeholder="Purpose" className="w-full rounded-lg border border-white/10 bg-white/4 px-2.5 py-2 text-[13px] text-zinc-100 placeholder-zinc-500 outline-none focus:border-white/35" />
               <div className="grid gap-2 sm:grid-cols-2">
-                <input name="dataCategories" placeholder="Data categories" className="w-full rounded-lg border border-white/10 bg-white/4 px-2.5 py-2 text-[11.5px] text-zinc-100 placeholder-zinc-500 outline-none focus:border-white/35" />
-                <select name="dpaStatus" className="w-full rounded-lg border border-white/10 bg-white/4 px-2.5 py-2 text-[11.5px] text-zinc-100 outline-none focus:border-white/35">
+                <input name="dataCategories" placeholder="Data categories" className="w-full rounded-lg border border-white/10 bg-white/4 px-2.5 py-2 text-[13px] text-zinc-100 placeholder-zinc-500 outline-none focus:border-white/35" />
+                <select name="dpaStatus" className="w-full rounded-lg border border-white/10 bg-white/4 px-2.5 py-2 text-[13px] text-zinc-100 outline-none focus:border-white/35">
                   <option value="not_signed">DPA not signed</option>
                   <option value="signed">DPA signed</option>
                   <option value="na">N/A</option>
                 </select>
               </div>
-              <button className="w-full rounded-lg border border-white/15 bg-white/[0.08] px-3 py-2 text-[11px] font-medium text-zinc-200 transition-colors hover:bg-white/15">Register sub-processor</button>
+              <button className="w-full rounded-lg border border-white/15 bg-white/[0.08] px-3 py-2 text-[12.5px] font-medium text-zinc-200 transition-colors hover:bg-white/15">Register sub-processor</button>
             </form>
           )}
           <div className="flex-1 divide-y divide-white/5 px-5 py-3 max-h-[420px] overflow-y-auto">
             {subProcessors.length === 0 ? (
-              <div className="text-[11px] text-zinc-500 text-center py-6">No sub-processors registered.</div>
+              <div className="text-[12.5px] text-zinc-500 text-center py-6">No sub-processors registered.</div>
             ) : (
               subProcessors.map((s) => {
                 const v = vendorById.get(s.sp.vendorId);
@@ -147,10 +147,10 @@ export default async function MonitoringPage() {
                 return (
                   <div key={s.sp.id} className="py-3 first:pt-1 last:pb-1">
                     <div className="flex items-center justify-between gap-2 mb-1">
-                      <div className="text-[12px] font-medium text-zinc-200 truncate">{s.sp.name}</div>
-                      <Pill label={dpaOk ? "DPA signed" : "DPA not signed"} cls={dpaOk ? "border-emerald-400/30 bg-emerald-400/10 text-emerald-300 text-[10px] px-2 py-0.5 shrink-0" : "border-rose-400/30 bg-rose-400/10 text-rose-300 text-[10px] px-2 py-0.5 shrink-0"} />
+                      <div className="text-[13.5px] font-medium text-zinc-200 truncate">{s.sp.name}</div>
+                      <Pill label={dpaOk ? "DPA signed" : "DPA not signed"} cls={dpaOk ? "border-emerald-400/30 bg-emerald-400/10 text-emerald-300 text-[11.5px] px-2 py-0.5 shrink-0" : "border-rose-400/30 bg-rose-400/10 text-rose-300 text-[11.5px] px-2 py-0.5 shrink-0"} />
                     </div>
-                    <div className="flex flex-wrap items-center gap-2 text-[10.5px] text-zinc-500">
+                    <div className="flex flex-wrap items-center gap-2 text-[12px] text-zinc-500">
                       <span>{v}</span>
                       {s.sp.country && <><span>·</span><span>{s.sp.country}</span></>}
                       {s.sp.dataCategories && <><span>·</span><span>{s.sp.dataCategories}</span></>}
@@ -158,7 +158,7 @@ export default async function MonitoringPage() {
                     <form action={removeSubProcessorAction} className="mt-2">
                       <input type="hidden" name="id" value={String(s.sp.id)} />
                       <input type="hidden" name="vendorId" value={String(s.sp.vendorId)} />
-                      <button className="rounded-lg bg-white/5 px-2.5 py-1 text-[10.5px] font-medium text-zinc-400 hover:bg-rose-400/8 hover:text-rose-300">Remove</button>
+                      <button className="rounded-lg bg-white/5 px-2.5 py-1 text-[12px] font-medium text-zinc-400 hover:bg-rose-400/8 hover:text-rose-300">Remove</button>
                     </form>
                   </div>
                 );
@@ -174,13 +174,13 @@ export default async function MonitoringPage() {
           </div>
           {canManage && (
             <form action={raiseTriggerAction} className="space-y-2 border-b border-white/8 bg-white/[0.015] px-5 py-4">
-              <select name="vendorId" required defaultValue="" className="w-full rounded-lg border border-white/10 bg-white/4 px-2.5 py-2 text-[11.5px] text-zinc-100 outline-none focus:border-white/35">
+              <select name="vendorId" required defaultValue="" className="w-full rounded-lg border border-white/10 bg-white/4 px-2.5 py-2 text-[13px] text-zinc-100 outline-none focus:border-white/35">
                 <option value="" disabled>Select vendor…</option>
                 {vends.map((v) => <option key={v.id} value={v.id}>{v.name}</option>)}
               </select>
               <div className="grid gap-2 sm:grid-cols-2">
-                <input name="reason" placeholder="Trigger reason" className="w-full rounded-lg border border-white/10 bg-white/4 px-2.5 py-2 text-[11.5px] text-zinc-100 placeholder-zinc-500 outline-none focus:border-white/35" required />
-                <select name="triggerType" className="w-full rounded-lg border border-white/10 bg-white/4 px-2.5 py-2 text-[11.5px] text-zinc-100 outline-none focus:border-white/35">
+                <input name="reason" placeholder="Trigger reason" className="w-full rounded-lg border border-white/10 bg-white/4 px-2.5 py-2 text-[13px] text-zinc-100 placeholder-zinc-500 outline-none focus:border-white/35" required />
+                <select name="triggerType" className="w-full rounded-lg border border-white/10 bg-white/4 px-2.5 py-2 text-[13px] text-zinc-100 outline-none focus:border-white/35">
                   <option value="manual">Manual</option>
                   <option value="incident">Incident</option>
                   <option value="evidence_expiry">Evidence expiry</option>
@@ -189,30 +189,30 @@ export default async function MonitoringPage() {
                   <option value="scheduled">Scheduled</option>
                 </select>
               </div>
-              <button className="w-full rounded-lg border border-white/15 bg-white/[0.08] px-3 py-2 text-[11px] font-medium text-zinc-200 transition-colors hover:bg-white/15">Raise trigger</button>
+              <button className="w-full rounded-lg border border-white/15 bg-white/[0.08] px-3 py-2 text-[12.5px] font-medium text-zinc-200 transition-colors hover:bg-white/15">Raise trigger</button>
             </form>
           )}
           <div className="flex-1 divide-y divide-white/5 px-5 py-3 max-h-[420px] overflow-y-auto">
             {triggers.length === 0 ? (
-              <div className="text-[11px] text-zinc-500 text-center py-6">No triggers.</div>
+              <div className="text-[12.5px] text-zinc-500 text-center py-6">No triggers.</div>
             ) : (
               triggers.map((t) => {
                 const v = vendorById.get(t.trg.vendorId);
                 return (
                   <div key={t.trg.id} className="py-3 first:pt-1 last:pb-1">
                     <div className="flex items-center justify-between gap-2 mb-1">
-                      <div className="text-[12px] font-medium text-zinc-200 truncate">{t.trg.reason}</div>
-                      <Pill label={t.trg.triggerType} cls="border-white/8 bg-white/5 text-zinc-400 text-[10px] px-2 py-0.5 shrink-0" />
+                      <div className="text-[13.5px] font-medium text-zinc-200 truncate">{t.trg.reason}</div>
+                      <Pill label={t.trg.triggerType} cls="border-white/8 bg-white/5 text-zinc-400 text-[11.5px] px-2 py-0.5 shrink-0" />
                     </div>
-                    <div className="flex items-center gap-2 text-[10.5px] text-zinc-500">
+                    <div className="flex items-center gap-2 text-[12px] text-zinc-500">
                       <span>{v}</span>
                       <span>·</span>
                       <span>{t.trg.status}</span>
                     </div>
                     <form action={resolveTriggerAction} className="mt-2 flex gap-1.5">
                       <input type="hidden" name="id" value={String(t.trg.id)} />
-                      <button name="decision" value="converted" className="rounded-lg bg-emerald-400/8 px-2.5 py-1 text-[10.5px] font-medium text-emerald-300 hover:bg-emerald-400/15">Convert → assess</button>
-                      <button name="decision" value="dismissed" className="rounded-lg bg-white/5 px-2.5 py-1 text-[10.5px] font-medium text-zinc-400 hover:bg-white/10">Dismiss</button>
+                      <button name="decision" value="converted" className="rounded-lg bg-emerald-400/8 px-2.5 py-1 text-[12px] font-medium text-emerald-300 hover:bg-emerald-400/15">Convert → assess</button>
+                      <button name="decision" value="dismissed" className="rounded-lg bg-white/5 px-2.5 py-1 text-[12px] font-medium text-zinc-400 hover:bg-white/10">Dismiss</button>
                     </form>
                   </div>
                 );
@@ -230,7 +230,7 @@ function Stat({ card, label, value, tone = "default", icon }: { card?: boolean; 
   return (
     <div className="rounded-lg border px-4 py-4">
       <div className="flex items-start justify-between gap-2">
-        <div className="text-[11px] uppercase tracking-wider text-zinc-500 font-medium">{label}</div>
+        <div className="text-[12.5px] uppercase tracking-wider text-zinc-500 font-medium">{label}</div>
         {icon && <div className="opacity-70">{icon}</div>}
       </div>
       <div className={cn("mt-2 font-mono text-[24px] font-semibold leading-none", toneCls)}>{value}</div>

@@ -52,7 +52,7 @@ export default async function AssessmentDetailPage({ params }: { params: Promise
 
   return (
     <div className="mx-auto max-w-6xl space-y-6">
-      <Link href="/assessments" className="inline-flex items-center gap-1.5 text-[12px] text-zinc-500 hover:text-zinc-300 no-print">
+      <Link href="/assessments" className="inline-flex items-center gap-1.5 text-[13.5px] text-zinc-500 hover:text-zinc-300 no-print">
         <ArrowLeft className="h-3.5 w-3.5" /> All assessments
       </Link>
 
@@ -67,8 +67,8 @@ export default async function AssessmentDetailPage({ params }: { params: Promise
               <span className="font-mono text-sm text-zinc-500">v{assessment.version}</span>
               <AssessmentStatusPill status={assessment.status} />
             </div>
-            <p className="mt-1 max-w-2xl text-[13px] text-zinc-500">{assessment.triggerReason}</p>
-            <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1.5 text-[12px] text-zinc-400">
+            <p className="mt-1 max-w-2xl text-[14.5px] text-zinc-500">{assessment.triggerReason}</p>
+            <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1.5 text-[13.5px] text-zinc-400">
               <span>Issued {fmtDate(assessment.issuedAt)}</span>
               <span className={cn(daysFromNow(assessment.dueAt) != null && daysFromNow(assessment.dueAt)! < 0 && !decided ? "text-rose-300" : "")}>
                 Due {fmtDate(assessment.dueAt)}
@@ -94,7 +94,7 @@ export default async function AssessmentDetailPage({ params }: { params: Promise
               <div key={label} className="flex flex-1 items-center">
                 <div className="flex items-center gap-2">
                   <span className={cn(
-                    "flex h-6 w-6 items-center justify-center rounded-full border text-[10px] font-bold",
+                    "flex h-6 w-6 items-center justify-center rounded-full border text-[11.5px] font-bold",
                     state === "done" && "border-white/35/50 bg-white/10 text-zinc-200",
                     state === "current" && "border-white/35 bg-zinc-200 text-[#062622]",
                     state === "todo" && "border-white/15 text-zinc-500",
@@ -102,7 +102,7 @@ export default async function AssessmentDetailPage({ params }: { params: Promise
                   )}>
                     {state === "done" ? <CircleCheck className="h-3.5 w-3.5" /> : i + 1}
                   </span>
-                  <span className={cn("text-[11px] font-medium", state === "current" ? "text-zinc-200" : state === "done" ? "text-zinc-300" : "text-zinc-500")}>
+                  <span className={cn("text-[12.5px] font-medium", state === "current" ? "text-zinc-200" : state === "done" ? "text-zinc-300" : "text-zinc-500")}>
                     {state === "hold" ? "On hold" : label}
                   </span>
                 </div>
@@ -125,14 +125,14 @@ export default async function AssessmentDetailPage({ params }: { params: Promise
             "text-zinc-200": assessment.status === "conditionally_approved",
             "text-orange-300": assessment.status === "on_hold",
           })} strokeWidth={1.8} />
-          <div className="flex-1 text-[13px]">
+          <div className="flex-1 text-[14.5px]">
             <div className="font-semibold text-zinc-100">
               Decision: {assessment.decision?.replaceAll("_", " ") ?? assessment.status}
               {decider && <span className="font-normal text-zinc-500"> by {decider.name} on {fmtDate(assessment.decidedAt)}</span>}
             </div>
             {assessment.decisionRationale && <p className="mt-1 leading-relaxed text-zinc-400">{assessment.decisionRationale}</p>}
             {assessment.nextReassessmentAt && (
-              <p className="mt-2 flex items-center gap-1.5 text-[12px] text-amber-300/90">
+              <p className="mt-2 flex items-center gap-1.5 text-[13.5px] text-amber-300/90">
                 <CalendarClock className="h-3.5 w-3.5" /> Next reassessment scheduled for {fmtDate(assessment.nextReassessmentAt)}
               </p>
             )}
@@ -144,7 +144,7 @@ export default async function AssessmentDetailPage({ params }: { params: Promise
       <section>
         <div className="mb-3 flex items-baseline justify-between">
           <h2 className="font-display text-[15px] font-semibold tracking-tight text-zinc-100">Explainable scoring</h2>
-          <span className="text-[11px] text-zinc-500">Decision aid — no score approves a supplier by itself</span>
+          <span className="text-[12.5px] text-zinc-500">Decision aid — no score approves a supplier by itself</span>
         </div>
         <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
           <ScoreDial label="Inherent exposure" score={scores.inherent.score} tier={scores.inherent.tier} hint="Weighted triage factors, before controls" />
@@ -169,17 +169,17 @@ export default async function AssessmentDetailPage({ params }: { params: Promise
             <SectionTitle title="Inherent factor contributions" hint="Triage inputs × configurable weights" />
             <div className="space-y-2.5">
               {scores.inherent.contributions.map((c) => (
-                <div key={c.key} className="flex items-center justify-between gap-2 text-[12px]">
+                <div key={c.key} className="flex items-center justify-between gap-2 text-[13.5px]">
                   <div>
                     <div className="font-medium text-zinc-300">{c.label}</div>
-                    <div className="text-[10.5px] text-zinc-600">{c.inputLabel}</div>
+                    <div className="text-[12px] text-zinc-600">{c.inputLabel}</div>
                   </div>
-                  <span className="font-mono text-[11px] text-zinc-400">
+                  <span className="font-mono text-[12.5px] text-zinc-400">
                     {c.value}×{(c.weight * 100).toFixed(0)}% = <span className="text-zinc-100">{c.points}</span>
                   </span>
                 </div>
               ))}
-              <div className="flex items-center justify-between border-t border-white/8 pt-2 text-[12.5px]">
+              <div className="flex items-center justify-between border-t border-white/8 pt-2 text-[14px]">
                 <span className="font-medium">Total</span>
                 <span className={cn("font-mono font-semibold", inhTierMeta.cls.split(" ")[0])}>{scores.inherent.score}/100 · {inhTierMeta.label}</span>
               </div>
@@ -192,7 +192,7 @@ export default async function AssessmentDetailPage({ params }: { params: Promise
             {scores.confidence.required === 0 ? (
               <EmptyState title="No evidence-required answers yet" />
             ) : (
-              <div className="space-y-2.5 text-[12px]">
+              <div className="space-y-2.5 text-[13.5px]">
                 {(
                   [
                     ["verified", "Verified by reviewer", scores.confidence.breakdown.verified, "text-emerald-300"],
@@ -206,7 +206,7 @@ export default async function AssessmentDetailPage({ params }: { params: Promise
                     <span className={cn("font-mono", cls)}>{n}</span>
                   </div>
                 ))}
-                <p className="rounded-lg border border-white/6 bg-white/2 p-2.5 text-[11px] leading-relaxed text-zinc-500">
+                <p className="rounded-lg border border-white/6 bg-white/2 p-2.5 text-[12.5px] leading-relaxed text-zinc-500">
                   Missing or expired evidence lowers <span className="text-zinc-300">confidence</span> — it is not treated as proof that a control has failed.
                 </p>
               </div>
@@ -218,20 +218,20 @@ export default async function AssessmentDetailPage({ params }: { params: Promise
             <SectionTitle title="Resilience readiness (separate)" hint="Never merged into the cyber risk rating" />
             <div className="flex items-center gap-3">
               <span className="font-mono text-3xl font-semibold text-zinc-100">{resilienceScore.score ?? "—"}</span>
-              <span className={cn("rounded-full border px-2.5 py-0.5 text-[11px] font-semibold", resMeta.cls)}>{resMeta.label}</span>
+              <span className={cn("rounded-full border px-2.5 py-0.5 text-[12.5px] font-semibold", resMeta.cls)}>{resMeta.label}</span>
             </div>
             <div className="mt-3 space-y-2">
               {resilienceScore.parts.map((p) => (
                 <div key={p.label} className="flex items-center gap-3">
-                  <span className="w-36 text-[11.5px] text-zinc-400">{p.label}</span>
+                  <span className="w-36 text-[13px] text-zinc-400">{p.label}</span>
                   <div className="h-1.5 flex-1 rounded-full bg-white/5">
                     <div className={cn("h-1.5 rounded-full", p.value >= 80 ? "bg-emerald-400" : p.value >= 50 ? "bg-amber-400" : "bg-rose-400")} style={{ width: `${p.value}%` }} />
                   </div>
-                  <span className="w-8 text-right font-mono text-[11px] text-zinc-500">{p.value}</span>
+                  <span className="w-8 text-right font-mono text-[12.5px] text-zinc-500">{p.value}</span>
                 </div>
               ))}
             </div>
-            <Link href={`/vendors/${vendor.id}#resilience`} className="mt-3 inline-flex items-center gap-1 text-[11.5px] font-medium text-zinc-200 hover:text-white">
+            <Link href={`/vendors/${vendor.id}#resilience`} className="mt-3 inline-flex items-center gap-1 text-[13px] font-medium text-zinc-200 hover:text-white">
               Update continuity record <ArrowRight className="h-3 w-3" />
             </Link>
           </Card>
@@ -244,7 +244,7 @@ export default async function AssessmentDetailPage({ params }: { params: Promise
           <h2 className="font-display text-[15px] font-semibold tracking-tight text-zinc-100">
             Questionnaire responses
           </h2>
-          <span className="text-[11px] text-zinc-500">Template v1.2 · answers autosave per question</span>
+          <span className="text-[12.5px] text-zinc-500">Template v1.2 · answers autosave per question</span>
         </div>
         {[...domains.entries()].map(([domain, rows]) => (
           <Card key={domain}>
@@ -256,14 +256,14 @@ export default async function AssessmentDetailPage({ params }: { params: Promise
                 return (
                   <div key={q.id} className="py-3.5 first:pt-0 last:pb-0">
                     <div className="flex items-start justify-between gap-4">
-                      <p className="max-w-2xl text-[13px] leading-relaxed text-zinc-200">{q.text}</p>
+                      <p className="max-w-2xl text-[14.5px] leading-relaxed text-zinc-200">{q.text}</p>
                       <div className="flex shrink-0 items-center gap-1.5">
                         {q.evidenceRequired && (
-                          <span className="flex items-center gap-1 rounded-full border border-white/10 px-2 py-0.5 text-[10px] text-zinc-500">
+                          <span className="flex items-center gap-1 rounded-full border border-white/10 px-2 py-0.5 text-[11.5px] text-zinc-500">
                             <ShieldQuestion className="h-3 w-3" /> evidence expected
                           </span>
                         )}
-                        <span className="rounded-full border border-white/10 px-2 py-0.5 font-mono text-[10px] text-zinc-500">w{q.weight}</span>
+                        <span className="rounded-full border border-white/10 px-2 py-0.5 font-mono text-[11.5px] text-zinc-500">w{q.weight}</span>
                       </div>
                     </div>
                     <AnswerRow
@@ -289,7 +289,7 @@ export default async function AssessmentDetailPage({ params }: { params: Promise
         <Card>
           <SectionTitle title="Reviewer workspace" hint="Verify evidence on the vendor page, then record your rationale" />
           {assessment.reviewerId && reviewer ? (
-            <p className="mb-3 rounded-lg border border-white/6 bg-white/2 px-3 py-2 text-[12px] text-zinc-400">
+            <p className="mb-3 rounded-lg border border-white/6 bg-white/2 px-3 py-2 text-[13.5px] text-zinc-400">
               Reviewer: <span className="text-zinc-200">{reviewer.name}</span>
             </p>
           ) : null}
@@ -306,7 +306,7 @@ export default async function AssessmentDetailPage({ params }: { params: Promise
               <button className="btn btn-primary"><Send className="h-3.5 w-3.5" strokeWidth={2} />Send for decision</button>
             </form>
           ) : (
-            <p className="text-[12px] leading-relaxed text-zinc-500">
+            <p className="text-[13.5px] leading-relaxed text-zinc-500">
               {assessment.reviewerRationale
                 ? <>Rationale on record: <span className="text-zinc-300">“{assessment.reviewerRationale}”</span></>
                 : assessment.status === "issued"
@@ -330,14 +330,14 @@ export default async function AssessmentDetailPage({ params }: { params: Promise
                 ].map((o) => (
                   <label key={o.v} className="cursor-pointer">
                     <input type="radio" name="decision" value={o.v} className="peer sr-only" required />
-                    <span className={cn("block rounded-lg border border-white/10 px-3 py-2 text-center text-[12px] font-medium text-zinc-400 transition-all", o.cls)}>
+                    <span className={cn("block rounded-lg border border-white/10 px-3 py-2 text-center text-[13.5px] font-medium text-zinc-400 transition-all", o.cls)}>
                       {o.l}
                     </span>
                   </label>
                 ))}
               </div>
               <textarea name="rationale" rows={3} className="textarea" placeholder="Decision rationale / conditions (required for conditional approval)…" />
-              <div className="flex items-center gap-2 text-[12px] text-zinc-400">
+              <div className="flex items-center gap-2 text-[13.5px] text-zinc-400">
                 <span>Reassess in</span>
                 <select name="horizonMonths" className="select !w-auto !py-1.5" defaultValue="12">
                   <option value="3">3 months</option>
@@ -349,12 +349,12 @@ export default async function AssessmentDetailPage({ params }: { params: Promise
               </div>
             </form>
           ) : decided ? (
-            <div className="text-[12px] text-zinc-400">
+            <div className="text-[13.5px] text-zinc-400">
               Decision recorded{decider ? ` by ${decider.name}` : ""} on {fmtDate(assessment.decidedAt)}.
               {assessment.decisionRationale && <p className="mt-1.5 leading-relaxed text-zinc-500">“{assessment.decisionRationale}”</p>}
             </div>
           ) : (
-            <p className="text-[12px] leading-relaxed text-zinc-500">
+            <p className="text-[13.5px] leading-relaxed text-zinc-500">
               The decision opens for approvers after the reviewer sends the assessment forward.
             </p>
           )}
@@ -369,9 +369,9 @@ export default async function AssessmentDetailPage({ params }: { params: Promise
             {trail.map((e) => (
               <li key={e.id} className="relative">
                 <span className="absolute -left-[26px] top-1 h-2.5 w-2.5 rounded-full border-2 border-[#10161d] bg-zinc-200/70" />
-                <div className="text-[12px] font-medium text-zinc-200">{e.action}</div>
-                <div className="mt-0.5 text-[11px] leading-snug text-zinc-500">{e.detail}</div>
-                <div className="mt-0.5 text-[10px] uppercase tracking-wider text-zinc-600">{e.actorName} · {fmtDate(e.createdAt)}</div>
+                <div className="text-[13.5px] font-medium text-zinc-200">{e.action}</div>
+                <div className="mt-0.5 text-[12.5px] leading-snug text-zinc-500">{e.detail}</div>
+                <div className="mt-0.5 text-[11.5px] uppercase tracking-wider text-zinc-600">{e.actorName} · {fmtDate(e.createdAt)}</div>
               </li>
             ))}
           </ol>

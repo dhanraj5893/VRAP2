@@ -35,10 +35,10 @@ export default async function LoginPage({
           </div>
           <div>
             <div className="font-display text-[15px] font-semibold tracking-tight text-slate-100">VRAP</div>
-            <div className="text-[10px] uppercase tracking-[0.18em] text-slate-400">Vendor Risk Portal</div>
+            <div className="text-[11.5px] uppercase tracking-[0.18em] text-slate-400">Vendor Risk Portal</div>
           </div>
         </div>
-        <span className="glass-surface rounded-full px-3 py-1 text-[11px] font-medium text-blue-100/80">
+        <span className="glass-surface rounded-full px-3 py-1 text-[12.5px] font-medium text-blue-100/80">
           Hackathon Showcase
         </span>
       </header>
@@ -65,11 +65,11 @@ export default async function LoginPage({
               { title: "Least privilege", desc: "Five server-enforced roles" },
             ].map((item) => (
               <div key={item.title} className="glass-surface rounded-2xl p-3.5">
-                <div className="flex items-center gap-1.5 text-[12px] font-medium text-zinc-200">
+                <div className="flex items-center gap-1.5 text-[13.5px] font-medium text-zinc-200">
                   <CheckCircle2 className="h-3.5 w-3.5 text-zinc-400" strokeWidth={1.8} />
                   {item.title}
                 </div>
-                <div className="mt-1 text-[11px] text-zinc-500">{item.desc}</div>
+                <div className="mt-1 text-[12.5px] text-zinc-500">{item.desc}</div>
               </div>
             ))}
           </div>
@@ -78,7 +78,7 @@ export default async function LoginPage({
         <div className="glass-surface w-full rounded-2xl p-6 sm:p-8">
           <div className="mb-6">
             <h2 className="font-display text-xl font-semibold tracking-tight text-zinc-100">Sign in</h2>
-            <p className="mt-1 text-[12.5px] text-zinc-500">
+            <p className="mt-1 text-[14px] text-zinc-500">
               Select a demo persona or enter credentials manually.
             </p>
           </div>
@@ -86,7 +86,7 @@ export default async function LoginPage({
           {errorMessage && (
             <div
               role="alert"
-              className="mb-5 flex items-start gap-2.5 rounded-xl border border-rose-500/25 bg-rose-500/10 px-4 py-3 text-[12.5px] leading-snug text-rose-300"
+              className="mb-5 flex items-start gap-2.5 rounded-xl border border-rose-500/25 bg-rose-500/10 px-4 py-3 text-[14px] leading-snug text-rose-300"
             >
               <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" strokeWidth={1.8} />
               <span>{errorMessage}</span>
@@ -98,7 +98,7 @@ export default async function LoginPage({
       </main>
 
       {/* Footer */}
-      <footer className="mx-auto flex w-full max-w-5xl flex-wrap items-center justify-between gap-2 border-t border-white/8 pt-5 text-[11px] text-zinc-600">
+      <footer className="mx-auto flex w-full max-w-5xl flex-wrap items-center justify-between gap-2 border-t border-white/8 pt-5 text-[12.5px] text-zinc-600">
         <span>VRAP · Vendor Risk Assessment Portal</span>
         <span>Demonstration dataset · All approval decisions remain with human reviewers</span>
       </footer>

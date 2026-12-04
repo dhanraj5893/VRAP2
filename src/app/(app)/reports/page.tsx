@@ -53,13 +53,13 @@ export default async function ReportsPage() {
     <div className="mx-auto max-w-6xl space-y-6">
       {/* Header */}
       <header>
-        <div className="text-[11px] font-medium uppercase tracking-[0.18em] text-zinc-400">
+        <div className="text-[12.5px] font-medium uppercase tracking-[0.18em] text-zinc-400">
           Reporting &amp; Analytics
         </div>
         <h1 className="font-display mt-1 text-2xl font-bold tracking-tight text-zinc-50">
           Portfolio Risk Summary
         </h1>
-        <p className="mt-1 text-[13px] text-zinc-500">
+        <p className="mt-1 text-[14.5px] text-zinc-500">
           Organisation-wide risk posture across {totalVendors} vendors — click a vendor to open its
           professional assessment report.
         </p>
@@ -107,7 +107,7 @@ export default async function ReportsPage() {
               const pct = totalVendors > 0 ? (count / totalVendors) * 100 : 0;
               const meta = TIER_META[tier];
               return (
-                <div key={tier} className="flex items-center gap-3 text-[12.5px]">
+                <div key={tier} className="flex items-center gap-3 text-[14px]">
                   <span className="w-20 text-right font-medium text-zinc-300">{meta.label}</span>
                   <div className="flex-1 rounded-full bg-white/6">
                     <div
@@ -115,11 +115,11 @@ export default async function ReportsPage() {
                       style={{ width: `${Math.max(pct, count > 0 ? 8 : 0)}%` }}
                     >
                       {count > 0 && (
-                        <span className="text-[10px] font-bold text-[#0a0e13]">{count}</span>
+                        <span className="text-[11.5px] font-bold text-[#0a0e13]">{count}</span>
                       )}
                     </div>
                   </div>
-                  <span className="w-12 text-right font-mono text-[11px] text-zinc-500">
+                  <span className="w-12 text-right font-mono text-[12.5px] text-zinc-500">
                     {pct.toFixed(0)}%
                   </span>
                 </div>
@@ -140,7 +140,7 @@ export default async function ReportsPage() {
               const pct = totalVendors > 0 ? (count / totalVendors) * 100 : 0;
               const meta = RESILIENCE_META[status];
               return (
-                <div key={status} className="flex items-center gap-3 text-[12.5px]">
+                <div key={status} className="flex items-center gap-3 text-[14px]">
                   <span className="w-20 text-right font-medium text-zinc-300">{meta.label}</span>
                   <div className="flex-1 rounded-full bg-white/6">
                     <div
@@ -152,11 +152,11 @@ export default async function ReportsPage() {
                       }}
                     >
                       {count > 0 && (
-                        <span className="text-[10px] font-bold text-[#0a0e13]">{count}</span>
+                        <span className="text-[11.5px] font-bold text-[#0a0e13]">{count}</span>
                       )}
                     </div>
                   </div>
-                  <span className="w-12 text-right font-mono text-[11px] text-zinc-500">
+                  <span className="w-12 text-right font-mono text-[12.5px] text-zinc-500">
                     {pct.toFixed(0)}%
                   </span>
                 </div>
@@ -175,9 +175,9 @@ export default async function ReportsPage() {
           />
         </div>
         <div className="overflow-x-auto">
-          <table className="w-full text-left text-[12.5px]">
+          <table className="w-full text-left text-[14px]">
             <thead>
-              <tr className="border-b border-white/8 text-[10px] uppercase tracking-wider text-zinc-500">
+              <tr className="border-b border-white/8 text-[11.5px] uppercase tracking-wider text-zinc-500">
                 <th className="px-5 py-3 font-medium">Vendor</th>
                 <th className="px-3 py-3 font-medium">Status</th>
                 <th className="px-3 py-3 font-medium">Inherent Risk</th>
@@ -205,7 +205,7 @@ export default async function ReportsPage() {
                       >
                         {s.vendor.name}
                       </Link>
-                      <div className="text-[11px] text-zinc-500">{s.vendor.category}</div>
+                      <div className="text-[12.5px] text-zinc-500">{s.vendor.category}</div>
                     </td>
                     <td className="px-3 py-3">
                       <VendorStatusPill status={s.vendor.status} />
@@ -213,7 +213,7 @@ export default async function ReportsPage() {
                     <td className="px-3 py-3">
                       <TierBadge tier={s.inherent.tier} score={s.inherent.score} />
                     </td>
-                    <td className="px-3 py-3 text-[12px] text-zinc-400">
+                    <td className="px-3 py-3 text-[13.5px] text-zinc-400">
                       {s.latestAssessment
                         ? `v${s.latestAssessment.version} · ${s.latestAssessment.status.replaceAll("_", " ")}`
                         : "—"}
@@ -221,7 +221,7 @@ export default async function ReportsPage() {
                     <td className="px-3 py-3">
                       <span
                         className={cn(
-                          "rounded-full border px-2 py-0.5 text-[11px] font-medium",
+                          "rounded-full border px-2 py-0.5 text-[12.5px] font-medium",
                           RESILIENCE_META[s.resilience.status].cls,
                         )}
                       >
@@ -230,7 +230,7 @@ export default async function ReportsPage() {
                     </td>
                     <td
                       className={cn(
-                        "px-3 py-3 font-mono text-[12px]",
+                        "px-3 py-3 font-mono text-[13.5px]",
                         s.evidenceAttention > 0 ? "text-amber-300" : "text-emerald-300",
                       )}
                     >
@@ -240,7 +240,7 @@ export default async function ReportsPage() {
                     </td>
                     <td
                       className={cn(
-                        "px-3 py-3 font-mono text-[12px]",
+                        "px-3 py-3 font-mono text-[13.5px]",
                         s.openActions > 0 ? "text-amber-300" : "text-zinc-500",
                       )}
                     >
@@ -250,23 +250,23 @@ export default async function ReportsPage() {
                       {s.vendor.nextReassessmentAt ? (
                         <span
                           className={cn(
-                            "text-[12px]",
+                            "text-[13.5px]",
                             reassessmentUrgent ? "font-medium text-amber-300" : "text-zinc-400",
                           )}
                         >
                           {fmtDate(s.vendor.nextReassessmentAt)}
                           {reassessmentUrgent && due != null && (
-                            <span className="ml-1 font-mono text-[10px]">({due}d)</span>
+                            <span className="ml-1 font-mono text-[11.5px]">({due}d)</span>
                           )}
                         </span>
                       ) : (
-                        <span className="text-[12px] text-zinc-600">Not scheduled</span>
+                        <span className="text-[13.5px] text-zinc-600">Not scheduled</span>
                       )}
                     </td>
                     <td className="px-5 py-3">
                       <Link
                         href={`/reports/vendor/${s.vendor.id}`}
-                        className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-zinc-200/8 px-3 py-1.5 text-[11.5px] font-medium text-zinc-200 transition-colors hover:border-white/35 hover:bg-white/10"
+                        className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-zinc-200/8 px-3 py-1.5 text-[13px] font-medium text-zinc-200 transition-colors hover:border-white/35 hover:bg-white/10"
                       >
                         <FileBarChart className="h-3.5 w-3.5" /> Open
                         <ChevronRight className="h-3 w-3 opacity-60" />
@@ -286,19 +286,19 @@ export default async function ReportsPage() {
           title="Scoring Model (Documented)"
           hint="Configurable weights — provisional and under faculty review"
         />
-        <div className="grid gap-2 text-[12.5px] sm:grid-cols-2 lg:grid-cols-5">
+        <div className="grid gap-2 text-[14px] sm:grid-cols-2 lg:grid-cols-5">
           {Object.entries(INHERENT_WEIGHTS).map(([k, w]) => (
             <div key={k} className="rounded-lg border border-white/6 bg-white/2 px-3 py-2.5">
               <div className="font-medium text-zinc-200">
                 {k.replace(/([A-Z])/g, " $1").replace(/^d/, "D")}
               </div>
-              <div className="mt-0.5 font-mono text-[11px] text-zinc-200">
+              <div className="mt-0.5 font-mono text-[12.5px] text-zinc-200">
                 {(w * 100).toFixed(0)}% weight
               </div>
             </div>
           ))}
         </div>
-        <p className="mt-3 text-[11.5px] leading-relaxed text-zinc-500">
+        <p className="mt-3 text-[13px] leading-relaxed text-zinc-500">
           Residual view = inherent × (1 − 0.65 × control effectiveness). Confidence reflects
           evidence completeness and freshness. Resilience readiness is reported separately.
           Thresholds and weights are provisional and configurable; no score alone approves a
@@ -329,13 +329,13 @@ function KpiTile({
   return (
     <div className="card card-hover p-4">
       <div className="flex items-start justify-between">
-        <div className="text-[11px] font-medium uppercase tracking-wider text-zinc-500">{label}</div>
+        <div className="text-[12.5px] font-medium uppercase tracking-wider text-zinc-500">{label}</div>
         {icon && <div className="opacity-70">{icon}</div>}
       </div>
       <div className={cn("mt-2 font-mono text-[26px] font-semibold leading-none", toneCls)}>
         {value}
       </div>
-      {sub && <div className="mt-1.5 text-[11px] text-zinc-500">{sub}</div>}
+      {sub && <div className="mt-1.5 text-[12.5px] text-zinc-500">{sub}</div>}
     </div>
   );
 }

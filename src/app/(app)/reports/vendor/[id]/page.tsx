@@ -44,9 +44,9 @@ function ScoreRing({ score, tier }: { score: number | null; tier?: string }) {
 function StatBox({ label, value, sub, color }: { label: string; value: string; sub?: string; color?: string }) {
   return (
     <div className="report-stat-box">
-      <div className="text-[10px] font-medium uppercase tracking-widest opacity-60">{label}</div>
+      <div className="text-[11.5px] font-medium uppercase tracking-widest opacity-60">{label}</div>
       <div className={cn("mt-1.5 text-2xl font-bold font-mono leading-none", color ?? "text-zinc-100")}>{value}</div>
-      {sub && <div className="mt-1 text-[10.5px] capitalize opacity-50">{sub}</div>}
+      {sub && <div className="mt-1 text-[12px] capitalize opacity-50">{sub}</div>}
     </div>
   );
 }
@@ -130,11 +130,11 @@ export default async function VendorSummaryReportPage({ params }: { params: Prom
     <>
       {/* Screen toolbar */}
       <div className="no-print mb-6 flex items-center justify-between">
-        <Link href="/reports" className="inline-flex items-center gap-1.5 text-[12px] text-zinc-500 hover:text-zinc-300">
+        <Link href="/reports" className="inline-flex items-center gap-1.5 text-[13.5px] text-zinc-500 hover:text-zinc-300">
           <ArrowLeft className="h-3.5 w-3.5" /> Back to reports
         </Link>
         <div className="flex items-center gap-3">
-          <span className="text-[11px] text-zinc-600">Generated {now.toLocaleString("en-GB")}</span>
+          <span className="text-[12.5px] text-zinc-600">Generated {now.toLocaleString("en-GB")}</span>
           <PrintButton />
         </div>
       </div>
@@ -155,7 +155,7 @@ export default async function VendorSummaryReportPage({ params }: { params: Prom
                 {/* Document label */}
                 <div className="flex items-center gap-2 mb-3">
                   <Shield className="h-4 w-4 text-zinc-300 print:text-teal-600" strokeWidth={2} />
-                  <span className="text-[10px] font-semibold uppercase tracking-[0.22em] text-zinc-300 print:text-teal-700">
+                  <span className="text-[11.5px] font-semibold uppercase tracking-[0.22em] text-zinc-300 print:text-teal-700">
                     Vendor Risk Assessment Report
                   </span>
                 </div>
@@ -164,7 +164,7 @@ export default async function VendorSummaryReportPage({ params }: { params: Prom
                   {vendor.name}
                 </h1>
 
-                <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[12.5px] text-zinc-400 print:text-zinc-600">
+                <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[14px] text-zinc-400 print:text-zinc-600">
                   <span className="flex items-center gap-1.5"><Building2 className="h-3.5 w-3.5" />{vendor.category}</span>
                   <span className="flex items-center gap-1.5"><Globe className="h-3.5 w-3.5" />{vendor.country}</span>
                   <span className="flex items-center gap-1.5"><User className="h-3.5 w-3.5" />{vendor.ownerName}</span>
@@ -174,17 +174,17 @@ export default async function VendorSummaryReportPage({ params }: { params: Prom
                 {/* Flags */}
                 <div className="mt-3 flex flex-wrap gap-2">
                   {vendor.personalDataFlag && (
-                    <span className="rounded-full border border-violet-400/30 bg-violet-400/10 px-2.5 py-0.5 text-[10px] font-medium text-violet-300 print:border-violet-600 print:text-violet-700">
+                    <span className="rounded-full border border-violet-400/30 bg-violet-400/10 px-2.5 py-0.5 text-[11.5px] font-medium text-violet-300 print:border-violet-600 print:text-violet-700">
                       Processes Personal Data (PII)
                     </span>
                   )}
                   {vendor.aiUseFlag && (
-                    <span className="rounded-full border border-sky-400/30 bg-sky-400/10 px-2.5 py-0.5 text-[10px] font-medium text-sky-300 print:border-sky-600 print:text-sky-700">
+                    <span className="rounded-full border border-sky-400/30 bg-sky-400/10 px-2.5 py-0.5 text-[11.5px] font-medium text-sky-300 print:border-sky-600 print:text-sky-700">
                       AI in Scope
                     </span>
                   )}
                   {criticalDeps.length > 0 && (
-                    <span className="rounded-full border border-rose-400/30 bg-rose-400/10 px-2.5 py-0.5 text-[10px] font-medium text-rose-300 print:border-rose-600 print:text-rose-700">
+                    <span className="rounded-full border border-rose-400/30 bg-rose-400/10 px-2.5 py-0.5 text-[11.5px] font-medium text-rose-300 print:border-rose-600 print:text-rose-700">
                       Critical Business Service Dependency
                     </span>
                   )}
@@ -195,15 +195,15 @@ export default async function VendorSummaryReportPage({ params }: { params: Prom
               <div className="flex flex-col items-center gap-3 rounded-xl border border-white/10 bg-white/3 p-5 print:border-zinc-200 print:bg-zinc-50">
                 <ScoreRing score={overallRisk} tier={overallTier} />
                 <div className="text-center">
-                  <div className="text-[10px] uppercase tracking-widest text-zinc-500 print:text-zinc-500">Risk exposure</div>
+                  <div className="text-[11.5px] uppercase tracking-widest text-zinc-500 print:text-zinc-500">Risk exposure</div>
                   <div className={cn("text-sm font-semibold", overallMeta.cls.split(" ")[0])}>{overallMeta.label}</div>
-                  <div className="mt-1 text-[10px] text-zinc-600">{residual != null ? "Residual (post-controls)" : "Inherent (pre-controls)"}</div>
+                  <div className="mt-1 text-[11.5px] text-zinc-600">{residual != null ? "Residual (post-controls)" : "Inherent (pre-controls)"}</div>
                 </div>
               </div>
             </div>
 
             {/* Metadata strip */}
-            <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 border-t border-white/8 pt-4 text-[11px] text-zinc-500 print:border-zinc-200 print:text-zinc-500">
+            <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 border-t border-white/8 pt-4 text-[12.5px] text-zinc-500 print:border-zinc-200 print:text-zinc-500">
               <span className="flex items-center gap-1.5"><Calendar className="h-3.5 w-3.5" />Report generated: {fmtDate(now)}</span>
               <span className="flex items-center gap-1.5"><Calendar className="h-3.5 w-3.5" />Onboarded: {fmtDate(vendor.onboardedAt)}</span>
               {vendor.nextReassessmentAt && (
@@ -250,8 +250,8 @@ export default async function VendorSummaryReportPage({ params }: { params: Prom
 
           {vendor.notes && (
             <div className="mt-4 rounded-xl border border-white/8 bg-white/2 p-4 print:border-zinc-200 print:bg-zinc-50">
-              <p className="text-[11px] font-semibold uppercase tracking-wider text-zinc-500 print:text-zinc-500">Relationship Notes</p>
-              <p className="mt-1.5 text-[13px] leading-relaxed text-zinc-300 print:text-zinc-700">{vendor.notes}</p>
+              <p className="text-[12.5px] font-semibold uppercase tracking-wider text-zinc-500 print:text-zinc-500">Relationship Notes</p>
+              <p className="mt-1.5 text-[14.5px] leading-relaxed text-zinc-300 print:text-zinc-700">{vendor.notes}</p>
             </div>
           )}
         </ReportSection>
@@ -260,16 +260,16 @@ export default async function VendorSummaryReportPage({ params }: { params: Prom
         <ReportSection title="Inherent Risk Analysis" subtitle="Weighted triage factors — scored before control effectiveness is applied">
           <div className="space-y-3">
             {inherent.contributions.map((c) => (
-              <div key={c.key} className="flex items-center gap-4 text-[12.5px]">
+              <div key={c.key} className="flex items-center gap-4 text-[14px]">
                 <div className="w-44 shrink-0">
                   <div className="font-medium text-zinc-200 print:text-zinc-800">{c.label}</div>
-                  <div className="text-[10.5px] text-zinc-500 print:text-zinc-500">{c.inputLabel}</div>
+                  <div className="text-[12px] text-zinc-500 print:text-zinc-500">{c.inputLabel}</div>
                 </div>
                 <div className="flex-1">
                   <RiskBar value={c.value} />
                 </div>
                 <div className="w-32 text-right">
-                  <span className="font-mono text-[11px] text-zinc-400">
+                  <span className="font-mono text-[12.5px] text-zinc-400">
                     {c.value} × {(c.weight * 100).toFixed(0)}% = <span className="font-semibold text-zinc-100 print:text-zinc-800">{c.points}</span>
                   </span>
                 </div>
@@ -282,13 +282,13 @@ export default async function VendorSummaryReportPage({ params }: { params: Prom
                 <RiskBar value={inherent.score} />
               </div>
               <div className="w-32 text-right">
-                <span className={cn("rounded-full border px-2.5 py-0.5 text-[11px] font-semibold", TIER_META[inherent.tier].cls)}>
+                <span className={cn("rounded-full border px-2.5 py-0.5 text-[12.5px] font-semibold", TIER_META[inherent.tier].cls)}>
                   {inherent.score}/100 · {TIER_META[inherent.tier].label}
                 </span>
               </div>
             </div>
           </div>
-          <p className="mt-3 text-[11px] text-zinc-600">
+          <p className="mt-3 text-[12.5px] text-zinc-600">
             Weights: Service criticality 30% · Data sensitivity 25% · System access 20% · Dependency/concentration 15% · Geographic exposure 10%.
             Configurable; provisional and subject to faculty review. Score is a decision aid — no score alone approves or rejects a supplier.
           </p>
@@ -297,13 +297,13 @@ export default async function VendorSummaryReportPage({ params }: { params: Prom
         {/* ══ BUSINESS SERVICE DEPENDENCIES ══ */}
         <ReportSection title="Business Service Dependencies" subtitle="Services this vendor supports and the associated dependency levels">
           {deps.length === 0 ? (
-            <div className="rounded-xl border border-dashed border-white/10 py-8 text-center text-[12px] text-zinc-500 print:border-zinc-300">
+            <div className="rounded-xl border border-dashed border-white/10 py-8 text-center text-[13.5px] text-zinc-500 print:border-zinc-300">
               No business services mapped to this vendor.
             </div>
           ) : (
-            <table className="w-full text-[12.5px]">
+            <table className="w-full text-[14px]">
               <thead>
-                <tr className="border-b border-white/10 text-[10px] uppercase tracking-wider text-zinc-500 print:border-zinc-200">
+                <tr className="border-b border-white/10 text-[11.5px] uppercase tracking-wider text-zinc-500 print:border-zinc-200">
                   <th className="py-2.5 pr-3 text-left font-medium">Service</th>
                   <th className="px-3 py-2.5 text-left font-medium">Criticality</th>
                   <th className="px-3 py-2.5 text-left font-medium">Dependency Level</th>
@@ -317,11 +317,11 @@ export default async function VendorSummaryReportPage({ params }: { params: Prom
                   <tr key={vs.id} className="border-b border-white/5 last:border-0 print:border-zinc-100">
                     <td className="py-2.5 pr-3">
                       <div className="font-medium text-zinc-100 print:text-zinc-900">{service.name}</div>
-                      <div className="text-[10.5px] text-zinc-500">{service.description}</div>
+                      <div className="text-[12px] text-zinc-500">{service.description}</div>
                     </td>
                     <td className="px-3 py-2.5">
                       <span className={cn(
-                        "rounded-full border px-2 py-0.5 text-[10px] font-medium capitalize",
+                        "rounded-full border px-2 py-0.5 text-[11.5px] font-medium capitalize",
                         service.criticality === "critical" ? "border-rose-400/30 bg-rose-400/10 text-rose-300 print:text-rose-700"
                         : service.criticality === "high" ? "border-orange-400/30 bg-orange-400/10 text-orange-300 print:text-orange-700"
                         : service.criticality === "medium" ? "border-amber-400/30 bg-amber-400/10 text-amber-300 print:text-amber-700"
@@ -341,7 +341,7 @@ export default async function VendorSummaryReportPage({ params }: { params: Prom
                     <td className="px-3 py-2.5 text-zinc-400 print:text-zinc-600">
                       {service.rtoHours != null ? `${service.rtoHours}h` : "—"}
                     </td>
-                    <td className="py-2.5 pl-3 text-[11px] text-zinc-500 print:text-zinc-500">{vs.notes || "—"}</td>
+                    <td className="py-2.5 pl-3 text-[12.5px] text-zinc-500 print:text-zinc-500">{vs.notes || "—"}</td>
                   </tr>
                 ))}
               </tbody>
@@ -354,9 +354,9 @@ export default async function VendorSummaryReportPage({ params }: { params: Prom
           <ReportSection title="Current Assessment" subtitle={`Assessment v${latest.version} — ${latest.triggerReason ?? "Scheduled"}`}>
             <div className="grid gap-4 sm:grid-cols-2">
               {/* Assessment metadata */}
-              <div className="space-y-2.5 text-[12.5px]">
+              <div className="space-y-2.5 text-[14px]">
                 <InfoRow label="Status">
-                  <span className={cn("rounded-full border px-2.5 py-0.5 text-[10px] font-medium", (ASSESSMENT_STATUS_META[latest.status] ?? { cls: "border-zinc-500/40 bg-zinc-500/10 text-zinc-300" }).cls)}>
+                  <span className={cn("rounded-full border px-2.5 py-0.5 text-[11.5px] font-medium", (ASSESSMENT_STATUS_META[latest.status] ?? { cls: "border-zinc-500/40 bg-zinc-500/10 text-zinc-300" }).cls)}>
                     {(ASSESSMENT_STATUS_META[latest.status] ?? { label: latest.status }).label}
                   </span>
                 </InfoRow>
@@ -369,10 +369,10 @@ export default async function VendorSummaryReportPage({ params }: { params: Prom
 
               {/* Scores summary */}
               {latestBundle && (
-                <div className="space-y-2.5 text-[12.5px]">
+                <div className="space-y-2.5 text-[14px]">
                   <InfoRow label="Control effectiveness">
                     <span className="font-mono">{latestBundle.scores.control.score ?? "—"}</span>
-                    <span className="ml-1 text-[10px] text-zinc-500">({latestBundle.scores.control.answered}/{latestBundle.scores.control.total} answered)</span>
+                    <span className="ml-1 text-[11.5px] text-zinc-500">({latestBundle.scores.control.answered}/{latestBundle.scores.control.total} answered)</span>
                   </InfoRow>
                   <InfoRow label="Residual risk">
                     <span className="font-mono">{latestBundle.scores.residual ?? "—"}</span>
@@ -384,7 +384,7 @@ export default async function VendorSummaryReportPage({ params }: { params: Prom
                   </InfoRow>
                   <InfoRow label="Evidence confidence">
                     <span className="font-mono">{latestBundle.scores.confidence.score}%</span>
-                    <span className="ml-1 text-[10px] text-zinc-500">
+                    <span className="ml-1 text-[11.5px] text-zinc-500">
                       ({latestBundle.scores.confidence.covered}/{latestBundle.scores.confidence.required} evidence-backed)
                     </span>
                   </InfoRow>
@@ -395,8 +395,8 @@ export default async function VendorSummaryReportPage({ params }: { params: Prom
             {/* Reviewer rationale */}
             {latest.reviewerRationale && (
               <div className="mt-4 rounded-xl border border-violet-400/20 bg-violet-400/5 p-4 print:border-violet-200 print:bg-violet-50">
-                <p className="text-[10px] font-semibold uppercase tracking-wider text-violet-400 print:text-violet-700">Reviewer Rationale</p>
-                <p className="mt-1.5 text-[12.5px] leading-relaxed text-zinc-300 print:text-zinc-700">{latest.reviewerRationale}</p>
+                <p className="text-[11.5px] font-semibold uppercase tracking-wider text-violet-400 print:text-violet-700">Reviewer Rationale</p>
+                <p className="mt-1.5 text-[14px] leading-relaxed text-zinc-300 print:text-zinc-700">{latest.reviewerRationale}</p>
               </div>
             )}
 
@@ -408,16 +408,16 @@ export default async function VendorSummaryReportPage({ params }: { params: Prom
                 : latest.decision === "conditionally_approved" ? "border-white/35/20 bg-white/[0.04] print:border-teal-200 print:bg-teal-50"
                 : "border-orange-400/20 bg-orange-400/5 print:border-orange-200 print:bg-orange-50"
               )}>
-                <p className="text-[10px] font-semibold uppercase tracking-wider text-zinc-500 print:text-zinc-500">Decision</p>
+                <p className="text-[11.5px] font-semibold uppercase tracking-wider text-zinc-500 print:text-zinc-500">Decision</p>
                 <p className={cn(
-                  "mt-0.5 text-[12px] font-semibold capitalize",
+                  "mt-0.5 text-[13.5px] font-semibold capitalize",
                   latest.decision === "approved" ? "text-emerald-300 print:text-emerald-700"
                   : latest.decision === "conditionally_approved" ? "text-zinc-200 print:text-teal-700"
                   : "text-orange-300 print:text-orange-700"
                 )}>
                   {latest.decision?.replaceAll("_", " ")}
                 </p>
-                <p className="mt-1.5 text-[12.5px] leading-relaxed text-zinc-300 print:text-zinc-700">{latest.decisionRationale}</p>
+                <p className="mt-1.5 text-[14px] leading-relaxed text-zinc-300 print:text-zinc-700">{latest.decisionRationale}</p>
               </div>
             )}
           </ReportSection>
@@ -437,17 +437,17 @@ export default async function VendorSummaryReportPage({ params }: { params: Prom
             ].map(({ key, items, label, color }) => (
               <div key={key} className="rounded-lg border border-white/8 bg-white/2 p-2.5 text-center print:border-zinc-200">
                 <div className={cn("font-mono text-xl font-bold", color)}>{items.length}</div>
-                <div className="mt-0.5 text-[10px] text-zinc-500">{label}</div>
+                <div className="mt-0.5 text-[11.5px] text-zinc-500">{label}</div>
               </div>
             ))}
           </div>
 
           {vEvidence.length === 0 ? (
-            <p className="text-center text-[12px] text-zinc-500">No evidence items registered.</p>
+            <p className="text-center text-[13.5px] text-zinc-500">No evidence items registered.</p>
           ) : (
-            <table className="w-full text-[12px]">
+            <table className="w-full text-[13.5px]">
               <thead>
-                <tr className="border-b border-white/10 text-[10px] uppercase tracking-wider text-zinc-500 print:border-zinc-200">
+                <tr className="border-b border-white/10 text-[11.5px] uppercase tracking-wider text-zinc-500 print:border-zinc-200">
                   <th className="py-2.5 pr-3 text-left font-medium">Evidence Item</th>
                   <th className="px-3 py-2.5 text-left font-medium">Type</th>
                   <th className="px-3 py-2.5 text-left font-medium">Owner</th>
@@ -465,18 +465,18 @@ export default async function VendorSummaryReportPage({ params }: { params: Prom
                       <td className="py-2.5 pr-3 font-medium text-zinc-100 print:text-zinc-900">{ev.title}</td>
                       <td className="px-3 py-2.5 capitalize text-zinc-400 print:text-zinc-600">{ev.type}</td>
                       <td className="px-3 py-2.5 text-zinc-400 print:text-zinc-600">{ev.owner || "—"}</td>
-                      <td className="px-3 py-2.5 font-mono text-[11px] text-zinc-400 print:text-zinc-600">
+                      <td className="px-3 py-2.5 font-mono text-[12.5px] text-zinc-400 print:text-zinc-600">
                         {ev.validUntil ? (
                           <span className={eff === "stale" ? "text-amber-300 print:text-amber-700" : ""}>{fmtDate(ev.validUntil)}</span>
                         ) : "—"}
                       </td>
                       <td className="px-3 py-2.5">
-                        <span className={cn("inline-flex items-center gap-1.5 rounded-full border px-2 py-0.5 text-[10px] font-medium", meta.cls)}>
+                        <span className={cn("inline-flex items-center gap-1.5 rounded-full border px-2 py-0.5 text-[11.5px] font-medium", meta.cls)}>
                           <StatusDot status={eff} />
                           {meta.label}
                         </span>
                       </td>
-                      <td className="py-2.5 pl-3 text-[11px] text-zinc-500 print:text-zinc-500">
+                      <td className="py-2.5 pl-3 text-[12.5px] text-zinc-500 print:text-zinc-500">
                         {ev.reviewerNote || "—"}
                       </td>
                     </tr>
@@ -491,10 +491,10 @@ export default async function VendorSummaryReportPage({ params }: { params: Prom
         <ReportSection
           title="Resilience Readiness"
           subtitle="A separate dimension from the cybersecurity risk rating — reported independently"
-          badge={<span className={cn("rounded-full border px-2.5 py-0.5 text-[11px] font-semibold", RESILIENCE_META[resilienceScore.status].cls)}>{RESILIENCE_META[resilienceScore.status].label}</span>}
+          badge={<span className={cn("rounded-full border px-2.5 py-0.5 text-[12.5px] font-semibold", RESILIENCE_META[resilienceScore.status].cls)}>{RESILIENCE_META[resilienceScore.status].label}</span>}
         >
           <div className="grid gap-6 sm:grid-cols-2">
-            <div className="space-y-3 text-[12.5px]">
+            <div className="space-y-3 text-[14px]">
               {resilience ? (
                 <>
                   <InfoRow label="Continuity plan">
@@ -519,7 +519,7 @@ export default async function VendorSummaryReportPage({ params }: { params: Prom
                   </InfoRow>
                   {resilience.notes && (
                     <div className="rounded-lg border border-white/8 bg-white/2 p-3 print:border-zinc-200 print:bg-zinc-50">
-                      <p className="text-[11px] leading-relaxed text-zinc-400 print:text-zinc-600">{resilience.notes}</p>
+                      <p className="text-[12.5px] leading-relaxed text-zinc-400 print:text-zinc-600">{resilience.notes}</p>
                     </div>
                   )}
                 </>
@@ -532,9 +532,9 @@ export default async function VendorSummaryReportPage({ params }: { params: Prom
             <div className="space-y-3">
               {resilienceScore.parts.map((p) => (
                 <div key={p.label}>
-                  <div className="mb-1 flex items-center justify-between text-[11.5px]">
+                  <div className="mb-1 flex items-center justify-between text-[13px]">
                     <span className="text-zinc-400 print:text-zinc-600">{p.label}</span>
-                    <span className="font-mono text-[11px] text-zinc-300 print:text-zinc-700">{p.value}/100 × {(p.weight * 100).toFixed(0)}%</span>
+                    <span className="font-mono text-[12.5px] text-zinc-300 print:text-zinc-700">{p.value}/100 × {(p.weight * 100).toFixed(0)}%</span>
                   </div>
                   <div className="h-2 w-full rounded-full bg-white/8 print:bg-zinc-200">
                     <div
@@ -546,7 +546,7 @@ export default async function VendorSummaryReportPage({ params }: { params: Prom
               ))}
               {resilienceScore.score != null && (
                 <div className="mt-3 flex items-center justify-between rounded-lg border border-white/8 bg-white/2 px-3 py-2 print:border-zinc-200">
-                  <span className="text-[12px] font-semibold text-zinc-200 print:text-zinc-800">Composite Readiness Score</span>
+                  <span className="text-[13.5px] font-semibold text-zinc-200 print:text-zinc-800">Composite Readiness Score</span>
                   <span className="font-mono text-lg font-bold" style={{ color: RESILIENCE_META[resilienceScore.status].hex }}>
                     {resilienceScore.score}/100
                   </span>
@@ -567,14 +567,14 @@ export default async function VendorSummaryReportPage({ params }: { params: Prom
             />
             <div className="mt-3 space-y-2.5">
               {openFindings.length === 0 ? (
-                <p className="text-[11px] text-zinc-600">No open findings.</p>
+                <p className="text-[12.5px] text-zinc-600">No open findings.</p>
               ) : openFindings.map((f) => (
                 <div key={f.id} className="rounded-lg border border-white/6 bg-white/2 p-2.5 print:border-zinc-200">
                   <div className="flex items-start gap-2">
                     <SeverityIcon severity={f.severity} />
                     <div>
-                      <p className="text-[12px] font-medium text-zinc-100 print:text-zinc-900">{f.title}</p>
-                      <p className="mt-0.5 text-[10.5px] text-zinc-500">{f.status.replaceAll("_", " ")} · {f.severity}</p>
+                      <p className="text-[13.5px] font-medium text-zinc-100 print:text-zinc-900">{f.title}</p>
+                      <p className="mt-0.5 text-[12px] text-zinc-500">{f.status.replaceAll("_", " ")} · {f.severity}</p>
                     </div>
                   </div>
                 </div>
@@ -591,13 +591,13 @@ export default async function VendorSummaryReportPage({ params }: { params: Prom
             />
             <div className="mt-3 space-y-2.5">
               {openActions.length === 0 ? (
-                <p className="text-[11px] text-zinc-600">No open actions.</p>
+                <p className="text-[12.5px] text-zinc-600">No open actions.</p>
               ) : openActions.map((a) => {
                 const overdue = a.dueAt && a.dueAt < new Date();
                 return (
                   <div key={a.id} className="rounded-lg border border-white/6 bg-white/2 p-2.5 print:border-zinc-200">
-                    <p className="text-[12px] font-medium text-zinc-100 print:text-zinc-900">{a.title}</p>
-                    <div className="mt-1 flex items-center gap-2 text-[10.5px]">
+                    <p className="text-[13.5px] font-medium text-zinc-100 print:text-zinc-900">{a.title}</p>
+                    <div className="mt-1 flex items-center gap-2 text-[12px]">
                       <span className="text-zinc-500">{a.ownerName}</span>
                       {a.dueAt && (
                         <span className={overdue ? "text-rose-400 print:text-rose-600" : "text-zinc-500"}>
@@ -616,11 +616,11 @@ export default async function VendorSummaryReportPage({ params }: { params: Prom
             <SectionLabel title="Active Exceptions" count={activeExceptions.length} countColor="text-orange-300" />
             <div className="mt-3 space-y-2.5">
               {activeExceptions.length === 0 ? (
-                <p className="text-[11px] text-zinc-600">No active exceptions.</p>
+                <p className="text-[12.5px] text-zinc-600">No active exceptions.</p>
               ) : activeExceptions.map((e) => (
                 <div key={e.id} className="rounded-lg border border-orange-400/15 bg-orange-400/5 p-2.5 print:border-orange-200 print:bg-orange-50">
-                  <p className="text-[12px] font-medium text-zinc-100 print:text-zinc-900">{e.title}</p>
-                  <p className="mt-0.5 text-[10.5px] capitalize text-zinc-500">{e.status} · expires {fmtDate(e.expiresAt)}</p>
+                  <p className="text-[13.5px] font-medium text-zinc-100 print:text-zinc-900">{e.title}</p>
+                  <p className="mt-0.5 text-[12px] capitalize text-zinc-500">{e.status} · expires {fmtDate(e.expiresAt)}</p>
                 </div>
               ))}
             </div>
@@ -641,10 +641,10 @@ export default async function VendorSummaryReportPage({ params }: { params: Prom
                   <div key={domain} className="rounded-xl border border-white/8 bg-white/1 p-4 print:border-zinc-200">
                     <div className="flex flex-wrap items-start justify-between gap-2">
                       <div>
-                        <h4 className="text-[13px] font-semibold text-zinc-100 print:text-zinc-900">{domain}</h4>
-                        <p className="text-[11px] text-zinc-500">{answered}/{rows.length} answered ({pct}%)</p>
+                        <h4 className="text-[14.5px] font-semibold text-zinc-100 print:text-zinc-900">{domain}</h4>
+                        <p className="text-[12.5px] text-zinc-500">{answered}/{rows.length} answered ({pct}%)</p>
                       </div>
-                      <div className="flex items-center gap-3 text-[11px]">
+                      <div className="flex items-center gap-3 text-[12.5px]">
                         {yes > 0 && <span className="text-emerald-300 print:text-emerald-700"><CheckCircle2 className="inline h-3 w-3" /> {yes} yes</span>}
                         {partial > 0 && <span className="text-amber-300 print:text-amber-700">~ {partial} partial</span>}
                         {no > 0 && <span className="text-rose-300 print:text-rose-700"><XCircle className="inline h-3 w-3" /> {no} no</span>}
@@ -666,7 +666,7 @@ export default async function VendorSummaryReportPage({ params }: { params: Prom
 
         {/* ══ SCORING MODEL DISCLOSURE ══ */}
         <ReportSection title="Scoring Model Transparency" subtitle="All weights shown — configurable, under faculty review">
-          <div className="grid gap-3 text-[12px] sm:grid-cols-5">
+          <div className="grid gap-3 text-[13.5px] sm:grid-cols-5">
             {[
               ["Service Criticality", "30%"],
               ["Data Sensitivity", "25%"],
@@ -676,11 +676,11 @@ export default async function VendorSummaryReportPage({ params }: { params: Prom
             ].map(([label, weight]) => (
               <div key={label} className="rounded-lg border border-white/8 bg-white/2 p-3 print:border-zinc-200">
                 <div className="font-medium text-zinc-200 print:text-zinc-800">{label}</div>
-                <div className="mt-1 font-mono text-[11px] text-zinc-200 print:text-teal-700">{weight}</div>
+                <div className="mt-1 font-mono text-[12.5px] text-zinc-200 print:text-teal-700">{weight}</div>
               </div>
             ))}
           </div>
-          <div className="mt-3 rounded-lg border border-white/6 bg-white/1 p-3.5 text-[11.5px] leading-relaxed text-zinc-500 print:border-zinc-200 print:text-zinc-500">
+          <div className="mt-3 rounded-lg border border-white/6 bg-white/1 p-3.5 text-[13px] leading-relaxed text-zinc-500 print:border-zinc-200 print:text-zinc-500">
             <strong className="text-zinc-400 print:text-zinc-600">Residual formula:</strong> Residual = Inherent × (1 − 0.65 × Control Effectiveness / 100).
             Resilience readiness: Plan 50% · Last exercise outcome 40% · Exercise recency 10%.
             Confidence: weighted average of evidence status across evidence-required answers.
@@ -690,7 +690,7 @@ export default async function VendorSummaryReportPage({ params }: { params: Prom
 
         {/* ══ FOOTER ══ */}
         <div className="mt-6 border-t border-white/8 pb-8 pt-4 print:border-zinc-200">
-          <div className="flex flex-wrap items-center justify-between gap-2 text-[10.5px] text-zinc-600">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-[12px] text-zinc-600">
             <div>
               <span className="font-semibold text-zinc-500 print:text-zinc-500">VRAP</span> — Vendor Risk Assessment Portal
               · Built by Dhanraj Rana · Hackathon Showcase
@@ -744,7 +744,7 @@ function ReportSection({
         <div className="flex items-center justify-between gap-3">
           <div>
             <h3 className="font-display text-[15px] font-semibold tracking-tight text-zinc-100 print:text-zinc-900">{title}</h3>
-            {subtitle && <p className="mt-0.5 text-[11px] text-zinc-500">{subtitle}</p>}
+            {subtitle && <p className="mt-0.5 text-[12.5px] text-zinc-500">{subtitle}</p>}
           </div>
           {badge}
         </div>
@@ -757,8 +757,8 @@ function ReportSection({
 function InfoRow({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div className="flex items-baseline gap-3">
-      <span className="w-40 shrink-0 text-[11px] font-medium uppercase tracking-wider text-zinc-500 print:text-zinc-500">{label}</span>
-      <span className="text-[12.5px] text-zinc-300 print:text-zinc-700">{children}</span>
+      <span className="w-40 shrink-0 text-[12.5px] font-medium uppercase tracking-wider text-zinc-500 print:text-zinc-500">{label}</span>
+      <span className="text-[14px] text-zinc-300 print:text-zinc-700">{children}</span>
     </div>
   );
 }
@@ -766,7 +766,7 @@ function InfoRow({ label, children }: { label: string; children: React.ReactNode
 function SectionLabel({ title, count, countColor }: { title: string; count: number; countColor?: string }) {
   return (
     <div className="flex items-center justify-between">
-      <h4 className="text-[13px] font-semibold text-zinc-100 print:text-zinc-900">{title}</h4>
+      <h4 className="text-[14.5px] font-semibold text-zinc-100 print:text-zinc-900">{title}</h4>
       <span className={cn("font-mono text-xl font-bold", countColor ?? "text-zinc-300")}>{count}</span>
     </div>
   );

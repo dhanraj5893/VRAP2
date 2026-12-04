@@ -21,7 +21,7 @@ export function AutoSubmitSelect({
       ref={ref}
       name={name}
       defaultValue={defaultValue}
-      className={className ?? "select !w-auto !py-1 !text-[11px]"}
+      className={className ?? "select !w-auto !py-1 !text-[12.5px]"}
       onChange={() => ref.current?.form?.requestSubmit()}
     >
       {options.map((o) => (

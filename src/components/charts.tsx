@@ -92,7 +92,7 @@ export function EvidenceDonut({ data }: { data: { name: string; value: number; f
       </ResponsiveContainer>
       <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
         <span className="font-mono text-2xl font-semibold tabular-nums text-slate-100">{total}</span>
-        <span className="mt-0.5 text-[10px] font-medium uppercase tracking-wider text-slate-400">total items</span>
+        <span className="mt-0.5 text-[11.5px] font-medium uppercase tracking-wider text-slate-400">total items</span>
       </div>
     </div>
   );

@@ -143,7 +143,7 @@ export function Sidebar({
                         href={item.href}
                         onClick={() => setOpenMenu(null)}
                         className={cn(
-                          "flex items-center gap-2.5 rounded-lg px-3 py-2 text-[13px] font-medium transition-colors duration-200",
+                          "flex items-center gap-2.5 rounded-lg px-3 py-2 text-[14.5px] font-medium transition-colors duration-200",
                           isActive(item.href) ? "bg-white/10 text-zinc-100" : "text-zinc-400 hover:bg-white/[0.05] hover:text-zinc-200",
                         )}
                       >
@@ -179,7 +179,7 @@ export function Sidebar({
                         href={item.href}
                         onClick={() => setOpenMenu(null)}
                         className={cn(
-                          "flex items-center gap-2.5 rounded-lg px-3 py-2 text-[13px] font-medium transition-colors duration-200",
+                          "flex items-center gap-2.5 rounded-lg px-3 py-2 text-[14.5px] font-medium transition-colors duration-200",
                           isActive(item.href) ? "bg-white/10 text-zinc-100" : "text-zinc-400 hover:bg-white/[0.05] hover:text-zinc-200",
                         )}
                       >
@@ -196,12 +196,12 @@ export function Sidebar({
           {/* User + Mobile toggle */}
           <div className="flex items-center gap-2.5">
             <div className="hidden items-center gap-2.5 rounded-xl border border-blue-200/15 bg-blue-950/40 py-1 pl-2 pr-1.5 sm:flex">
-              <div className="flex h-6 w-6 items-center justify-center rounded-md bg-blue-400/15 text-[10px] font-semibold text-blue-100">
+              <div className="flex h-6 w-6 items-center justify-center rounded-md bg-blue-400/15 text-[11.5px] font-semibold text-blue-100">
                 {user.name.split(" ").map((p) => p[0]).slice(0, 2).join("")}
               </div>
               <div className="leading-tight">
-                <div className="text-[12px] font-medium text-slate-100">{user.name}</div>
-                <div className="text-[10px] text-slate-400">{ROLE_LABELS[user.role] ?? user.role}</div>
+                <div className="text-[13.5px] font-medium text-slate-100">{user.name}</div>
+                <div className="text-[11.5px] text-slate-400">{ROLE_LABELS[user.role] ?? user.role}</div>
               </div>
               <form action={logoutAction}>
                 <button
@@ -267,11 +267,11 @@ export function Sidebar({
 
           <div className="flex items-center justify-between border-t border-white/8 px-6 py-4">
             <div>
-              <div className="text-[13px] font-medium text-zinc-200">{user.name}</div>
-              <div className="text-[11px] text-zinc-500">{ROLE_LABELS[user.role] ?? user.role}</div>
+              <div className="text-[14.5px] font-medium text-zinc-200">{user.name}</div>
+              <div className="text-[12.5px] text-zinc-500">{ROLE_LABELS[user.role] ?? user.role}</div>
             </div>
             <form action={logoutAction}>
-              <button className="btn btn-ghost text-[12px]">
+              <button className="btn btn-ghost text-[13.5px]">
                 <LogOut className="h-3.5 w-3.5" /> Sign out
               </button>
             </form>

@@ -28,16 +28,16 @@ function FactorSelect({
 }) {
   return (
     <div>
-      <label className="mb-1 flex items-baseline justify-between text-[12px] font-medium text-zinc-300">
+      <label className="mb-1 flex items-baseline justify-between text-[13.5px] font-medium text-zinc-300">
         <span>{label}</span>
-        <span className="font-mono text-[10px] text-zinc-500">weight {(weight * 100).toFixed(0)}%</span>
+        <span className="font-mono text-[11.5px] text-zinc-500">weight {(weight * 100).toFixed(0)}%</span>
       </label>
       <select name={name} defaultValue={defaultValue} className="select">
         {LEVELS.map((l) => (
           <option key={l} value={l}>{l} — {FACTOR_LABELS[l]}</option>
         ))}
       </select>
-      <p className="mt-1 text-[11px] leading-snug text-zinc-600">{help}</p>
+      <p className="mt-1 text-[12.5px] leading-snug text-zinc-600">{help}</p>
     </div>
   );
 }
@@ -49,14 +49,14 @@ export default async function NewVendorPage() {
 
   return (
     <div className="mx-auto max-w-4xl space-y-5">
-      <Link href="/vendors" className="inline-flex items-center gap-1.5 text-[12px] text-zinc-500 hover:text-zinc-300">
+      <Link href="/vendors" className="inline-flex items-center gap-1.5 text-[13.5px] text-zinc-500 hover:text-zinc-300">
         <ArrowLeft className="h-3.5 w-3.5" /> Back to register
       </Link>
 
       <header>
-        <div className="text-[11px] font-medium uppercase tracking-[0.18em] text-zinc-400">Module 1 · Intake</div>
+        <div className="text-[12.5px] font-medium uppercase tracking-[0.18em] text-zinc-400">Module 1 · Intake</div>
         <h1 className="font-display mt-1 text-2xl font-bold tracking-tight text-zinc-50">Vendor intake &amp; classification</h1>
-        <p className="mt-1 text-[13px] text-zinc-500">
+        <p className="mt-1 text-[14.5px] text-zinc-500">
           Register the supplier, record exposure factors and map the business services that depend on them.
           These inputs drive the explainable inherent-exposure score.
         </p>
@@ -67,11 +67,11 @@ export default async function NewVendorPage() {
           <SectionTitle title="Vendor profile" />
           <div className="grid gap-4 md:grid-cols-2">
             <div>
-              <label className="mb-1 block text-[12px] font-medium text-zinc-300">Vendor name *</label>
+              <label className="mb-1 block text-[13.5px] font-medium text-zinc-300">Vendor name *</label>
               <input name="name" required className="input" placeholder="e.g. Nimbus Cloud Hosting" />
             </div>
             <div>
-              <label className="mb-1 block text-[12px] font-medium text-zinc-300">Category</label>
+              <label className="mb-1 block text-[13.5px] font-medium text-zinc-300">Category</label>
               <select name="category" className="select" defaultValue="Cloud hosting / IaaS">
                 {["Cloud hosting / IaaS", "SaaS - business application", "SaaS - payroll", "SaaS - CRM", "SaaS - analytics", "Managed security services", "Managed IT services", "Data processing", "Logistics services", "Professional services", "Office supplies", "Other"].map((c) => (
                   <option key={c}>{c}</option>
@@ -79,31 +79,31 @@ export default async function NewVendorPage() {
               </select>
             </div>
             <div>
-              <label className="mb-1 block text-[12px] font-medium text-zinc-300">Country / hosting locations</label>
+              <label className="mb-1 block text-[13.5px] font-medium text-zinc-300">Country / hosting locations</label>
               <input name="country" className="input" placeholder="e.g. India (DCs: Mumbai, Singapore)" />
             </div>
             <div>
-              <label className="mb-1 block text-[12px] font-medium text-zinc-300">Internal relationship owner</label>
+              <label className="mb-1 block text-[13.5px] font-medium text-zinc-300">Internal relationship owner</label>
               <input name="ownerName" className="input" placeholder="e.g. K. Deshmukh (IT Infra)" />
             </div>
             <div>
-              <label className="mb-1 block text-[12px] font-medium text-zinc-300">Vendor contact name</label>
+              <label className="mb-1 block text-[13.5px] font-medium text-zinc-300">Vendor contact name</label>
               <input name="contactName" className="input" />
             </div>
             <div>
-              <label className="mb-1 block text-[12px] font-medium text-zinc-300">Vendor contact email</label>
+              <label className="mb-1 block text-[13.5px] font-medium text-zinc-300">Vendor contact email</label>
               <input name="contactEmail" type="email" className="input" />
             </div>
             <div className="md:col-span-2">
-              <label className="mb-1 block text-[12px] font-medium text-zinc-300">Notes</label>
+              <label className="mb-1 block text-[13.5px] font-medium text-zinc-300">Notes</label>
               <textarea name="notes" rows={2} className="textarea" placeholder="Context, contract notes, prior incidents…" />
             </div>
             <div className="flex items-center gap-6 md:col-span-2">
-              <label className="flex items-center gap-2 text-[12px] text-zinc-300">
+              <label className="flex items-center gap-2 text-[13.5px] text-zinc-300">
                 <input type="checkbox" name="personalDataFlag" className="accent-teal-400" />
                 Processes personal data <span className="text-zinc-600">(DPDP screening flag)</span>
               </label>
-              <label className="flex items-center gap-2 text-[12px] text-zinc-300">
+              <label className="flex items-center gap-2 text-[13.5px] text-zinc-300">
                 <input type="checkbox" name="aiUseFlag" className="accent-teal-400" />
                 Uses AI in service delivery <span className="text-zinc-600">(AI-governance flag)</span>
               </label>
@@ -122,7 +122,7 @@ export default async function NewVendorPage() {
             <FactorSelect name="systemAccess" label="System access / integration" weight={INHERENT_WEIGHTS.systemAccess} defaultValue={3} help="Depth of access: none → data feed → API integration → privileged admin." />
             <FactorSelect name="geographicExposure" label="Geographic exposure" weight={INHERENT_WEIGHTS.geographicExposure} defaultValue={2} help="Jurisdictional, concentration and third-country transfer considerations." />
           </div>
-          <div className="mt-3 flex items-start gap-2 rounded-lg border border-white/6 bg-white/2 px-3 py-2.5 text-[11.5px] leading-relaxed text-zinc-500">
+          <div className="mt-3 flex items-start gap-2 rounded-lg border border-white/6 bg-white/2 px-3 py-2.5 text-[13px] leading-relaxed text-zinc-500">
             <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-zinc-300" strokeWidth={1.8} />
             Dependency / concentration (15%) is derived automatically from the service mapping below:
             a primary provider with high concentration scores highest. Nothing is hidden.
@@ -134,26 +134,26 @@ export default async function NewVendorPage() {
           <div className="space-y-2.5">
             {services.map((s) => (
               <div key={s.id} className="grid grid-cols-[1fr_150px_120px] items-center gap-3 rounded-lg border border-white/6 bg-white/2 px-3.5 py-2.5">
-                <label className="flex items-center gap-2.5 text-[13px] text-zinc-200">
+                <label className="flex items-center gap-2.5 text-[14.5px] text-zinc-200">
                   <input type="checkbox" name="serviceIds" value={s.id} className="accent-teal-400" />
                   <span>
                     {s.name}
-                    <span className="ml-2 text-[10px] uppercase tracking-wider text-zinc-500">{s.criticality}</span>
+                    <span className="ml-2 text-[11.5px] uppercase tracking-wider text-zinc-500">{s.criticality}</span>
                   </span>
                 </label>
-                <select name={`depLevel_${s.id}`} className="select !py-1 !text-[12px]" defaultValue="partial">
+                <select name={`depLevel_${s.id}`} className="select !py-1 !text-[13.5px]" defaultValue="partial">
                   <option value="primary">Primary provider</option>
                   <option value="partial">Partial dependency</option>
                   <option value="backup">Backup provider</option>
                 </select>
-                <input name={`conc_${s.id}`} type="number" min={0} max={100} placeholder="% conc." className="input !py-1 !text-[12px]" />
+                <input name={`conc_${s.id}`} type="number" min={0} max={100} placeholder="% conc." className="input !py-1 !text-[13.5px]" />
               </div>
             ))}
           </div>
         </Card>
 
         <div className="flex items-center justify-between">
-          <label className="flex items-center gap-2 text-[13px] text-zinc-300">
+          <label className="flex items-center gap-2 text-[14.5px] text-zinc-300">
             <input type="checkbox" name="startAssessment" defaultChecked className="accent-teal-400" />
             Issue the standard questionnaire immediately (v1)
           </label>

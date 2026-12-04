@@ -25,7 +25,7 @@ export function LoginForm({ loginAction }: { loginAction: (formData: FormData) =
   return (
     <div className="space-y-5">
       <div>
-        <div className="mb-2 text-[11px] font-medium uppercase tracking-wider text-zinc-500">
+        <div className="mb-2 text-[12.5px] font-medium uppercase tracking-wider text-zinc-500">
           Quick fill demo persona
         </div>
         <div className="flex flex-wrap gap-1.5">
@@ -34,7 +34,7 @@ export function LoginForm({ loginAction }: { loginAction: (formData: FormData) =
               key={p.label}
               type="button"
               onClick={() => pickPersona(p)}
-              className={`rounded-lg border px-2.5 py-1.5 text-[11.5px] font-medium transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+              className={`rounded-lg border px-2.5 py-1.5 text-[13px] font-medium transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                 selected === p.label
                   ? "border-blue-300/40 bg-blue-400/20 text-blue-50"
                   : "border-blue-200/15 bg-blue-950/35 text-slate-300 hover:border-blue-200/30 hover:text-white"
@@ -48,7 +48,7 @@ export function LoginForm({ loginAction }: { loginAction: (formData: FormData) =
 
       <form action={loginAction} className="space-y-4">
         <div>
-          <label htmlFor="email" className="mb-1.5 block text-[11px] font-medium uppercase tracking-[0.14em] text-zinc-500">
+          <label htmlFor="email" className="mb-1.5 block text-[12.5px] font-medium uppercase tracking-[0.14em] text-zinc-500">
             Email / user ID
           </label>
           <div className="relative">
@@ -72,7 +72,7 @@ export function LoginForm({ loginAction }: { loginAction: (formData: FormData) =
         </div>
 
         <div>
-          <label htmlFor="password" className="mb-1.5 block text-[11px] font-medium uppercase tracking-[0.14em] text-zinc-500">
+          <label htmlFor="password" className="mb-1.5 block text-[12.5px] font-medium uppercase tracking-[0.14em] text-zinc-500">
             Password
           </label>
           <div className="relative">
@@ -94,7 +94,7 @@ export function LoginForm({ loginAction }: { loginAction: (formData: FormData) =
           </div>
         </div>
 
-        <button type="submit" className="btn btn-primary w-full justify-center !py-2.5 text-[13px]">
+        <button type="submit" className="btn btn-primary w-full justify-center !py-2.5 text-[14.5px]">
           Sign in to workspace
           <ArrowRight className="h-4 w-4" strokeWidth={1.8} />
         </button>
