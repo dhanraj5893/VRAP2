@@ -85,11 +85,19 @@ if (usePglite) {
   db = drizzlePg(pool, { schema });
   if (!globalForDb.__arenaPgReady) {
     globalForDb.__arenaPgReady = (async () => {
-      for (const stmt of DDL_STATEMENTS) {
-        await pool.query(stmt);
+      // Fast path: if the users table already exists and has rows, skip DDL & seeding.
+      try {
+        const existing = await db.select({ id: schema.users.id }).from(schema.users).limit(1);
+        if (existing.length > 0) {
+          globalForDb.__arenaPgSeeded = true;
+          return;
+        }
+      } catch {
+        // Table doesn't exist yet — run DDL in a single round-trip below.
+        await pool.query(DDL_STATEMENTS.join(";\n"));
       }
       if (!process.env.VRAP_SKIP_AUTOSEED && !globalForDb.__arenaPgSeeded) {
-        const existing = await db.select().from(schema.users).limit(1);
+        const existing = await db.select({ id: schema.users.id }).from(schema.users).limit(1);
         if (existing.length === 0) {
           globalForDb.__arenaPgBootstrapping = true;
           try {
