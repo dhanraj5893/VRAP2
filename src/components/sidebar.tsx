@@ -95,8 +95,8 @@ export function Sidebar({
               <ShieldCheck className="h-4 w-4" strokeWidth={2} />
             </div>
             <div className="flex items-baseline gap-2">
-              <span className="font-display text-[15px] font-semibold tracking-tight text-zinc-100">VRAP</span>
-              <span className="hidden text-[11px] text-zinc-500 sm:inline">Risk Portal</span>
+              <span className="font-display text-base font-semibold tracking-tight text-zinc-100">VRAP</span>
+              <span className="hidden text-xs text-zinc-500 sm:inline">Risk Portal</span>
             </div>
           </Link>
 
@@ -110,7 +110,7 @@ export function Sidebar({
                   href={item.href}
                   onClick={() => setOpenMenu(null)}
                   className={cn(
-                    "flex items-center gap-2 rounded-lg px-3 py-1.5 text-[13px] font-medium transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
+                    "flex items-center gap-2 rounded-lg px-3 py-1.5 text-sm font-medium transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
                     active ? "bg-white/10 text-zinc-100" : "text-zinc-400 hover:bg-white/[0.05] hover:text-zinc-200",
                   )}
                 >
@@ -126,7 +126,7 @@ export function Sidebar({
                   type="button"
                   onClick={() => setOpenMenu((m) => (m === "gov" ? null : "gov"))}
                   className={cn(
-                    "flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-[13px] font-medium transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
+                    "flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
                     govActive || openMenu === "gov"
                       ? "bg-white/10 text-zinc-100"
                       : "text-zinc-400 hover:bg-white/[0.05] hover:text-zinc-200",
@@ -162,7 +162,7 @@ export function Sidebar({
                   type="button"
                   onClick={() => setOpenMenu((m) => (m === "sys" ? null : "sys"))}
                   className={cn(
-                    "flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-[13px] font-medium transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
+                    "flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
                     sysActive || openMenu === "sys"
                       ? "bg-white/10 text-zinc-100"
                       : "text-zinc-400 hover:bg-white/[0.05] hover:text-zinc-200",

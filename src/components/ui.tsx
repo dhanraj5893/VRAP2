@@ -28,8 +28,8 @@ export function SectionTitle({
   return (
     <div className={cn("mb-4 flex items-start justify-between gap-4", className)}>
       <div>
-        <h2 className="font-display text-[15px] font-semibold tracking-tight text-zinc-100">{title}</h2>
-        {hint ? <p className="mt-0.5 text-xs text-zinc-500">{hint}</p> : null}
+        <h2 className="font-display text-base font-semibold tracking-tight text-zinc-100">{title}</h2>
+        {hint ? <p className="mt-0.5 text-[13px] text-zinc-500">{hint}</p> : null}
       </div>
       {right}
     </div>
@@ -153,9 +153,9 @@ export function KpiCard({
     tone === "danger" ? "text-rose-300/90" : tone === "warn" ? "text-amber-300/90" : tone === "good" ? "text-emerald-300/90" : "text-zinc-100";
   return (
     <div className="card card-hover p-4">
-      <div className="text-[11px] font-medium uppercase tracking-wider text-zinc-500">{label}</div>
-      <div className={cn("mt-2 font-mono text-[26px] font-semibold leading-none", toneCls)}>{value}</div>
-      {sub && <div className="mt-1.5 text-[11px] text-zinc-500">{sub}</div>}
+      <div className="text-xs font-medium uppercase tracking-wider text-zinc-500">{label}</div>
+      <div className={cn("mt-2 font-mono text-[28px] font-semibold leading-none", toneCls)}>{value}</div>
+      {sub && <div className="mt-1.5 text-xs text-zinc-500">{sub}</div>}
     </div>
   );
 }
