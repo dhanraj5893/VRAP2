@@ -260,7 +260,7 @@ export default async function VendorDetailPage({ params }: { params: Promise<{ i
                 {vEvidence.map((ev) => {
                   const eff = effectiveEvidenceStatus(ev.status, ev.validUntil);
                   return (
-                    <tr key={ev.id} className="table-row border-b border-white/5 align-top last:border-0">
+                    <tr key={ev.id} className="hover-row border-b border-white/5 align-top last:border-0">
                       <td className="py-2.5 pr-3">
                         <div className="flex items-center gap-1.5 font-medium text-zinc-100">
                           <FileText className="h-3.5 w-3.5 shrink-0 text-zinc-500" />

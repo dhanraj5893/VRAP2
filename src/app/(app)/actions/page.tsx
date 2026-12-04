@@ -62,7 +62,7 @@ export default async function ActionsPage({
                 const d = daysFromNow(a.dueAt);
                 const isOverdue = a.status !== "done" && d != null && d < 0;
                 return (
-                  <tr key={a.id} className="table-row border-b border-white/5 last:border-0">
+                  <tr key={a.id} className="hover-row border-b border-white/5 last:border-0">
                     <td className={cn("max-w-md px-5 py-3", a.status === "done" && "text-zinc-500 line-through")}>{a.title}</td>
                     <td className="px-3 py-3">
                       <Link href={`/vendors/${a.vendorId}`} className="text-zinc-300 hover:text-white">{vendorName}</Link>
@@ -100,7 +100,7 @@ export default async function ActionsPage({
         <div className="divide-y divide-white/5">
           {findingRows.length === 0 && <p className="px-5 py-8 text-center text-[12.5px] text-zinc-500">No findings recorded.</p>}
           {findingRows.map(({ finding: f, vendorName }) => (
-            <div key={f.id} className="table-row flex flex-wrap items-center gap-3 px-5 py-3.5">
+            <div key={f.id} className="hover-row flex flex-wrap items-center gap-3 px-5 py-3.5">
               <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-2">
                   <Link href={`/vendors/${f.vendorId}`} className="text-[13px] font-medium text-zinc-100 hover:text-white">{f.title}</Link>

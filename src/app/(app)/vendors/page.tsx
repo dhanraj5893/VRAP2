@@ -92,7 +92,7 @@ export default async function VendorsPage({
               </thead>
               <tbody>
                 {summaries.map((s) => (
-                  <tr key={s.vendor.id} className="table-row border-b border-white/5 last:border-0">
+                  <tr key={s.vendor.id} className="hover-row border-b border-white/5 last:border-0">
                     <td className="px-5 py-3.5">
                       <Link href={`/vendors/${s.vendor.id}`} className="font-medium text-zinc-100 hover:text-white">
                         {s.vendor.name}

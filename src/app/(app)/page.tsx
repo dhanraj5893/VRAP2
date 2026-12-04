@@ -237,7 +237,7 @@ export default async function DashboardPage() {
                   {priority.map((s) => {
                     const due = daysFromNow(s.vendor.nextReassessmentAt);
                     return (
-                      <tr key={s.vendor.id} className="table-row hover:bg-white/[0.025]">
+                      <tr key={s.vendor.id} className="hover-row">
                         <td className="px-5 py-3.5">
                           <Link href={`/vendors/${s.vendor.id}`} className="font-medium text-zinc-100 hover:text-white">{s.vendor.name}</Link>
                           <div className="text-[11px] text-zinc-500">{s.vendor.category}</div>

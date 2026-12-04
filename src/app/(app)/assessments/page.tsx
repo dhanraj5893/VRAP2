@@ -55,7 +55,7 @@ export default async function AssessmentsPage() {
                   <Link
                     key={a.id}
                     href={`/assessments/${a.id}`}
-                    className="table-row group flex items-center gap-4 border-b border-white/5 px-5 py-3.5 last:border-0"
+                    className="hover-row group flex items-center gap-4 border-b border-white/5 px-5 py-3.5 last:border-0"
                   >
                     <span className="w-10 shrink-0 font-mono text-[12px] font-semibold text-zinc-400">v{a.version}</span>
                     <div className="min-w-0 flex-1">

@@ -158,7 +158,7 @@ p {
   background: rgba(251, 113, 133, 0.15);
 }
 
-.table-row {
+.hover-row {
   transition: background-color 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -168,8 +168,8 @@ p {
     transition-duration: 0.01ms !important;
   }
 }
-.table-row:hover {
-  background: rgba(255, 255, 255, 0.02);
+.hover-row:hover {
+  background: rgba(147, 197, 253, 0.05);
 }
 
 @media print {

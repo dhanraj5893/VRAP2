@@ -196,7 +196,7 @@ export default async function ReportsPage() {
                 return (
                   <tr
                     key={s.vendor.id}
-                    className="table-row border-b border-white/5 last:border-0"
+                    className="hover-row border-b border-white/5 last:border-0"
                   >
                     <td className="px-5 py-3">
                       <Link
