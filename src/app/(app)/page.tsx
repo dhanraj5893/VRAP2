@@ -307,13 +307,16 @@ export default async function DashboardPage() {
                 <TierDistributionChart data={tierData} />
               </div>
               <div className="p-5">
-                <div className="mb-2 text-[11px] font-medium uppercase tracking-wider text-zinc-500">Evidence freshness</div>
+                <div className="mb-2 text-[11px] font-medium uppercase tracking-wider text-zinc-400">Evidence freshness</div>
                 <EvidenceDonut data={evData} />
-                <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1.5">
+                <div className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 border-t border-blue-200/10 pt-3">
                   {evData.map((d) => (
-                    <div key={d.name} className="flex items-center gap-1.5 text-[11px] text-zinc-400">
-                      <span className="h-2 w-2 rounded-full" style={{ background: d.fill }} />
-                      {d.name} <span className="font-mono text-zinc-300">{d.value}</span>
+                    <div key={d.name} className="flex items-center justify-between gap-2 text-[11.5px] text-slate-300">
+                      <span className="flex items-center gap-1.5 truncate">
+                        <span className="h-2 w-2 shrink-0 rounded-full" style={{ background: d.fill }} />
+                        <span className="truncate">{d.name}</span>
+                      </span>
+                      <span className="font-mono tabular-nums text-slate-200">{d.value}</span>
                     </div>
                   ))}
                 </div>
