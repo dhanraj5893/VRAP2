@@ -44,7 +44,7 @@ function FactorSelect({
 
 export default async function NewVendorPage() {
   const user = await requireUser();
-  if (user.role === "vendor" || user.role === "approver") redirect("/vendors");
+  if (!["admin", "reviewer"].includes(user.role)) redirect("/vendors");
   const services = await db.select().from(businessServices).orderBy(asc(businessServices.name));
 
   return (

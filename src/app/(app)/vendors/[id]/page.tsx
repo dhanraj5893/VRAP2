@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { cookies } from "next/headers";
 import { notFound, redirect } from "next/navigation";
 import {
   ArrowLeft, ArrowUpRight, CalendarClock, FileText, Mail, RefreshCcw,
@@ -6,7 +7,8 @@ import {
 } from "lucide-react";
 import { requireUser } from "@/lib/auth";
 import { getVendorBundle } from "@/lib/data";
-import { db } from "@/db";
+import { db, isServerlessDemo } from "@/db";
+import { EPHEMERAL_VENDOR_COOKIE, hydrateEphemeralVendor, type EphemeralVendorPayload } from "@/lib/ephemeral-vendor";
 import { businessServices } from "@/db/schema";
 import { asc } from "drizzle-orm";
 import {
@@ -33,7 +35,22 @@ export default async function VendorDetailPage({ params }: { params: Promise<{ i
   // Vendor representatives are hard-scoped to their own record
   if (user.role === "vendor" && user.vendorId !== vendorId) redirect(user.vendorId ? `/vendors/${user.vendorId}` : "/login");
 
-  const bundle = await getVendorBundle(vendorId);
+  let bundle = await getVendorBundle(vendorId);
+  if (!bundle && isServerlessDemo) {
+    const jar = await cookies();
+    const raw = jar.get(EPHEMERAL_VENDOR_COOKIE)?.value;
+    if (raw) {
+      try {
+        const parsed = JSON.parse(raw) as EphemeralVendorPayload;
+        if (parsed.id === vendorId) {
+          await hydrateEphemeralVendor(parsed);
+          bundle = await getVendorBundle(vendorId);
+        }
+      } catch {
+        // Ignore malformed ephemeral cookie
+      }
+    }
+  }
   if (!bundle) notFound();
   const { vendor, deps, assessments: vAssessments, evidence: vEvidence, resilience, resilienceScore, findings: vFindings, actions: vActions, exceptions: vExceptions, trail, inherent } = bundle;
 

@@ -33,10 +33,10 @@ let db: PgDb;
 
 if (usePglite) {
   if (!globalForDb.__arenaPgliteDb) {
-    // In serverless (Vercel), use in-memory PGlite — the filesystem is
-    // ephemeral and each invocation is isolated. Locally, persist to disk.
+    // In serverless (Vercel), /tmp is writable and persists across warm
+    // invocations on the same container; locally, persist to ./.pglite-data.
     const dataDir = isServerless
-      ? undefined
+      ? "/tmp/.pglite-data"
       : process.env.PGLITE_DATA_DIR ?? `${process.cwd()}/.pglite-data`;
     const client = new PGlite(dataDir ? { dataDir } : {});
     const pgliteDb = drizzlePglite(client, { schema }) as unknown as PgDb;
@@ -87,6 +87,7 @@ export const pool: Pool | null = usePglite ? null : (globalForDb.__arenaNextJsPo
 
 /** True when running on PGlite (Vercel serverless or local zero-setup demo). */
 export const usePgliteForVercel = usePglite;
+export const isServerlessDemo = isServerless && usePglite;
 
 /**
  * Await PGlite schema bootstrap + auto-seed (no-op for real Postgres).

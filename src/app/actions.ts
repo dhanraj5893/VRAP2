@@ -1,6 +1,6 @@
 "use server";
 
-import { db, ensureDb } from "@/db";
+import { db, ensureDb, isServerlessDemo } from "@/db";
 import {
   actions,
   answers,
@@ -27,7 +27,9 @@ import {
 } from "@/db/schema";
 import { and, desc, eq } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
+import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
+import { EPHEMERAL_VENDOR_COOKIE, type EphemeralVendorPayload } from "@/lib/ephemeral-vendor";
 import { can, clearSession, getSessionUser, setSession } from "@/lib/auth";
 import { hashPassword, verifyPassword, DUMMY_HASH, isStrongEnough } from "@/lib/password";
 import { getPortfolioSnapshot, getScoringParams } from "@/lib/data";
@@ -181,8 +183,41 @@ export async function createVendorAction(formData: FormData) {
   await syncVendorCompliance(v.id);
   await audit("vendor", v.id, "Vendor intake", `${v.name} registered in the vendor inventory.`, user.id);
 
-  if (str(formData, "startAssessment") === "on") {
+  const startAssessment = str(formData, "startAssessment") === "on";
+  if (startAssessment) {
     await createAssessmentInternal(v.id, "Initial onboarding assessment", user.id);
+  }
+
+  if (isServerlessDemo) {
+    const payload: EphemeralVendorPayload = {
+      id: v.id,
+      name: v.name,
+      category: v.category,
+      country: v.country ?? "",
+      ownerName: v.ownerName ?? "",
+      contactName: v.contactName ?? "",
+      contactEmail: v.contactEmail ?? "",
+      serviceCriticality: v.serviceCriticality,
+      dataSensitivity: v.dataSensitivity,
+      systemAccess: v.systemAccess,
+      geographicExposure: v.geographicExposure,
+      personalDataFlag: v.personalDataFlag ?? false,
+      aiUseFlag: v.aiUseFlag ?? false,
+      notes: v.notes ?? "",
+      startAssessment,
+      services: serviceIds.map((sid) => ({
+        serviceId: sid,
+        dependencyLevel: str(formData, `depLevel_${sid}`) || "partial",
+        concentration: intOrNull(str(formData, `conc_${sid}`)),
+      })),
+    };
+    const jar = await cookies();
+    jar.set(EPHEMERAL_VENDOR_COOKIE, JSON.stringify(payload), {
+      httpOnly: true,
+      sameSite: "lax",
+      path: "/",
+      maxAge: 300,
+    });
   }
 
   revalidatePath("/vendors");
