@@ -27,6 +27,9 @@ const globalForDb = globalThis as typeof globalThis & {
   __arenaPgliteReady?: Promise<void>;
   __arenaPgliteSeeded?: boolean;
   __arenaPgliteBootstrapping?: boolean;
+  __arenaPgReady?: Promise<void>;
+  __arenaPgSeeded?: boolean;
+  __arenaPgBootstrapping?: boolean;
 };
 
 let db: PgDb;
@@ -78,10 +81,27 @@ if (usePglite) {
 } else {
   const pool =
     globalForDb.__arenaNextJsPostgresqlPool ?? new Pool({ connectionString: databaseUrl });
-  if (process.env.NODE_ENV !== "production") {
-    globalForDb.__arenaNextJsPostgresqlPool = pool;
-  }
+  globalForDb.__arenaNextJsPostgresqlPool = pool;
   db = drizzlePg(pool, { schema });
+  if (!globalForDb.__arenaPgReady) {
+    globalForDb.__arenaPgReady = (async () => {
+      for (const stmt of DDL_STATEMENTS) {
+        await pool.query(stmt);
+      }
+      if (!process.env.VRAP_SKIP_AUTOSEED && !globalForDb.__arenaPgSeeded) {
+        const existing = await db.select().from(schema.users).limit(1);
+        if (existing.length === 0) {
+          globalForDb.__arenaPgBootstrapping = true;
+          try {
+            await seedData(db);
+          } finally {
+            globalForDb.__arenaPgBootstrapping = false;
+          }
+          globalForDb.__arenaPgSeeded = true;
+        }
+      }
+    })();
+  }
 }
 
 export { db };
@@ -94,29 +114,45 @@ export const usePgliteForVercel = usePglite;
 export const isServerlessDemo = isServerless && usePglite;
 
 /**
- * Await PGlite schema bootstrap + auto-seed (no-op for real Postgres).
+ * Await schema bootstrap + auto-seed (works for both PGlite and PostgreSQL).
  * Call at the top of data-layer functions and server actions. Safe to repeat.
  */
 export async function ensureDb(): Promise<void> {
-  if (!usePglite) return;
-  // Re-entrant call from inside the PGlite bootstrap (seedData) — tables are
-  // already created by the bootstrap, so don't await the in-flight promise.
-  if (globalForDb.__arenaPgliteBootstrapping) return;
-  const ready = globalForDb.__arenaPgliteReady;
+  if (usePglite) {
+    // Re-entrant call from inside the PGlite bootstrap (seedData) — tables are
+    // already created by the bootstrap, so don't await the in-flight promise.
+    if (globalForDb.__arenaPgliteBootstrapping) return;
+    const ready = globalForDb.__arenaPgliteReady;
+    if (ready) await ready;
+    return;
+  }
+  if (globalForDb.__arenaPgBootstrapping) return;
+  const ready = globalForDb.__arenaPgReady;
   if (ready) await ready;
 }
 
-/** Manually (re)seed the PGlite database. Used by the /api/seed route. */
-export async function reseedPglite(): Promise<void> {
-  if (!usePglite) return;
+/** Manually (re)seed the database. Used by the /api/seed route. */
+export async function reseedDatabase(): Promise<void> {
   await ensureDb();
-  const rawClient = (db as unknown as { __client: { exec: (sql: string) => Promise<unknown> } }).__client;
-  if (rawClient) {
-    // Re-run DDL to be safe, then seed.
+  if (usePglite) {
+    const rawClient = (db as unknown as { __client: { exec: (sql: string) => Promise<unknown> } }).__client;
+    if (rawClient) {
+      for (const stmt of DDL_STATEMENTS) {
+        await rawClient.exec(stmt);
+      }
+    }
+    await seedData(db);
+    globalForDb.__arenaPgliteSeeded = true;
+    return;
+  }
+  if (pool) {
     for (const stmt of DDL_STATEMENTS) {
-      await rawClient.exec(stmt);
+      await pool.query(stmt);
     }
   }
   await seedData(db);
-  globalForDb.__arenaPgliteSeeded = true;
+  globalForDb.__arenaPgSeeded = true;
 }
+
+/** @deprecated Use reseedDatabase instead. */
+export const reseedPglite = reseedDatabase;
