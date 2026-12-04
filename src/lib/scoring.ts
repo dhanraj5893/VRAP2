@@ -42,10 +42,10 @@ export const DEFAULT_SCORING_PARAMS: ScoringParams = {
 export type Tier = "low" | "moderate" | "high" | "critical";
 
 export const TIER_META: Record<Tier, { label: string; cls: string; bar: string; hex: string }> = {
-  low: { label: "Low", cls: "text-emerald-300/90 border-emerald-500/20 bg-emerald-500/[0.06]", bar: "bg-emerald-500/80", hex: "#52a87e" },
-  moderate: { label: "Moderate", cls: "text-slate-300 border-slate-400/20 bg-slate-400/[0.07]", bar: "bg-slate-400/80", hex: "#7c93ad" },
-  high: { label: "High", cls: "text-amber-300/90 border-amber-500/20 bg-amber-500/[0.06]", bar: "bg-amber-500/80", hex: "#c99a49" },
-  critical: { label: "Critical", cls: "text-rose-300/90 border-rose-500/20 bg-rose-500/[0.06]", bar: "bg-rose-500/80", hex: "#c96b78" },
+  low: { label: "Low", cls: "text-emerald-300/90 border-emerald-500/20 bg-emerald-500/[0.06]", bar: "bg-emerald-500", hex: "#10b981" },
+  moderate: { label: "Moderate", cls: "text-blue-300/90 border-blue-500/20 bg-blue-500/[0.08]", bar: "bg-blue-500", hex: "#3b82f6" },
+  high: { label: "High", cls: "text-amber-300/90 border-amber-500/20 bg-amber-500/[0.06]", bar: "bg-amber-500", hex: "#f59e0b" },
+  critical: { label: "Critical", cls: "text-rose-300/90 border-rose-500/20 bg-rose-500/[0.06]", bar: "bg-rose-500", hex: "#ef4444" },
 };
 
 export function tierOf(score: number, params?: ScoringParams): Tier {

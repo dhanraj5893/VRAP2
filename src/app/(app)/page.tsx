@@ -70,11 +70,11 @@ export default async function DashboardPage() {
     evCounts[st] = (evCounts[st] ?? 0) + 1;
   }
   const evData = [
-    { name: "Verified", value: evCounts.verified, fill: "#52a87e" },
-    { name: "Submitted", value: evCounts.submitted, fill: "#7c93ad" },
-    { name: "Expired / stale", value: evCounts.stale, fill: "#c99a49" },
-    { name: "Clarification", value: evCounts.clarification_requested, fill: "#8f85ad" },
-    { name: "Rejected", value: evCounts.rejected, fill: "#c96b78" },
+    { name: "Verified", value: evCounts.verified, fill: "#10b981" },
+    { name: "Submitted", value: evCounts.submitted, fill: "#3b82f6" },
+    { name: "Expired / stale", value: evCounts.stale, fill: "#f59e0b" },
+    { name: "Clarification", value: evCounts.clarification_requested, fill: "#6366f1" },
+    { name: "Rejected", value: evCounts.rejected, fill: "#ef4444" },
   ].filter((d) => d.value > 0);
 
   const priority = [...summaries].sort((a, b) => b.inherent.score - a.inherent.score).slice(0, 6);
