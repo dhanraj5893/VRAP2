@@ -1,14 +1,14 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ink: #0a0e13;
-  --color-panel: #10161d;
-  --color-panel-2: #141b24;
-  --color-line: rgba(255, 255, 255, 0.07);
-  --color-accent: #2dd4bf;
-  --font-display: "Space Grotesk", var(--font-space-grotesk), ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-body: "Inter", var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-mono: "JetBrains Mono", var(--font-jetbrains), ui-monospace, "Cascadia Code", "Fira Code", monospace;
+  --color-ink: #000000;
+  --color-panel: #181818;
+  --color-panel-2: #1f1f1f;
+  --color-line: rgba(255, 255, 255, 0.08);
+  --color-accent: #f4f4f5;
+  --font-display: "Geist", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-body: "Geist", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, "Cascadia Code", "Fira Code", monospace;
 }
 
 html {
@@ -22,13 +22,21 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+h1, h2, h3 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
 ::selection {
-  background: rgba(45, 212, 191, 0.3);
+  background: rgba(255, 255, 255, 0.18);
 }
 
 * {
   scrollbar-width: thin;
-  scrollbar-color: #263241 transparent;
+  scrollbar-color: #313131 transparent;
 }
 
 .font-display {
@@ -40,40 +48,39 @@ body {
 }
 
 .card {
-  background: linear-gradient(160deg, rgba(255, 255, 255, 0.025), rgba(255, 255, 255, 0)),
-    var(--color-panel);
+  background: var(--color-panel);
   border: 1px solid var(--color-line);
-  border-radius: 14px;
+  border-radius: 16px;
 }
 
 .card-hover {
-  transition: border-color 0.25s ease, transform 0.25s ease, background 0.25s ease;
+  transition: border-color 0.3s cubic-bezier(0.22, 1, 0.36, 1), transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), background 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .card-hover:hover {
-  border-color: rgba(45, 212, 191, 0.25);
+  border-color: rgba(255, 255, 255, 0.18);
   transform: translateY(-1px);
 }
 
 .input, .select, .textarea {
   width: 100%;
-  background: rgba(255, 255, 255, 0.03);
+  background: #1f1f1f;
   border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 9px;
+  border-radius: 8px;
   padding: 0.5rem 0.75rem;
   font-size: 0.8125rem;
   color: #e2e8f0;
   outline: none;
-  transition: border-color 0.2s ease, background 0.2s ease;
+  transition: border-color 0.3s cubic-bezier(0.22, 1, 0.36, 1), background 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .input:focus, .select:focus, .textarea:focus {
-  border-color: rgba(45, 212, 191, 0.5);
-  background: rgba(45, 212, 191, 0.04);
+  border-color: rgba(255, 255, 255, 0.32);
+  background: #272727;
 }
 .input::placeholder, .textarea::placeholder {
-  color: #4b5a6a;
+  color: #71717a;
 }
 .select option {
-  background: #10161d;
+  background: #181818;
   color: #e2e8f0;
 }
 
@@ -81,30 +88,37 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  border-radius: 9px;
-  font-size: 0.8125rem;
-  font-weight: 500;
-  padding: 0.5rem 0.9rem;
-  transition: all 0.2s ease;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  padding: 8px 12px;
+  transition: background-color 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s cubic-bezier(0.22, 1, 0.36, 1), transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), color 0.3s cubic-bezier(0.22, 1, 0.36, 1);
   cursor: pointer;
   border: 1px solid transparent;
 }
+.btn:active {
+  transform: scale(0.98);
+}
+.btn:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.45);
+  outline-offset: 2px;
+}
 .btn-primary {
   background: var(--color-accent);
-  color: #062622;
+  color: #09090b;
   font-weight: 600;
 }
 .btn-primary:hover {
-  background: #5eead4;
+  background: #ffffff;
 }
 .btn-ghost {
   border-color: rgba(255, 255, 255, 0.12);
-  color: #cbd5e1;
-  background: rgba(255, 255, 255, 0.02);
+  color: #e4e4e7;
+  background: #1f1f1f;
 }
 .btn-ghost:hover {
-  border-color: rgba(255, 255, 255, 0.25);
-  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.24);
+  background: #272727;
 }
 .btn-danger {
   border-color: rgba(251, 113, 133, 0.3);
@@ -116,7 +130,14 @@ body {
 }
 
 .table-row {
-  transition: background 0.15s ease;
+  transition: background-color 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 .table-row:hover {
   background: rgba(255, 255, 255, 0.02);

@@ -61,7 +61,7 @@ export default async function AssessmentDetailPage({ params }: { params: Promise
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
             <div className="flex items-center gap-2.5">
-              <Link href={`/vendors/${vendor.id}`} className="font-display text-2xl font-bold tracking-tight text-zinc-50 hover:text-teal-300">
+              <Link href={`/vendors/${vendor.id}`} className="font-display text-2xl font-bold tracking-tight text-zinc-50 hover:text-white">
                 {vendor.name}
               </Link>
               <span className="font-mono text-sm text-zinc-500">v{assessment.version}</span>
@@ -95,18 +95,18 @@ export default async function AssessmentDetailPage({ params }: { params: Promise
                 <div className="flex items-center gap-2">
                   <span className={cn(
                     "flex h-6 w-6 items-center justify-center rounded-full border text-[10px] font-bold",
-                    state === "done" && "border-teal-400/50 bg-teal-400/15 text-teal-300",
-                    state === "current" && "border-teal-400 bg-teal-400 text-[#062622]",
+                    state === "done" && "border-white/35/50 bg-white/10 text-zinc-200",
+                    state === "current" && "border-white/35 bg-zinc-200 text-[#062622]",
                     state === "todo" && "border-white/15 text-zinc-500",
                     state === "hold" && "border-orange-400/60 bg-orange-400/15 text-orange-300",
                   )}>
                     {state === "done" ? <CircleCheck className="h-3.5 w-3.5" /> : i + 1}
                   </span>
-                  <span className={cn("text-[11px] font-medium", state === "current" ? "text-teal-300" : state === "done" ? "text-zinc-300" : "text-zinc-500")}>
+                  <span className={cn("text-[11px] font-medium", state === "current" ? "text-zinc-200" : state === "done" ? "text-zinc-300" : "text-zinc-500")}>
                     {state === "hold" ? "On hold" : label}
                   </span>
                 </div>
-                {i < 3 && <div className={cn("mx-3 h-px flex-1", state === "done" ? "bg-teal-400/50" : "bg-white/10")} />}
+                {i < 3 && <div className={cn("mx-3 h-px flex-1", state === "done" ? "bg-white/[0.04]0" : "bg-white/10")} />}
               </div>
             );
           })}
@@ -117,12 +117,12 @@ export default async function AssessmentDetailPage({ params }: { params: Promise
       {decided && (
         <div className={cn("card flex items-start gap-4 border p-5", {
           "border-emerald-400/25": assessment.status === "approved",
-          "border-teal-400/25": assessment.status === "conditionally_approved",
+          "border-white/15": assessment.status === "conditionally_approved",
           "border-orange-400/25": assessment.status === "on_hold",
         })}>
           <BadgeCheck className={cn("mt-0.5 h-5 w-5 shrink-0", {
             "text-emerald-300": assessment.status === "approved",
-            "text-teal-300": assessment.status === "conditionally_approved",
+            "text-zinc-200": assessment.status === "conditionally_approved",
             "text-orange-300": assessment.status === "on_hold",
           })} strokeWidth={1.8} />
           <div className="flex-1 text-[13px]">
@@ -214,7 +214,7 @@ export default async function AssessmentDetailPage({ params }: { params: Promise
           </Card>
 
           {/* resilience - deliberately separate */}
-          <Card className="border-teal-400/15">
+          <Card className="border-white/10">
             <SectionTitle title="Resilience readiness (separate)" hint="Never merged into the cyber risk rating" />
             <div className="flex items-center gap-3">
               <span className="font-mono text-3xl font-semibold text-zinc-100">{resilienceScore.score ?? "—"}</span>
@@ -231,7 +231,7 @@ export default async function AssessmentDetailPage({ params }: { params: Promise
                 </div>
               ))}
             </div>
-            <Link href={`/vendors/${vendor.id}#resilience`} className="mt-3 inline-flex items-center gap-1 text-[11.5px] font-medium text-teal-300 hover:text-teal-200">
+            <Link href={`/vendors/${vendor.id}#resilience`} className="mt-3 inline-flex items-center gap-1 text-[11.5px] font-medium text-zinc-200 hover:text-white">
               Update continuity record <ArrowRight className="h-3 w-3" />
             </Link>
           </Card>
@@ -324,7 +324,7 @@ export default async function AssessmentDetailPage({ params }: { params: Promise
               <div className="grid grid-cols-2 gap-2">
                 {[
                   { v: "approved", l: "Approve", cls: "peer-checked:border-emerald-400/60 peer-checked:bg-emerald-400/10 peer-checked:text-emerald-200" },
-                  { v: "conditionally_approved", l: "Conditional approval", cls: "peer-checked:border-teal-400/60 peer-checked:bg-teal-400/10 peer-checked:text-teal-200" },
+                  { v: "conditionally_approved", l: "Conditional approval", cls: "peer-checked:border-white/35 peer-checked:bg-white/[0.08] peer-checked:text-teal-200" },
                   { v: "on_hold", l: "Hold", cls: "peer-checked:border-orange-400/60 peer-checked:bg-orange-400/10 peer-checked:text-orange-200" },
                   { v: "rejected", l: "Reject", cls: "peer-checked:border-rose-400/60 peer-checked:bg-rose-400/10 peer-checked:text-rose-200" },
                 ].map((o) => (
@@ -368,7 +368,7 @@ export default async function AssessmentDetailPage({ params }: { params: Promise
           <ol className="relative space-y-3.5 border-l border-white/8 pl-5">
             {trail.map((e) => (
               <li key={e.id} className="relative">
-                <span className="absolute -left-[26px] top-1 h-2.5 w-2.5 rounded-full border-2 border-[#10161d] bg-teal-400/70" />
+                <span className="absolute -left-[26px] top-1 h-2.5 w-2.5 rounded-full border-2 border-[#10161d] bg-zinc-200/70" />
                 <div className="text-[12px] font-medium text-zinc-200">{e.action}</div>
                 <div className="mt-0.5 text-[11px] leading-snug text-zinc-500">{e.detail}</div>
                 <div className="mt-0.5 text-[10px] uppercase tracking-wider text-zinc-600">{e.actorName} · {fmtDate(e.createdAt)}</div>

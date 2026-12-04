@@ -37,79 +37,79 @@ export function effectiveEvidenceStatus(
 export const EVIDENCE_META: Record<string, { label: string; cls: string; dot: string }> = {
   verified: {
     label: "Verified",
-    cls: "border-emerald-400/30 bg-emerald-400/10 text-emerald-300",
-    dot: "bg-emerald-400",
+    cls: "border-emerald-500/20 bg-emerald-500/[0.06] text-emerald-300/90",
+    dot: "bg-emerald-400/80",
   },
   submitted: {
     label: "Submitted",
-    cls: "border-sky-400/30 bg-sky-400/10 text-sky-300",
-    dot: "bg-sky-400",
+    cls: "border-slate-400/20 bg-slate-400/[0.07] text-slate-300",
+    dot: "bg-slate-400",
   },
   stale: {
     label: "Expired / stale",
-    cls: "border-amber-400/30 bg-amber-400/10 text-amber-300",
-    dot: "bg-amber-400",
+    cls: "border-amber-500/20 bg-amber-500/[0.06] text-amber-300/90",
+    dot: "bg-amber-400/80",
   },
   clarification_requested: {
     label: "Clarification",
-    cls: "border-violet-400/30 bg-violet-400/10 text-violet-300",
-    dot: "bg-violet-400",
+    cls: "border-indigo-400/20 bg-indigo-400/[0.06] text-indigo-300/90",
+    dot: "bg-indigo-400/80",
   },
   rejected: {
     label: "Rejected",
-    cls: "border-rose-400/30 bg-rose-400/10 text-rose-300",
-    dot: "bg-rose-400",
+    cls: "border-rose-500/20 bg-rose-500/[0.06] text-rose-300/90",
+    dot: "bg-rose-400/80",
   },
   missing: {
     label: "Missing",
-    cls: "border-zinc-400/30 bg-zinc-400/10 text-zinc-300",
-    dot: "bg-zinc-400",
+    cls: "border-white/10 bg-white/[0.04] text-zinc-400",
+    dot: "bg-zinc-500",
   },
 };
 
 export const ASSESSMENT_STATUS_META: Record<string, { label: string; cls: string }> = {
-  draft: { label: "Draft", cls: "border-zinc-500/40 bg-zinc-500/10 text-zinc-300" },
-  issued: { label: "Issued", cls: "border-sky-400/30 bg-sky-400/10 text-sky-300" },
-  in_review: { label: "In review", cls: "border-violet-400/30 bg-violet-400/10 text-violet-300" },
+  draft: { label: "Draft", cls: "border-white/10 bg-white/[0.04] text-zinc-400" },
+  issued: { label: "Issued", cls: "border-slate-400/20 bg-slate-400/[0.07] text-slate-300" },
+  in_review: { label: "In review", cls: "border-indigo-400/20 bg-indigo-400/[0.06] text-indigo-300/90" },
   decision_pending: {
     label: "Decision pending",
-    cls: "border-amber-400/30 bg-amber-400/10 text-amber-300",
+    cls: "border-amber-500/20 bg-amber-500/[0.06] text-amber-300/90",
   },
   approved: {
     label: "Approved",
-    cls: "border-emerald-400/30 bg-emerald-400/10 text-emerald-300",
+    cls: "border-emerald-500/20 bg-emerald-500/[0.06] text-emerald-300/90",
   },
   conditionally_approved: {
     label: "Conditionally approved",
-    cls: "border-teal-400/30 bg-teal-400/10 text-teal-300",
+    cls: "border-emerald-500/20 bg-emerald-500/[0.05] text-emerald-200/85",
   },
-  on_hold: { label: "On hold", cls: "border-orange-400/30 bg-orange-400/10 text-orange-300" },
-  expired: { label: "Expired", cls: "border-zinc-500/40 bg-zinc-500/10 text-zinc-400" },
+  on_hold: { label: "On hold", cls: "border-rose-500/20 bg-rose-500/[0.06] text-rose-300/90" },
+  expired: { label: "Expired", cls: "border-white/10 bg-white/[0.04] text-zinc-500" },
 };
 
 export const VENDOR_STATUS_META: Record<string, { label: string; cls: string }> = {
-  intake: { label: "Intake", cls: "border-zinc-500/40 bg-zinc-500/10 text-zinc-300" },
-  assessment: { label: "Assessment", cls: "border-sky-400/30 bg-sky-400/10 text-sky-300" },
-  review: { label: "Review", cls: "border-violet-400/30 bg-violet-400/10 text-violet-300" },
+  intake: { label: "Intake", cls: "border-white/10 bg-white/[0.04] text-zinc-400" },
+  assessment: { label: "Assessment", cls: "border-slate-400/20 bg-slate-400/[0.07] text-slate-300" },
+  review: { label: "Review", cls: "border-indigo-400/20 bg-indigo-400/[0.06] text-indigo-300/90" },
   monitoring: {
     label: "Monitoring",
-    cls: "border-emerald-400/30 bg-emerald-400/10 text-emerald-300",
+    cls: "border-emerald-500/20 bg-emerald-500/[0.06] text-emerald-300/90",
   },
   reassessment_due: {
     label: "Reassessment due",
-    cls: "border-amber-400/30 bg-amber-400/10 text-amber-300",
+    cls: "border-amber-500/20 bg-amber-500/[0.06] text-amber-300/90",
   },
   offboarded: {
     label: "Offboarded",
-    cls: "border-zinc-500/40 bg-zinc-500/10 text-zinc-400",
+    cls: "border-white/10 bg-white/[0.04] text-zinc-500",
   },
 };
 
 export const SEVERITY_META: Record<string, string> = {
-  critical: "border-rose-400/30 bg-rose-400/10 text-rose-300",
-  high: "border-orange-400/30 bg-orange-400/10 text-orange-300",
-  medium: "border-amber-400/30 bg-amber-400/10 text-amber-200",
-  low: "border-sky-400/30 bg-sky-400/10 text-sky-300",
+  critical: "border-rose-500/20 bg-rose-500/[0.06] text-rose-300/90",
+  high: "border-orange-500/20 bg-orange-500/[0.06] text-orange-300/90",
+  medium: "border-amber-500/20 bg-amber-500/[0.06] text-amber-300/85",
+  low: "border-slate-400/20 bg-slate-400/[0.07] text-slate-300",
 };
 
 export const ROLE_LABELS: Record<string, string> = {

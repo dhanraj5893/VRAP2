@@ -20,7 +20,7 @@ const TYPE_LABELS: Record<string, string> = {
   evidence: "Evidence confidence report",
   findings: "Findings, actions & exceptions",
   access: "Access control & RBAC report",
-  evaluation: "Prototype evaluation report",
+  evaluation: "Walkthrough & feedback report",
 };
 
 export default async function GeneratedReportsPage() {
@@ -34,7 +34,7 @@ export default async function GeneratedReportsPage() {
     <div className="mx-auto max-w-6xl space-y-6">
       <header className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div>
-          <div className="text-[11px] font-medium uppercase tracking-[0.18em] text-teal-400/90">
+          <div className="text-[11px] font-medium uppercase tracking-[0.18em] text-zinc-400">
             Audit report generation
           </div>
           <h1 className="font-display mt-1 text-2xl font-bold tracking-tight text-zinc-50">
@@ -43,14 +43,14 @@ export default async function GeneratedReportsPage() {
           <p className="mt-1 text-[13px] text-zinc-500">
             Produce a point-in-time audit report from the current portfolio data. Each report is
             stored with a reproducible snapshot and appears in the audit trail.{" "}
-            <span className="text-teal-400/80">Reviewer / Approver / Auditor</span>.
+            <span className="text-zinc-400">Reviewer / Approver / Auditor</span>.
           </p>
         </div>
 
-        <form action={generateReportAction} className="flex flex-col sm:flex-row gap-2 items-end">
+        <form action={generateReportAction} className="flex flex-wrap items-center gap-2">
           <select
             name="reportType"
-            className="rounded border border-white/10 bg-white/4 px-3 py-2 text-[12px] focus:border-teal-400 outline-none"
+            className="rounded-lg border border-white/10 bg-white/4 px-3 py-2 text-[12px] text-zinc-100 outline-none focus:border-white/35"
           >
             <option value="portfolio">Portfolio risk report</option>
             <option value="vendor">Vendor due-diligence report</option>
@@ -59,9 +59,9 @@ export default async function GeneratedReportsPage() {
             <option value="evidence">Evidence confidence report</option>
             <option value="findings">Findings, actions & exceptions</option>
             <option value="access">Access control & RBAC report</option>
-            <option value="evaluation">Prototype evaluation report</option>
+            <option value="evaluation">Walkthrough & feedback report</option>
           </select>
-          <select name="vendorId" className="rounded border border-white/10 bg-white/4 px-3 py-2 text-[12px] focus:border-teal-400 outline-none">
+          <select name="vendorId" className="rounded-lg border border-white/10 bg-white/4 px-3 py-2 text-[12px] text-zinc-100 outline-none focus:border-white/35">
             <option value="">All vendors</option>
             {allVendors.map((v) => (
               <option key={v.id} value={String(v.id)}>
@@ -72,24 +72,24 @@ export default async function GeneratedReportsPage() {
           <input
             name="title"
             placeholder="Optional report title"
-            className="rounded border border-white/10 bg-white/4 px-3 py-2 text-[12px] focus:border-teal-400 outline-none flex-1 min-w-0"
+            className="min-w-[180px] flex-1 rounded-lg border border-white/10 bg-white/4 px-3 py-2 text-[12px] text-zinc-100 placeholder-zinc-500 outline-none focus:border-white/35"
           />
-          <button className="rounded-lg bg-teal-400/10 px-4 py-2 text-[12px] font-medium text-teal-300 border border-teal-400/30 hover:bg-teal-400/20">
-            <Play className="h-3.5 w-3.5 mr-1.5" /> Generate
+          <button className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-white/15 bg-white/[0.08] px-4 py-2 text-[12px] font-medium text-zinc-200 transition-colors hover:bg-white/15">
+            <Play className="h-3.5 w-3.5" /> Generate
           </button>
         </form>
       </header>
 
-      <div className="grid gap-3 lg:grid-cols-4">
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <Stat card label="Reports generated" value={reports.length} tone="default" />
         <Stat card label="Portfolio" value={reports.filter((r) => r.reportType === "portfolio").length} tone="default" />
         <Stat card label="Vendor-specific" value={reports.filter((r) => r.reportType === "vendor").length} tone="default" />
         <Stat card label="Compliance" value={reports.filter((r) => r.reportType === "compliance").length} tone="default" />
       </div>
 
-      <Card className="!p-0">
+      <Card className="!p-0 overflow-hidden">
         <div className="border-b border-white/8 px-5 py-4">
-          <SectionTitle title="Report library" hint="Click a report to view or print it" />
+          <SectionTitle title="Report library" hint="Click a report to view or print it" className="mb-0" />
         </div>
         <div className="divide-y divide-white/6">
           {reports.length === 0 ? (
@@ -102,7 +102,7 @@ export default async function GeneratedReportsPage() {
                 <div>
                   <Link
                     href={`/reports/generated/${r.id}`}
-                    className="font-medium text-zinc-100 hover:text-teal-300"
+                    className="font-medium text-zinc-100 hover:text-white"
                   >
                     {r.title}
                   </Link>

@@ -18,7 +18,7 @@ export default async function AccessPage() {
   return (
     <div className="mx-auto max-w-6xl space-y-6">
       <header>
-        <div className="text-[11px] font-medium uppercase tracking-[0.18em] text-teal-400/90">
+        <div className="text-[11px] font-medium uppercase tracking-[0.18em] text-zinc-400">
           Access control
         </div>
         <h1 className="font-display mt-1 text-2xl font-bold tracking-tight text-zinc-50">
@@ -39,29 +39,34 @@ export default async function AccessPage() {
 
       <div className="grid gap-4 lg:grid-cols-3">
         {/* User directory */}
-        <Card className="lg:col-span-2">
-          <div className="border-b border-white/8 px-5 py-4 flex items-center justify-between">
-            <SectionTitle title="Directory" hint="All portal users" />
-            <form action={createUserAction} className="space-y-2 w-full md:w-80">
-              <input name="name" placeholder="Full name" className="rounded border border-white/10 bg-white/4 px-2 py-2 text-[11.5px] focus:border-teal-400 outline-none" required />
-              <input name="email" placeholder="email@demo.vrap" type="email" className="rounded border border-white/10 bg-white/4 px-2 py-2 text-[11.5px] focus:border-teal-400 outline-none" required />
-              <div className="grid gap-2 sm:grid-cols-2">
-                <select name="role" className="rounded border border-white/10 bg-white/4 px-2 py-2 text-[11.5px] focus:border-teal-400 outline-none">
-                  <option value="reviewer">Reviewer</option>
-                  <option value="approver">Approver</option>
-                  <option value="vendor">Vendor representative</option>
-                  <option value="auditor">Auditor</option>
-                  <option value="admin">Administrator</option>
-                </select>
-                <select name="vendorId" className="rounded border border-white/10 bg-white/4 px-2 py-2 text-[11.5px] focus:border-teal-400 outline-none">
-                  <option value="">No vendor</option>
-                  {vendorNames.map((v) => <option key={v.id} value={String(v.id)}>{v.name}</option>)}
-                </select>
-              </div>
-              <input name="password" type="password" placeholder="Temporary password (min 6 chars)" minLength={6} required autoComplete="new-password" className="rounded border border-white/10 bg-white/4 px-2 py-2 text-[11.5px] focus:border-teal-400 outline-none" />
-              <button className="w-full rounded-lg bg-teal-400/10 px-3 py-2 text-[11px] font-medium text-teal-300 hover:bg-teal-400/20">Provision</button>
-            </form>
+        <Card className="!p-0 overflow-hidden lg:col-span-2">
+          <div className="border-b border-white/8 px-5 py-4">
+            <SectionTitle title="Directory" hint="All portal users" className="mb-0" />
           </div>
+          <form action={createUserAction} className="border-b border-white/8 bg-white/[0.015] px-5 py-4 space-y-2.5">
+            <div className="text-[11px] font-medium uppercase tracking-wider text-zinc-400">Provision new user</div>
+            <div className="grid gap-2 sm:grid-cols-2">
+              <input name="name" placeholder="Full name" className="w-full rounded-lg border border-white/10 bg-white/4 px-3 py-2 text-[12px] text-zinc-100 placeholder-zinc-500 outline-none focus:border-white/35" required />
+              <input name="email" placeholder="email@demo.vrap" type="email" className="w-full rounded-lg border border-white/10 bg-white/4 px-3 py-2 text-[12px] text-zinc-100 placeholder-zinc-500 outline-none focus:border-white/35" required />
+            </div>
+            <div className="grid gap-2 sm:grid-cols-3">
+              <select name="role" className="w-full rounded-lg border border-white/10 bg-white/4 px-3 py-2 text-[12px] text-zinc-100 outline-none focus:border-white/35">
+                <option value="reviewer">Reviewer</option>
+                <option value="approver">Approver</option>
+                <option value="vendor">Vendor representative</option>
+                <option value="auditor">Auditor</option>
+                <option value="admin">Administrator</option>
+              </select>
+              <select name="vendorId" className="w-full rounded-lg border border-white/10 bg-white/4 px-3 py-2 text-[12px] text-zinc-100 outline-none focus:border-white/35">
+                <option value="">No vendor scope</option>
+                {vendorNames.map((v) => <option key={v.id} value={String(v.id)}>{v.name}</option>)}
+              </select>
+              <input name="password" type="password" placeholder="Temp password (min 6)" minLength={6} required autoComplete="new-password" className="w-full rounded-lg border border-white/10 bg-white/4 px-3 py-2 text-[12px] text-zinc-100 placeholder-zinc-500 outline-none focus:border-white/35" />
+            </div>
+            <div className="flex justify-end">
+              <button className="rounded-lg border border-white/15 bg-white/[0.08] px-4 py-2 text-[12px] font-medium text-zinc-200 transition-colors hover:bg-white/15">Provision user</button>
+            </div>
+          </form>
           <div className="overflow-x-auto">
             <table className="w-full text-left text-[12.5px]">
               <thead>
@@ -112,12 +117,12 @@ export default async function AccessPage() {
                         <div className="flex flex-col gap-1.5">
                         <form action={updateUserAction} className="flex gap-1.5">
                           <input type="hidden" name="id" value={String(u.id)} />
-                          <select name="role" defaultValue={u.role} className="rounded border border-white/10 bg-white/4 px-2 py-1.5 text-[10px] focus:border-teal-400 outline-none">
+                          <select name="role" defaultValue={u.role} className="rounded border border-white/10 bg-white/4 px-2 py-1.5 text-[10px] focus:border-white/35 outline-none">
                             {["admin", "reviewer", "approver", "vendor", "auditor"].map((r) => (
                               <option key={r} value={r}>{r}</option>
                             ))}
                           </select>
-                          <select name="vendorId" className="rounded border border-white/10 bg-white/4 px-2 py-1.5 text-[10px] focus:border-teal-400 outline-none">
+                          <select name="vendorId" className="rounded border border-white/10 bg-white/4 px-2 py-1.5 text-[10px] focus:border-white/35 outline-none">
                             <option value="">None</option>
                             {vendorNames.map((v) => (
                               <option key={v.id} value={String(v.id)}>{v.name}</option>
@@ -127,7 +132,7 @@ export default async function AccessPage() {
                         </form>
                         <form action={resetPasswordAction} className="flex gap-1.5">
                           <input type="hidden" name="id" value={String(u.id)} />
-                          <input name="password" type="password" required minLength={6} autoComplete="new-password" placeholder="New password" className="w-24 rounded border border-white/10 bg-white/4 px-2 py-1.5 text-[10px] focus:border-teal-400 outline-none" />
+                          <input name="password" type="password" required minLength={6} autoComplete="new-password" placeholder="New password" className="w-24 rounded border border-white/10 bg-white/4 px-2 py-1.5 text-[10px] focus:border-white/35 outline-none" />
                           <button className="rounded bg-white/5 px-2 py-1.5 text-[10px] font-medium text-zinc-300 hover:bg-white/10">Reset password</button>
                         </form>
                         </div>
@@ -141,19 +146,20 @@ export default async function AccessPage() {
         </Card>
 
         {/* RBAC matrix */}
-        <Card>
+        <Card className="!p-0 overflow-hidden">
           <div className="border-b border-white/8 px-5 py-4">
-            <SectionTitle title="Permission matrix" hint="What each role may do" />
+            <SectionTitle title="Permission matrix" hint="What each role may do" className="mb-0" />
           </div>
-          <div className="p-4 space-y-3 text-[11.5px]">
+          <div className="space-y-2.5 p-5 text-[11.5px]">
             {PERMISSION_MATRIX.map((p) => (
-              <div key={p.action} className="flex items-center gap-3 border-b border-white/5 pb-2 last:border-0 last:pb-0">
-                <div className="w-40 text-right font-medium text-zinc-300">{p.label}</div>
-                <div className="flex-1 flex gap-1">
+              <div key={p.action} className="flex items-center justify-between gap-3 border-b border-white/5 pb-2.5 last:border-0 last:pb-0">
+                <div className="min-w-0 font-medium text-zinc-300">{p.label}</div>
+                <div className="flex shrink-0 gap-1">
                   {["admin", "reviewer", "approver", "vendor", "auditor"].map((r) => (
                     <span
                       key={r}
-                      className={cnCell("rounded px-1.5 py-0.5 text-[9px] font-medium", p.roles.includes(r as any))}
+                      title={r}
+                      className={cnCell("inline-flex h-5 w-5 items-center justify-center rounded text-[9px] font-semibold", p.roles.includes(r as any))}
                     >
                       {r[0].toUpperCase()}
                     </span>
@@ -183,5 +189,5 @@ function cnBtn(...classes: (string | boolean | undefined)[]) {
 }
 
 function cnCell(cls: string, allowed: boolean) {
-  return `${cls} ${allowed ? "bg-teal-400/15 text-teal-300 border-teal-400/40" : "bg-white/4 text-zinc-500 border-white/6"}`;
+  return `${cls} ${allowed ? "bg-white/10 text-zinc-200 border-white/35/40" : "bg-white/4 text-zinc-500 border-white/6"}`;
 }

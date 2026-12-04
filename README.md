@@ -32,7 +32,7 @@
 
 > **Status:** complete and verified end-to-end — production build passes, lint is clean, and every role × page × permission path was exercised against a running instance. See [Verification & testing](#verification--testing).
 > **Live demo:** [https://vrap-1.vercel.app](https://vrap-1.vercel.app) — sign in with any of the [demo accounts](#demo-accounts-sign-in-with-email--password).
-> **Data:** demonstration prototype with fictional vendors only — no compliance determination, no supplier approval without a human decision.
+> **Data:** hackathon showcase with sample vendors only — no compliance determination, no supplier approval without a human decision.
 
 ---
 
@@ -101,7 +101,7 @@ The in-app **About & help** page (`/about`) mirrors this section for signed-in u
 
 ## Audience & intended use
 
-VRAP supports five role-based personas (four operational roles plus a read-only auditor). Evaluation of the prototype is intended to be conducted through scenario-based tasks and intended-user feedback, subject to required approvals (faculty guide / institutional ethics clearance as applicable).
+VRAP supports five role-based personas (four operational roles plus a read-only auditor) and includes guided scenario walkthroughs with live feedback so judges and reviewers can test the workflow end-to-end.
 
 ## Demo accounts (sign in with email + password)
 
@@ -181,9 +181,9 @@ Generate stored, reproducible audit reports (portfolio, vendor, compliance, audi
 
 Role-based permissions are enforced on every server action **and** every page guard. Vendor representatives are scoped to their own vendor record. Deactivated accounts cannot sign in (and existing sessions lose access immediately). An administrator provisions users, assigns roles, resets passwords and manages account state through the access-control page.
 
-### Prototype evaluation
+### Guided walkthrough & feedback
 
-Scenario-based evaluation tasks with a Likert feedback instrument (completion, ease, clarity, traceability, usefulness) capture intended-user feedback for review and validation.
+Interactive scenario tasks with a 1–5 rating instrument (completion, ease, clarity, traceability, usefulness) let judges and reviewers test key TPRM workflows and record feedback.
 
 ## Standards & regulatory coverage
 
@@ -270,7 +270,7 @@ VRAP runs on **PGlite**, a real PostgreSQL database compiled to WebAssembly. No 
 # 1. Install dependencies
 npm install
 
-# 2. Load the fictional demonstration dataset (wipes and re-seeds, incl. passwords)
+# 2. Load the sample demonstration dataset (wipes and re-seeds, incl. passwords)
 npm run db:seed
 
 # 3. Start the development server
@@ -280,6 +280,21 @@ npm run dev
 The application is available at `http://localhost:3000` — sign in with any [demo account](#demo-accounts-sign-in-with-email--password).
 
 > `npm run db:seed` runs `tsx src/db/seed.ts`. On first app start with an empty PGlite data directory the schema is created and demo data is auto-seeded automatically.
+
+### Presentation & verification commands
+
+```bash
+# Typecheck and lint
+npm run typecheck
+npm run lint
+
+# Build and run in production mode (recommended for live stage demo)
+npm run build
+npm start
+
+# Reset demo data between judge walkthroughs (while server is running)
+curl -X POST http://localhost:3000/api/seed
+```
 
 ### Using an external PostgreSQL database (optional)
 
@@ -337,8 +352,8 @@ VRAP deploys to [Vercel](https://vercel.com) with zero configuration. On Vercel,
 8. **Sign in as Elena Rossi (`auditor123`)** — confirm read-only mode: reports, compliance matrix and monitoring visible; no edit affordances anywhere; write actions are rejected server-side.
 9. **Scoring model (administrator)** — adjust inherent weights, mitigation cap, or tier thresholds and observe the impact.
 10. **Access control (administrator)** — provision an account, reset a password, deactivate/reactivate it, review the RBAC matrix.
-11. **Reports → Generate reports** — produce a portfolio, vendor, compliance, audit-trail, evidence, findings, access, or evaluation report; view or print it.
-12. **Evaluation** — complete the four scenario tasks and submit Likert feedback.
+11. **Reports → Generate reports** — produce a portfolio, vendor, compliance, audit-trail, evidence, findings, access, or walkthrough & feedback report; view or print it.
+12. **Walkthrough** — complete the four interactive scenario tasks and submit 1–5 feedback.
 13. **About & help** — the in-app guide to roles, modules and the scoring model.
 
 ## Architecture & data model
@@ -370,7 +385,7 @@ Everything below was run against the production build (`npm run build && npm sta
 - Admin provisions a new account via `/access` → the new credentials work; deactivation blocks sign-in; admin resets the password → old password rejected, new one works.
 - Garbage/forged `vrap_session` cookie → redirect to `/login`.
 
-**RBAC page-permission matrix (all roles × all routes)** — `/`, `/vendors`, `/vendors/[id]`, `/assessments`, `/assessments/[id]`, `/services`, `/actions`, `/exceptions`, `/compliance`, `/monitoring`, `/reports`, `/reports/generated`, `/access`, `/settings`, `/evaluation`, `/roadmap`, `/about` — each role sees exactly what the matrix allows; vendor rep is redirected away from other vendors' records to their own; admin-only pages refuse everyone else.
+**RBAC page-permission matrix (all roles × all routes)** — `/`, `/vendors`, `/vendors/[id]`, `/assessments`, `/assessments/[id]`, `/services`, `/actions`, `/exceptions`, `/compliance`, `/monitoring`, `/reports`, `/reports/generated`, `/access`, `/settings`, `/evaluation`, `/about` — each role sees exactly what the matrix allows; vendor rep is redirected away from other vendors' records to their own; admin-only pages refuse everyone else.
 
 **Resilience**
 - Fresh boot with empty PGlite data directory auto-creates schema and auto-seeds (verified — this fixed a first-request deadlock).
@@ -384,23 +399,21 @@ Everything below was run against the production build (`npm run build && npm sta
 - Sign-in attempts (success **and** failure) are written to the audit trail with timestamp and actor.
 - Server actions re-authorise on every call; client-side hiding is never the only control.
 - Failed logins use a constant-work dummy hash so response timing does not reveal whether an email exists.
-- Reporting bugs: this is an academic prototype — see [Limitations](#limitations--out-of-scope).
+- Reporting bugs: this is a hackathon showcase project — see [Limitations](#limitations--out-of-scope).
 
-## Evaluation & validation
+## Walkthrough scenarios
 
-The prototype is evaluated through scenario-based tasks and intended-user feedback. Four scenario tasks cover:
+Four interactive scenario tasks cover:
 1. Triage of an event-triggered reassessment
 2. Regulatory coverage gap evaluation
 3. Conditional approval with traceability
 4. Vendor-representative access scoping
 
-Intended users rate each task on completion, ease of use, clarity, traceability, and usefulness (1–5 Likert), with optional free-text comments. Feedback is stored in `evaluation_feedback` and is visible to auditors.
-
-Evaluation proceeds only after faculty-guide and any required institutional approvals, using fictional vendor data.
+Reviewers can rate each scenario on completion, ease of use, clarity, traceability, and usefulness (1–5), with optional free-text comments stored in `evaluation_feedback`.
 
 ## Limitations & out of scope
 
-This is a demonstration prototype, not a production system. The following are intentionally out of scope at this stage:
+This is a hackathon showcase project, not a production enterprise deployment. The following are intentionally out of scope at this stage:
 - Integrations with procurement, identity, or ticketing systems
 - Multi-tenant production hardening and single sign-on (SAML/OIDC)
 - Threat-intel feeds and automated external data ingestion

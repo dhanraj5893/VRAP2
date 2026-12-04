@@ -18,7 +18,7 @@ export default async function ExceptionsPage() {
   return (
     <div className="mx-auto max-w-5xl space-y-6">
       <header>
-        <div className="text-[11px] font-medium uppercase tracking-[0.18em] text-teal-400/90">Risk acceptance</div>
+        <div className="text-[11px] font-medium uppercase tracking-[0.18em] text-zinc-400">Risk acceptance</div>
         <h1 className="font-display mt-1 text-2xl font-bold tracking-tight text-zinc-50">Exceptions register</h1>
         <p className="mt-1 text-[13px] text-zinc-500">
           Time-boxed risk acceptances with compensating controls. Expired exceptions must be renewed or retired — never silent.
@@ -37,7 +37,7 @@ export default async function ExceptionsPage() {
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-2">
-                    <Link href={`/vendors/${ex.vendorId}`} className="text-[14px] font-semibold text-zinc-100 hover:text-teal-300">{ex.title}</Link>
+                    <Link href={`/vendors/${ex.vendorId}`} className="text-[14px] font-semibold text-zinc-100 hover:text-white">{ex.title}</Link>
                     <Pill
                       label={expired ? "expired" : ex.status}
                       cls={cn({

@@ -31,7 +31,7 @@ export default async function AssessmentsPage() {
   return (
     <div className="mx-auto max-w-6xl space-y-6">
       <header>
-        <div className="text-[11px] font-medium uppercase tracking-[0.18em] text-teal-400/90">Workflow</div>
+        <div className="text-[11px] font-medium uppercase tracking-[0.18em] text-zinc-400">Workflow</div>
         <h1 className="font-display mt-1 text-2xl font-bold tracking-tight text-zinc-50">Assessments</h1>
         <p className="mt-1 text-[13px] text-zinc-500">
           Versioned questionnaire lifecycle: issued → responses → review → human decision → monitoring.
@@ -60,7 +60,7 @@ export default async function AssessmentsPage() {
                     <span className="w-10 shrink-0 font-mono text-[12px] font-semibold text-zinc-400">v{a.version}</span>
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-2">
-                        <span className="truncate text-[13.5px] font-medium text-zinc-100 group-hover:text-teal-300">{vendorName}</span>
+                        <span className="truncate text-[13.5px] font-medium text-zinc-100 group-hover:text-white">{vendorName}</span>
                         <AssessmentStatusPill status={a.status} />
                       </div>
                       <div className="mt-0.5 truncate text-[11.5px] text-zinc-500">{a.triggerReason ?? "Assessment"}</div>
@@ -71,7 +71,7 @@ export default async function AssessmentsPage() {
                       </div>
                       {a.decidedAt && <div className="text-zinc-600">decided {fmtDate(a.decidedAt)}</div>}
                     </div>
-                    <ArrowUpRight className="h-4 w-4 shrink-0 text-zinc-600 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-teal-300" />
+                    <ArrowUpRight className="h-4 w-4 shrink-0 text-zinc-600 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white" />
                   </Link>
                 );
               })}

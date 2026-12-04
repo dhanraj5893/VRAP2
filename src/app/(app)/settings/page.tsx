@@ -25,7 +25,7 @@ export default async function SettingsPage() {
   return (
     <div className="mx-auto max-w-4xl space-y-6">
       <header>
-        <div className="text-[11px] font-medium uppercase tracking-[0.18em] text-teal-400/90">
+        <div className="text-[11px] font-medium uppercase tracking-[0.18em] text-zinc-400">
           Scoring model configuration
         </div>
         <h1 className="font-display mt-1 text-2xl font-bold tracking-tight text-zinc-50">
@@ -59,7 +59,7 @@ export default async function SettingsPage() {
                     max="100"
                     step="1"
                     defaultValue={String(current)}
-                    className="w-20 rounded border border-white/10 bg-white/4 px-2 py-1.5 text-[12px] font-mono text-zinc-100 focus:border-teal-400 outline-none"
+                    className="w-20 rounded border border-white/10 bg-white/4 px-2 py-1.5 text-[12px] font-mono text-zinc-100 focus:border-white/35 outline-none"
                   />
                   <span className="ml-2 text-[11px] text-zinc-500">%</span>
                 </div>
@@ -82,7 +82,7 @@ export default async function SettingsPage() {
                 max="100"
                 step="1"
                 defaultValue={String(params.mitigationCap * 100)}
-                className="w-20 rounded border border-white/10 bg-white/4 px-2 py-1.5 text-[12px] font-mono text-zinc-100 focus:border-teal-400 outline-none"
+                className="w-20 rounded border border-white/10 bg-white/4 px-2 py-1.5 text-[12px] font-mono text-zinc-100 focus:border-white/35 outline-none"
               />
               <div className="text-[10px] text-zinc-500">Max residual reduction from controls</div>
             </div>
@@ -94,7 +94,7 @@ export default async function SettingsPage() {
                 min="0"
                 max="100"
                 defaultValue={String(params.tierModerate)}
-                className="w-20 rounded border border-white/10 bg-white/4 px-2 py-1.5 text-[12px] font-mono text-zinc-100 focus:border-teal-400 outline-none"
+                className="w-20 rounded border border-white/10 bg-white/4 px-2 py-1.5 text-[12px] font-mono text-zinc-100 focus:border-white/35 outline-none"
               />
               <div className="text-[10px] text-zinc-500">Inherent score ≥ this = moderate</div>
             </div>
@@ -106,7 +106,7 @@ export default async function SettingsPage() {
                 min="0"
                 max="100"
                 defaultValue={String(params.tierHigh)}
-                className="w-20 rounded border border-white/10 bg-white/4 px-2 py-1.5 text-[12px] font-mono text-zinc-100 focus:border-teal-400 outline-none"
+                className="w-20 rounded border border-white/10 bg-white/4 px-2 py-1.5 text-[12px] font-mono text-zinc-100 focus:border-white/35 outline-none"
               />
               <div className="text-[10px] text-zinc-500">Inherent score ≥ this = high</div>
             </div>
@@ -118,7 +118,7 @@ export default async function SettingsPage() {
                 min="0"
                 max="100"
                 defaultValue={String(params.tierCritical)}
-                className="w-20 rounded border border-white/10 bg-white/4 px-2 py-1.5 text-[12px] font-mono text-zinc-100 focus:border-teal-400 outline-none"
+                className="w-20 rounded border border-white/10 bg-white/4 px-2 py-1.5 text-[12px] font-mono text-zinc-100 focus:border-white/35 outline-none"
               />
               <div className="text-[10px] text-zinc-500">Inherent score ≥ this = critical</div>
             </div>
@@ -128,7 +128,7 @@ export default async function SettingsPage() {
             thresholds split inherent scores into low / moderate / high / critical.
           </p>
           <div className="mt-6">
-            <button className="rounded-lg bg-teal-400/10 px-4 py-2 text-[11.5px] font-medium text-teal-300 border border-teal-400/30 hover:bg-teal-400/20">
+            <button className="rounded-lg bg-white/[0.08] px-4 py-2 text-[11.5px] font-medium text-zinc-200 border border-white/15 hover:bg-white/15">
               Save scoring model
             </button>
           </div>

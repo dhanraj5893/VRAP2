@@ -11,7 +11,7 @@ import {
   Lock,
   Layers,
   Database,
-  BookOpenCheck,
+  ArrowRight,
   CheckCircle2,
   Info,
 } from "lucide-react";
@@ -33,7 +33,7 @@ const CAPABILITIES = [
 ];
 
 const ROLES = [
-  { role: "Administrator", who: "Dhanraj Rana", detail: "Full access: provisioning & password resets, scoring model, all reports, all modules.", tone: "border-teal-400/30 bg-teal-400/8 text-teal-300" },
+  { role: "Administrator", who: "Dhanraj Rana", detail: "Full access: provisioning & password resets, scoring model, all reports, all modules.", tone: "border-white/15 bg-zinc-200/8 text-zinc-200" },
   { role: "Reviewer", who: "Raj Jadav", detail: "Evidence verification, findings, actions, compliance records, monitoring, review rationale.", tone: "border-sky-400/30 bg-sky-400/8 text-sky-300" },
   { role: "Approver", who: "Chaitanya Nagre", detail: "Assessment decisions (approve / conditional / hold) and exception approvals. No intake or admin powers.", tone: "border-violet-400/30 bg-violet-400/8 text-violet-300" },
   { role: "Vendor representative", who: "Jenil Dalal (Nimbus)", detail: "Scoped strictly to their own vendor record: questionnaire responses and evidence registration only.", tone: "border-amber-400/30 bg-amber-400/8 text-amber-300" },
@@ -63,15 +63,15 @@ export default async function AboutPage() {
   return (
     <div className="mx-auto max-w-6xl space-y-6">
       <header>
-        <div className="text-[11px] font-medium uppercase tracking-[0.18em] text-teal-400/90">
-          About this portal
+        <div className="text-[11px] font-medium uppercase tracking-[0.18em] text-zinc-400">
+          Hackathon showcase
         </div>
         <h1 className="font-display mt-1 flex items-center gap-3 text-3xl font-bold tracking-tight text-zinc-50">
-          <ShieldCheck className="h-7 w-7 text-teal-300" strokeWidth={1.8} />
-          VRAP — Vendor Risk Assessment Portal
+          <ShieldCheck className="h-7 w-7 shrink-0 text-zinc-200" strokeWidth={1.8} />
+          <span>VRAP — Vendor Risk Assessment Portal</span>
         </h1>
         <p className="mt-2 max-w-3xl text-[13px] leading-relaxed text-zinc-400">
-          A traceable, risk-based third-party risk management (TPRM) prototype for vendor assessment and
+          A traceable, risk-based third-party risk management (TPRM) platform for vendor assessment and
           operational-resilience review. VRAP supports the complete vendor lifecycle — central inventory,
           tailored questionnaires, evidence tracking, explainable risk scoring, regulatory coverage,
           continuous monitoring, human approvals and audit reporting — under strict role-based access control.
@@ -79,15 +79,15 @@ export default async function AboutPage() {
       </header>
 
       {/* What it is */}
-      <Card>
+      <Card className="!p-0 overflow-hidden">
         <div className="border-b border-white/8 px-5 py-4">
-          <SectionTitle title="What VRAP does" hint="Core capabilities at a glance" />
+          <SectionTitle title="What VRAP does" hint="Core capabilities at a glance" className="mb-0" />
         </div>
-        <div className="grid gap-px overflow-hidden rounded-b-lg bg-white/5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-px bg-white/5 sm:grid-cols-2 lg:grid-cols-3">
           {CAPABILITIES.map((c) => (
-            <div key={c.title} className="bg-[#10161d] p-4">
-              <c.icon className="h-4.5 w-4.5 text-teal-300" strokeWidth={1.6} />
-              <div className="mt-2 text-[13px] font-semibold text-zinc-100">{c.title}</div>
+            <div key={c.title} className="bg-[#181818] p-5">
+              <c.icon className="h-4.5 w-4.5 text-zinc-200" strokeWidth={1.6} />
+              <div className="mt-2.5 text-[13px] font-semibold text-zinc-100">{c.title}</div>
               <div className="mt-1 text-[11.5px] leading-relaxed text-zinc-500">{c.detail}</div>
             </div>
           ))}
@@ -96,18 +96,19 @@ export default async function AboutPage() {
 
       <div className="grid gap-4 lg:grid-cols-5">
         {/* Roles */}
-        <Card className="lg:col-span-3">
+        <Card className="!p-0 flex flex-col lg:col-span-3">
           <div className="border-b border-white/8 px-5 py-4">
             <SectionTitle
               title="Who can do what"
               hint="Five roles, least privilege, enforced server-side"
-              right={<Link href="/access" className="text-[12px] font-medium text-teal-300 hover:text-teal-200">Admin view →</Link>}
+              right={user.role === "admin" ? <Link href="/access" className="shrink-0 text-[12px] font-medium text-zinc-200 hover:text-white">Admin view →</Link> : undefined}
+              className="mb-0"
             />
           </div>
-          <div className="divide-y divide-white/5 p-3">
+          <div className="flex-1 divide-y divide-white/5 px-5 py-2">
             {ROLES.map((r) => (
-              <div key={r.role} className="flex items-start gap-3 px-2 py-3">
-                <Pill label={r.role} cls={`${r.tone} mt-0.5 shrink-0 border text-[9.5px] px-2 py-1`} />
+              <div key={r.role} className="flex items-start gap-3 py-3">
+                <Pill label={r.role} cls={`${r.tone} mt-0.5 shrink-0 border text-[10px] px-2.5 py-0.5`} />
                 <div className="min-w-0">
                   <div className="text-[12.5px] font-medium text-zinc-100">{r.who}</div>
                   <div className="mt-0.5 text-[11.5px] leading-snug text-zinc-500">{r.detail}</div>
@@ -123,38 +124,37 @@ export default async function AboutPage() {
 
         {/* Tech + demo */}
         <div className="space-y-4 lg:col-span-2">
-          <Card>
+          <Card className="!p-0">
             <div className="border-b border-white/8 px-5 py-4">
-              <SectionTitle title="Built with" hint="Modern, boring, auditable technology" />
+              <SectionTitle title="Built with" hint="Full-stack architecture & security stack" className="mb-0" />
             </div>
-            <ul className="space-y-2 p-4">
+            <ul className="space-y-2.5 p-5">
               {STACK.map((s) => (
-                <li key={s} className="flex items-start gap-2 text-[12px] leading-snug text-zinc-400">
+                <li key={s} className="flex items-start gap-2.5 text-[12px] leading-snug text-zinc-400">
                   <Database className="mt-0.5 h-3.5 w-3.5 shrink-0 text-zinc-600" strokeWidth={1.6} />
-                  {s}
+                  <span>{s}</span>
                 </li>
               ))}
             </ul>
           </Card>
 
-          <Card className="border-teal-400/15">
+          <Card className="!p-0 border-white/10">
             <div className="border-b border-white/8 px-5 py-4">
-              <SectionTitle title="Trying the demo" hint="Sign in with role-based demo accounts" />
+              <SectionTitle title="Interactive walkthrough" hint="Explore role-based workflows live" className="mb-0" />
             </div>
-            <div className="space-y-2.5 p-4 text-[12px] leading-relaxed text-zinc-400">
+            <div className="space-y-3 p-5 text-[12px] leading-relaxed text-zinc-400">
               <p>
-                VRAP ships with a fictional dataset (8 vendors, 14 frameworks, 5 role personas). Demo
-                credentials are documented in the project <code className="rounded bg-white/6 px-1.5 py-0.5 font-mono text-[10.5px] text-teal-300">README.md</code> under
-                “Demo accounts”.
+                VRAP ships with a complete sample dataset (8 vendors, 14 frameworks, 5 role personas) so
+                you can test intake, evidence review, scoring, and human approvals end-to-end.
               </p>
               <p>
                 You are signed in as <span className="font-medium text-zinc-200">{user.name}</span> with the{" "}
                 <span className="font-medium text-zinc-200">{user.role}</span> role — the navigation and
                 available actions already reflect your permissions.
               </p>
-              <Link href="/roadmap" className="inline-flex items-center gap-1.5 text-[12px] font-medium text-teal-300 hover:text-teal-200">
-                <BookOpenCheck className="h-4 w-4" strokeWidth={1.8} />
-                See project status &amp; module roadmap
+              <Link href="/evaluation" className="inline-flex items-center gap-1.5 text-[12px] font-medium text-zinc-200 hover:text-white">
+                Try guided walkthrough scenarios
+                <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.8} />
               </Link>
             </div>
           </Card>
@@ -162,11 +162,11 @@ export default async function AboutPage() {
       </div>
 
       {/* Standards */}
-      <Card>
+      <Card className="!p-0">
         <div className="border-b border-white/8 px-5 py-4">
-          <SectionTitle title="Standards & regulatory coverage" hint="14 frameworks pre-catalogued and auto-mapped per vendor" />
+          <SectionTitle title="Standards & regulatory coverage" hint="14 frameworks pre-catalogued and auto-mapped per vendor" className="mb-0" />
         </div>
-        <div className="flex flex-wrap gap-2 p-4">
+        <div className="flex flex-wrap gap-2 p-5">
           {STANDARDS.map((s) => (
             <span key={s} className="rounded-lg border border-white/8 bg-white/4 px-3 py-1.5 text-[11.5px] text-zinc-300">
               {s}
@@ -177,19 +177,19 @@ export default async function AboutPage() {
 
       {/* Disclaimer */}
       <Card className="border-amber-400/15">
-        <div className="flex items-start gap-3 p-5">
+        <div className="flex items-start gap-3">
           <Info className="mt-0.5 h-5 w-5 shrink-0 text-amber-300" strokeWidth={1.8} />
           <div className="text-[12px] leading-relaxed text-zinc-400">
-            <div className="font-semibold text-amber-200/90">Demonstration prototype — not a compliance determination</div>
+            <div className="font-semibold text-amber-200/90">Live hackathon demo — human-in-the-loop governance</div>
             <p className="mt-1.5">
-              VRAP is built for evaluation and training with fictional data. No score, report or automated
+              VRAP uses sample vendor data for live demonstration. No score, report or automated
               output constitutes legal, regulatory or audit advice, a supplier approval, or a substitute for
               professional judgement. Every decision (approve, condition, hold) is made and recorded by a human,
               with rationale, in the audit trail.
             </p>
             <p className="mt-2 flex items-center gap-1.5 text-[11px] text-zinc-600">
-              <CheckCircle2 className="h-3.5 w-3.5" strokeWidth={1.8} />
-              VRAP v1.0 · Vendor Risk Assessment Portal · fictional demo dataset · built with Next.js
+              <CheckCircle2 className="h-3.5 w-3.5 shrink-0" strokeWidth={1.8} />
+              VRAP · Vendor Risk Assessment Portal · Hackathon Showcase · Built with Next.js
             </p>
           </div>
         </div>

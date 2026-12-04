@@ -35,7 +35,7 @@ export default async function VendorsPage({
     <div className="mx-auto max-w-6xl space-y-5">
       <header className="flex items-end justify-between">
         <div>
-          <div className="text-[11px] font-medium uppercase tracking-[0.18em] text-teal-400/90">Inventory</div>
+          <div className="text-[11px] font-medium uppercase tracking-[0.18em] text-zinc-400">Inventory</div>
           <h1 className="font-display mt-1 text-2xl font-bold tracking-tight text-zinc-50">Vendor register</h1>
           <p className="mt-1 text-[13px] text-zinc-500">{summaries.length} vendor{summaries.length === 1 ? "" : "s"} · linked to business services and assessments</p>
         </div>
@@ -94,7 +94,7 @@ export default async function VendorsPage({
                 {summaries.map((s) => (
                   <tr key={s.vendor.id} className="table-row border-b border-white/5 last:border-0">
                     <td className="px-5 py-3.5">
-                      <Link href={`/vendors/${s.vendor.id}`} className="font-medium text-zinc-100 hover:text-teal-300">
+                      <Link href={`/vendors/${s.vendor.id}`} className="font-medium text-zinc-100 hover:text-white">
                         {s.vendor.name}
                       </Link>
                       <div className="text-[11px] text-zinc-500">{s.vendor.category}</div>

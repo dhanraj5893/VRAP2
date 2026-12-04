@@ -53,7 +53,7 @@ export default async function ReportsPage() {
     <div className="mx-auto max-w-6xl space-y-6">
       {/* Header */}
       <header>
-        <div className="text-[11px] font-medium uppercase tracking-[0.18em] text-teal-400/90">
+        <div className="text-[11px] font-medium uppercase tracking-[0.18em] text-zinc-400">
           Reporting &amp; Analytics
         </div>
         <h1 className="font-display mt-1 text-2xl font-bold tracking-tight text-zinc-50">
@@ -71,7 +71,7 @@ export default async function ReportsPage() {
           label="Vendors Registered"
           value={totalVendors}
           sub="in portfolio"
-          icon={<Shield className="h-4 w-4 text-teal-300" />}
+          icon={<Shield className="h-4 w-4 text-zinc-200" />}
         />
         <KpiTile
           label="High / Critical Inherent"
@@ -201,7 +201,7 @@ export default async function ReportsPage() {
                     <td className="px-5 py-3">
                       <Link
                         href={`/vendors/${s.vendor.id}`}
-                        className="font-medium text-zinc-100 hover:text-teal-300"
+                        className="font-medium text-zinc-100 hover:text-white"
                       >
                         {s.vendor.name}
                       </Link>
@@ -266,7 +266,7 @@ export default async function ReportsPage() {
                     <td className="px-5 py-3">
                       <Link
                         href={`/reports/vendor/${s.vendor.id}`}
-                        className="inline-flex items-center gap-1.5 rounded-lg border border-teal-400/30 bg-teal-400/8 px-3 py-1.5 text-[11.5px] font-medium text-teal-300 transition-colors hover:border-teal-400/60 hover:bg-teal-400/15"
+                        className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-zinc-200/8 px-3 py-1.5 text-[11.5px] font-medium text-zinc-200 transition-colors hover:border-white/35 hover:bg-white/10"
                       >
                         <FileBarChart className="h-3.5 w-3.5" /> Open
                         <ChevronRight className="h-3 w-3 opacity-60" />
@@ -292,7 +292,7 @@ export default async function ReportsPage() {
               <div className="font-medium text-zinc-200">
                 {k.replace(/([A-Z])/g, " $1").replace(/^d/, "D")}
               </div>
-              <div className="mt-0.5 font-mono text-[11px] text-teal-300">
+              <div className="mt-0.5 font-mono text-[11px] text-zinc-200">
                 {(w * 100).toFixed(0)}% weight
               </div>
             </div>

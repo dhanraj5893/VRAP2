@@ -54,7 +54,7 @@ export default async function NewVendorPage() {
       </Link>
 
       <header>
-        <div className="text-[11px] font-medium uppercase tracking-[0.18em] text-teal-400/90">Module 1 · Intake</div>
+        <div className="text-[11px] font-medium uppercase tracking-[0.18em] text-zinc-400">Module 1 · Intake</div>
         <h1 className="font-display mt-1 text-2xl font-bold tracking-tight text-zinc-50">Vendor intake &amp; classification</h1>
         <p className="mt-1 text-[13px] text-zinc-500">
           Register the supplier, record exposure factors and map the business services that depend on them.
@@ -123,7 +123,7 @@ export default async function NewVendorPage() {
             <FactorSelect name="geographicExposure" label="Geographic exposure" weight={INHERENT_WEIGHTS.geographicExposure} defaultValue={2} help="Jurisdictional, concentration and third-country transfer considerations." />
           </div>
           <div className="mt-3 flex items-start gap-2 rounded-lg border border-white/6 bg-white/2 px-3 py-2.5 text-[11.5px] leading-relaxed text-zinc-500">
-            <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-teal-400" strokeWidth={1.8} />
+            <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-zinc-300" strokeWidth={1.8} />
             Dependency / concentration (15%) is derived automatically from the service mapping below:
             a primary provider with high concentration scores highest. Nothing is hidden.
           </div>

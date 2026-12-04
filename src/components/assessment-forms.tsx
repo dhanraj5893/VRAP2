@@ -49,7 +49,7 @@ export function AnswerRow({
             >
               {response === "na" ? "N/A" : response}
             </span>
-            {comment && <span className="text-[11.5px] italic text-zinc-500">“{comment}”</span>}
+            {comment && <span className="text-[11.5px] text-zinc-500">“{comment}”</span>}
             {effectiveStatus && <EvidencePill status={effectiveStatus} />}
           </>
         ) : (

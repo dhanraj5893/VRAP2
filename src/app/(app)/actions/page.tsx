@@ -32,7 +32,7 @@ export default async function ActionsPage({
   return (
     <div className="mx-auto max-w-6xl space-y-6">
       <header>
-        <div className="text-[11px] font-medium uppercase tracking-[0.18em] text-teal-400/90">Follow-up</div>
+        <div className="text-[11px] font-medium uppercase tracking-[0.18em] text-zinc-400">Follow-up</div>
         <h1 className="font-display mt-1 text-2xl font-bold tracking-tight text-zinc-50">Findings &amp; remediation actions</h1>
         <p className="mt-1 text-[13px] text-zinc-500">
           {openActions.length} open actions ({overdue.length} overdue) · {openFindings.length} open findings
@@ -65,7 +65,7 @@ export default async function ActionsPage({
                   <tr key={a.id} className="table-row border-b border-white/5 last:border-0">
                     <td className={cn("max-w-md px-5 py-3", a.status === "done" && "text-zinc-500 line-through")}>{a.title}</td>
                     <td className="px-3 py-3">
-                      <Link href={`/vendors/${a.vendorId}`} className="text-zinc-300 hover:text-teal-300">{vendorName}</Link>
+                      <Link href={`/vendors/${a.vendorId}`} className="text-zinc-300 hover:text-white">{vendorName}</Link>
                     </td>
                     <td className="px-3 py-3 text-zinc-400">{a.ownerName}</td>
                     <td className={cn("px-3 py-3 font-mono text-[11.5px]", isOverdue ? "text-rose-300" : "text-zinc-400")}>
@@ -103,7 +103,7 @@ export default async function ActionsPage({
             <div key={f.id} className="table-row flex flex-wrap items-center gap-3 px-5 py-3.5">
               <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-2">
-                  <Link href={`/vendors/${f.vendorId}`} className="text-[13px] font-medium text-zinc-100 hover:text-teal-300">{f.title}</Link>
+                  <Link href={`/vendors/${f.vendorId}`} className="text-[13px] font-medium text-zinc-100 hover:text-white">{f.title}</Link>
                   <SeverityPill severity={f.severity} />
                 </div>
                 <div className="mt-0.5 text-[11.5px] text-zinc-500">

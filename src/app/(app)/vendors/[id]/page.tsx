@@ -133,7 +133,7 @@ export default async function VendorDetailPage({ params }: { params: Promise<{ i
                   </span>
                 </div>
                 <div className="mt-1 h-1.5 rounded-full bg-white/5">
-                  <div className="h-1.5 rounded-full bg-teal-400/80" style={{ width: `${c.value}%` }} />
+                  <div className="h-1.5 rounded-full bg-zinc-200/80" style={{ width: `${c.value}%` }} />
                 </div>
                 <div className="mt-0.5 text-[10.5px] text-zinc-600">{c.inputLabel}</div>
               </div>
@@ -215,11 +215,11 @@ export default async function VendorDetailPage({ params }: { params: Promise<{ i
               <Link
                 key={a.id}
                 href={`/assessments/${a.id}`}
-                className="group flex items-center gap-4 rounded-lg border border-white/6 bg-white/2 px-4 py-3 transition-colors hover:border-teal-400/25"
+                className="group flex items-center gap-4 rounded-lg border border-white/6 bg-white/2 px-4 py-3 transition-colors hover:border-white/15"
               >
                 <span className="font-mono text-[12px] font-semibold text-zinc-300">v{a.version}</span>
                 <div className="min-w-0 flex-1">
-                  <div className="truncate text-[13px] font-medium text-zinc-100 group-hover:text-teal-300">
+                  <div className="truncate text-[13px] font-medium text-zinc-100 group-hover:text-white">
                     {a.triggerReason ?? "Assessment"}
                   </div>
                   <div className="mt-0.5 text-[11px] text-zinc-500">
@@ -228,7 +228,7 @@ export default async function VendorDetailPage({ params }: { params: Promise<{ i
                   </div>
                 </div>
                 <AssessmentStatusPill status={a.status} />
-                <ArrowUpRight className="h-4 w-4 text-zinc-600 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-teal-300" />
+                <ArrowUpRight className="h-4 w-4 text-zinc-600 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white" />
               </Link>
             ))}
           </div>
@@ -425,7 +425,7 @@ export default async function VendorDetailPage({ params }: { params: Promise<{ i
           )}
           {canManage && (
             <details className="no-print rounded-lg border border-white/6 bg-white/2 px-3.5 py-2.5">
-              <summary className="cursor-pointer text-[12px] font-medium text-teal-300">+ Add finding or action</summary>
+              <summary className="cursor-pointer text-[12px] font-medium text-zinc-200">+ Add finding or action</summary>
               <div className="mt-3 grid gap-3 md:grid-cols-2">
                 <form action={addFindingAction} className="space-y-2">
                   <input type="hidden" name="vendorId" value={vendor.id} />
@@ -484,7 +484,7 @@ export default async function VendorDetailPage({ params }: { params: Promise<{ i
             )}
             {canManage && (
               <details className="no-print mt-3 rounded-lg border border-white/6 bg-white/2 px-3.5 py-2.5">
-                <summary className="cursor-pointer text-[12px] font-medium text-teal-300">+ Propose exception</summary>
+                <summary className="cursor-pointer text-[12px] font-medium text-zinc-200">+ Propose exception</summary>
                 <form action={addExceptionAction} className="mt-3 space-y-2">
                   <input type="hidden" name="vendorId" value={vendor.id} />
                   <input name="title" required className="input !py-1.5 !text-[12px]" placeholder="Exception title" />
@@ -505,7 +505,7 @@ export default async function VendorDetailPage({ params }: { params: Promise<{ i
               <ol className="relative max-h-80 space-y-3.5 overflow-y-auto border-l border-white/8 pl-5 pr-2">
                 {trail.map((e) => (
                   <li key={e.id} className="relative">
-                    <span className="absolute -left-[26px] top-1 h-2.5 w-2.5 rounded-full border-2 border-[#10161d] bg-teal-400/70" />
+                    <span className="absolute -left-[26px] top-1 h-2.5 w-2.5 rounded-full border-2 border-[#10161d] bg-zinc-200/70" />
                     <div className="text-[12px] font-medium text-zinc-200">{e.action}</div>
                     <div className="mt-0.5 text-[11px] leading-snug text-zinc-500">{e.detail}</div>
                     <div className="mt-0.5 text-[10px] uppercase tracking-wider text-zinc-600">{e.actorName} · {fmtDate(e.createdAt)}</div>

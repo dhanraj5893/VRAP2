@@ -993,7 +993,7 @@ export async function generateReportAction(formData: FormData) {
     evidence: vendor ? `Evidence confidence report — ${vendor.vendor.name}` : "Evidence confidence report",
     findings: "Findings, actions & exceptions report",
     access: "Access control & RBAC report",
-    evaluation: "Prototype evaluation report",
+    evaluation: "Walkthrough & feedback report",
   };
   const snapshot = {
     generatedAt: new Date().toISOString(),
@@ -1090,7 +1090,7 @@ export async function submitEvaluationAction(formData: FormData) {
     "evaluation",
     taskId ?? 0,
     "Evaluation feedback recorded",
-    `${user.name} rated${task ? ` "${task.title}"` : " the prototype"}.`,
+    `${user.name} rated${task ? ` "${task.title}"` : " the walkthrough"}.`,
     user.id,
   );
   revalidatePath("/evaluation");

@@ -23,7 +23,7 @@ export default async function ServicesPage() {
   return (
     <div className="mx-auto max-w-6xl space-y-6">
       <header>
-        <div className="text-[11px] font-medium uppercase tracking-[0.18em] text-teal-400/90">Dependency map</div>
+        <div className="text-[11px] font-medium uppercase tracking-[0.18em] text-zinc-400">Dependency map</div>
         <h1 className="font-display mt-1 text-2xl font-bold tracking-tight text-zinc-50">Business services &amp; vendor dependencies</h1>
         <p className="mt-1 text-[13px] text-zinc-500">
           Vendor risk is prioritised by the services that depend on each supplier — concentration points are surfaced, not buried.
@@ -39,7 +39,7 @@ export default async function ServicesPage() {
               <div className="flex items-start justify-between gap-3">
                 <div>
                   <div className="flex items-center gap-2">
-                    <Network className="h-4 w-4 text-teal-400" strokeWidth={1.8} />
+                    <Network className="h-4 w-4 text-zinc-300" strokeWidth={1.8} />
                     <h3 className="font-display text-[15px] font-semibold text-zinc-100">{service.name}</h3>
                   </div>
                   <p className="mt-1 text-[12px] leading-snug text-zinc-500">{service.description}</p>
@@ -57,8 +57,8 @@ export default async function ServicesPage() {
                   <ul className="space-y-1.5">
                     {deps.map((d) => (
                       <li key={d.vs.id} className="flex items-center gap-2 text-[12.5px]">
-                        <span className={cn("h-1.5 w-1.5 rounded-full", d.vs.dependencyLevel === "primary" ? "bg-teal-400" : d.vs.dependencyLevel === "partial" ? "bg-sky-400" : "bg-zinc-500")} />
-                        <Link href={`/vendors/${d.vs.vendorId}`} className="font-medium text-zinc-200 hover:text-teal-300">{d.vendorName}</Link>
+                        <span className={cn("h-1.5 w-1.5 rounded-full", d.vs.dependencyLevel === "primary" ? "bg-zinc-200" : d.vs.dependencyLevel === "partial" ? "bg-sky-400" : "bg-zinc-500")} />
+                        <Link href={`/vendors/${d.vs.vendorId}`} className="font-medium text-zinc-200 hover:text-white">{d.vendorName}</Link>
                         <span className="text-[11px] text-zinc-500">
                           {d.vs.dependencyLevel}{d.vs.concentration != null ? ` · ~${d.vs.concentration}%` : ""}
                         </span>

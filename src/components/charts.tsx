@@ -13,9 +13,9 @@ import {
 } from "recharts";
 
 const tooltipStyle = {
-  backgroundColor: "#10161d",
+  backgroundColor: "#181818",
   border: "1px solid rgba(255,255,255,0.12)",
-  borderRadius: 8,
+  borderRadius: 10,
   fontSize: 12,
   color: "#e2e8f0",
 };
@@ -24,8 +24,8 @@ export function TierDistributionChart({ data }: { data: { name: string; value: n
   return (
     <ResponsiveContainer width="100%" height={190}>
       <BarChart data={data} margin={{ top: 8, right: 8, left: -22, bottom: 0 }}>
-        <XAxis dataKey="name" tick={{ fill: "#64748b", fontSize: 11 }} axisLine={false} tickLine={false} />
-        <YAxis allowDecimals={false} tick={{ fill: "#64748b", fontSize: 11 }} axisLine={false} tickLine={false} />
+        <XAxis dataKey="name" tick={{ fill: "#71717a", fontSize: 11 }} axisLine={false} tickLine={false} />
+        <YAxis allowDecimals={false} tick={{ fill: "#71717a", fontSize: 11 }} axisLine={false} tickLine={false} />
         <Tooltip contentStyle={tooltipStyle} cursor={{ fill: "rgba(255,255,255,0.04)" }} />
         <Bar dataKey="value" radius={[5, 5, 0, 0]} name="Vendors">
           {data.map((d, i) => (

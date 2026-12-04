@@ -7,7 +7,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   return (
     <div className="min-h-screen">
       <Sidebar user={user} logoutAction={logoutAction} />
-      <main className="ml-60 min-h-screen px-8 py-8">{children}</main>
+      <main className="mx-auto min-h-screen max-w-7xl px-4 pb-12 pt-6 sm:px-6 lg:px-8">{children}</main>
     </div>
   );
 }

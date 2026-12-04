@@ -18,13 +18,15 @@ export function SectionTitle({
   title,
   hint,
   right,
+  className,
 }: {
   title: string;
   hint?: string;
   right?: React.ReactNode;
+  className?: string;
 }) {
   return (
-    <div className="mb-4 flex items-start justify-between gap-4">
+    <div className={cn("mb-4 flex items-start justify-between gap-4", className)}>
       <div>
         <h2 className="font-display text-[15px] font-semibold tracking-tight text-zinc-100">{title}</h2>
         {hint ? <p className="mt-0.5 text-xs text-zinc-500">{hint}</p> : null}
@@ -122,7 +124,7 @@ export function ScoreDial({
 export function ProgressBar({ value, barClass }: { value: number; barClass?: string }) {
   return (
     <div className="h-1.5 w-full rounded-full bg-white/5">
-      <div className={cn("h-1.5 rounded-full", barClass ?? "bg-teal-400")} style={{ width: `${Math.min(100, Math.max(0, value))}%` }} />
+      <div className={cn("h-1.5 rounded-full", barClass ?? "bg-zinc-300")} style={{ width: `${Math.min(100, Math.max(0, value))}%` }} />
     </div>
   );
 }
@@ -148,7 +150,7 @@ export function KpiCard({
   tone?: "default" | "warn" | "danger" | "good";
 }) {
   const toneCls =
-    tone === "danger" ? "text-rose-300" : tone === "warn" ? "text-amber-300" : tone === "good" ? "text-emerald-300" : "text-zinc-100";
+    tone === "danger" ? "text-rose-300/90" : tone === "warn" ? "text-amber-300/90" : tone === "good" ? "text-emerald-300/90" : "text-zinc-100";
   return (
     <div className="card card-hover p-4">
       <div className="text-[11px] font-medium uppercase tracking-wider text-zinc-500">{label}</div>

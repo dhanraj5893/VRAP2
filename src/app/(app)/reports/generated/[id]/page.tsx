@@ -26,7 +26,7 @@ export default async function GeneratedReportPage({ params }: { params: Promise<
     <div className="mx-auto max-w-5xl space-y-6 no-print">
       <header className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-white/8 pb-4">
         <div>
-          <div className="text-[11px] font-medium uppercase tracking-[0.18em] text-teal-400/90">
+          <div className="text-[11px] font-medium uppercase tracking-[0.18em] text-zinc-400">
             Audit report
           </div>
           <h1 className="font-display mt-1 text-2xl font-bold tracking-tight text-zinc-50">
