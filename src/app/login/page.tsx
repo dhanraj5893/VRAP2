@@ -64,7 +64,7 @@ export default async function LoginPage({
               { title: "Evidence freshness", desc: "Confidence without auto-fail" },
               { title: "Least privilege", desc: "Five server-enforced roles" },
             ].map((item) => (
-              <div key={item.title} className="rounded-xl border border-white/8 bg-[#181818] p-3.5">
+              <div key={item.title} className="glass-surface rounded-2xl p-3.5">
                 <div className="flex items-center gap-1.5 text-[12px] font-medium text-zinc-200">
                   <CheckCircle2 className="h-3.5 w-3.5 text-zinc-400" strokeWidth={1.8} />
                   {item.title}
@@ -75,7 +75,7 @@ export default async function LoginPage({
           </div>
         </div>
 
-        <div className="w-full rounded-2xl border border-white/10 bg-[#181818] p-6 sm:p-8">
+        <div className="glass-surface w-full rounded-2xl p-6 sm:p-8">
           <div className="mb-6">
             <h2 className="font-display text-xl font-semibold tracking-tight text-zinc-100">Sign in</h2>
             <p className="mt-1 text-[12.5px] text-zinc-500">

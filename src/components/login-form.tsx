@@ -66,7 +66,7 @@ export function LoginForm({ loginAction }: { loginAction: (formData: FormData) =
                 setSelected(null);
               }}
               placeholder="dhanraj.rana@demo.vrap"
-              className="w-full rounded-xl border border-white/10 bg-[#1f1f1f] py-2.5 pl-10 pr-3.5 text-[13px] text-zinc-100 placeholder-zinc-600 outline-none transition-colors duration-300 focus:border-white/35 focus:bg-[#272727]"
+              className="input !rounded-xl !py-2.5 !pl-10 !pr-3.5"
             />
           </div>
         </div>
@@ -89,7 +89,7 @@ export function LoginForm({ loginAction }: { loginAction: (formData: FormData) =
                 setSelected(null);
               }}
               placeholder="••••••••"
-              className="w-full rounded-xl border border-white/10 bg-[#1f1f1f] py-2.5 pl-10 pr-3.5 text-[13px] text-zinc-100 placeholder-zinc-600 outline-none transition-colors duration-300 focus:border-white/35 focus:bg-[#272727]"
+              className="input !rounded-xl !py-2.5 !pl-10 !pr-3.5"
             />
           </div>
         </div>

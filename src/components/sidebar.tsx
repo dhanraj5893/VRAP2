@@ -88,7 +88,7 @@ export function Sidebar({
   return (
     <>
       <div className="sticky top-0 z-40 px-4 pt-3 sm:px-6 lg:px-8 no-print" ref={navRef}>
-        <header className="mx-auto flex max-w-7xl items-center justify-between gap-4 rounded-2xl border border-white/10 bg-[#181818]/85 px-4 py-2.5 backdrop-blur-xl">
+        <header className="glass-surface mx-auto flex max-w-7xl items-center justify-between gap-4 rounded-2xl px-4 py-2.5">
           {/* Brand */}
           <Link href="/" className="flex items-center gap-2.5 shrink-0">
             <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 bg-white/[0.06] text-zinc-100">
@@ -136,7 +136,7 @@ export function Sidebar({
                   <ChevronDown className={cn("h-3.5 w-3.5 transition-transform duration-300", openMenu === "gov" && "rotate-180")} />
                 </button>
                 {openMenu === "gov" && (
-                  <div className="absolute left-0 top-full mt-2 w-60 rounded-xl border border-white/10 bg-[#181818] p-1.5 shadow-2xl">
+                  <div className="glass-surface absolute left-0 top-full mt-2 w-60 rounded-2xl p-1.5">
                     {governance.map((item) => (
                       <Link
                         key={item.href}
@@ -172,7 +172,7 @@ export function Sidebar({
                   <ChevronDown className={cn("h-3.5 w-3.5 transition-transform duration-300", openMenu === "sys" && "rotate-180")} />
                 </button>
                 {openMenu === "sys" && (
-                  <div className="absolute right-0 top-full mt-2 w-56 rounded-xl border border-white/10 bg-[#181818] p-1.5 shadow-2xl">
+                  <div className="glass-surface absolute right-0 top-full mt-2 w-56 rounded-2xl p-1.5">
                     {system.map((item) => (
                       <Link
                         key={item.href}

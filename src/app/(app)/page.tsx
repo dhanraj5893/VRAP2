@@ -144,7 +144,7 @@ export default async function DashboardPage() {
       </header>
 
       {/* ================= UNIFIED METRIC RIBBON ================= */}
-      <section className="overflow-hidden rounded-2xl border border-white/8 bg-[#181818]">
+      <section className="glass-surface overflow-hidden rounded-2xl">
         <div className="grid grid-cols-2 divide-y divide-white/[0.06] sm:grid-cols-4 xl:grid-cols-7 xl:divide-y-0 xl:divide-x">
           {metrics.map((m) => (
             <div key={m.label} className="px-4 py-4">
@@ -162,9 +162,9 @@ export default async function DashboardPage() {
           <Link
             key={f.title}
             href={f.href}
-            className="group flex items-center gap-3.5 rounded-2xl border border-white/8 bg-[#181818] px-4 py-3.5 transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-white/20 hover:bg-[#1f1f1f]"
+            className="card card-hover group flex items-center gap-3.5 px-4 py-3.5"
           >
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/8 bg-[#1f1f1f] text-zinc-300">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/[0.05] text-zinc-200">
               <f.icon className="h-4 w-4" strokeWidth={1.8} />
             </div>
             <div className="min-w-0 flex-1">
