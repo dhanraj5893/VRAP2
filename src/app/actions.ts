@@ -226,6 +226,25 @@ export async function createVendorAction(formData: FormData) {
   redirect(`/vendors/${v.id}`);
 }
 
+export async function deleteVendorAction(formData: FormData) {
+  const user = await mustUser();
+  if (user.role !== "admin") throw new Error("Only administrators can delete vendors");
+  const vendorId = intOrNull(str(formData, "vendorId"));
+  if (!vendorId) throw new Error("Missing vendorId");
+
+  const existing = await db.query.vendors.findFirst({ where: eq(vendors.id, vendorId) });
+  if (!existing) redirect("/vendors");
+
+  // Detach any vendor-rep user accounts pointing to this vendor
+  await db.update(users).set({ vendorId: null }).where(eq(users.vendorId, vendorId));
+  await db.delete(vendors).where(eq(vendors.id, vendorId));
+  await audit("vendor", vendorId, "Vendor deleted", `${existing.name} (#${vendorId}) permanently removed by ${user.name}.`, user.id);
+
+  revalidatePath("/vendors");
+  revalidatePath("/");
+  redirect("/vendors");
+}
+
 async function createAssessmentInternal(vendorId: number, reason: string, actorId: number) {
   // Tailored questionnaire: pick the template matching the vendor's risk tier,
   // falling back to the generic template. Tier is derived from inherent factors.
