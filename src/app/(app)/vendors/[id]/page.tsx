@@ -14,7 +14,7 @@ import { asc } from "drizzle-orm";
 import {
   addActionItemAction, addExceptionAction, addFindingAction, addVendorServiceAction,
   deleteVendorAction, registerEvidenceAction, removeVendorServiceAction, reviewEvidenceAction,
-  triggerReassessmentAction, updateResilienceAction,
+  toggleAutoRenewalAction, triggerReassessmentAction, updateResilienceAction,
 } from "@/app/actions";
 import {
   AssessmentStatusPill, Card, EmptyState, EvidencePill, Pill, SectionTitle,
@@ -75,6 +75,11 @@ export default async function VendorDetailPage({ params }: { params: Promise<{ i
               <VendorStatusPill status={vendor.status} />
               {vendor.personalDataFlag && <Pill label="Processes personal data" cls="border-violet-400/30 bg-violet-400/10 text-violet-300" />}
               {vendor.aiUseFlag && <Pill label="AI in service" cls="border-sky-400/30 bg-sky-400/10 text-sky-300" />}
+              {vendor.contractAutoRenewal ? (
+                <Pill label="Auto-renewal enabled" cls="border-emerald-400/30 bg-emerald-400/10 text-emerald-300" />
+              ) : (
+                <Pill label="Auto-renewal disabled · Manual renewal" cls="border-amber-400/30 bg-amber-400/10 text-amber-300" />
+              )}
             </div>
             <p className="mt-1 text-[14.5px] text-zinc-500">{vendor.category} · {vendor.country}</p>
             <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-[13.5px] text-zinc-400">
@@ -86,6 +91,22 @@ export default async function VendorDetailPage({ params }: { params: Promise<{ i
             </div>
           </div>
           <div className="no-print flex flex-wrap items-center gap-2">
+            {canManage && (
+              <form action={toggleAutoRenewalAction}>
+                <input type="hidden" name="vendorId" value={vendor.id} />
+                <button
+                  type="submit"
+                  className={cn(
+                    "btn",
+                    vendor.contractAutoRenewal
+                      ? "border border-amber-500/30 bg-amber-500/10 text-amber-300 hover:bg-amber-500/20"
+                      : "border border-emerald-500/30 bg-emerald-500/10 text-emerald-300 hover:bg-emerald-500/20",
+                  )}
+                >
+                  {vendor.contractAutoRenewal ? "Disable auto-renewal" : "Enable auto-renewal"}
+                </button>
+              </form>
+            )}
             {canManage && (
               <form action={triggerReassessmentAction} className="flex items-center gap-2">
                 <input type="hidden" name="vendorId" value={vendor.id} />

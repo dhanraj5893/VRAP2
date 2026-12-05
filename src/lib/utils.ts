@@ -70,6 +70,7 @@ export const EVIDENCE_META: Record<string, { label: string; cls: string; dot: st
 export const ASSESSMENT_STATUS_META: Record<string, { label: string; cls: string }> = {
   draft: { label: "Draft", cls: "border-white/10 bg-white/[0.04] text-zinc-400" },
   issued: { label: "Issued", cls: "border-slate-400/20 bg-slate-400/[0.07] text-slate-300" },
+  query_raised: { label: "Query raised", cls: "border-violet-400/30 bg-violet-400/10 text-violet-300" },
   in_review: { label: "In review", cls: "border-indigo-400/20 bg-indigo-400/[0.06] text-indigo-300/90" },
   decision_pending: {
     label: "Decision pending",

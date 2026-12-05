@@ -39,6 +39,8 @@ export const businessServices = pgTable("business_services", {
   criticality: text("criticality").notNull().default("medium"),
   owner: text("owner").notNull().default(""),
   rtoHours: integer("rto_hours"),
+  // adequate benchmarking SLA window (days) for peer comparison of same-kind services
+  benchmarkWindowDays: integer("benchmark_window_days").notNull().default(30),
 });
 
 export const vendors = pgTable("vendors", {
@@ -66,6 +68,8 @@ export const vendors = pgTable("vendors", {
   // --- contract, privacy & exit tracking (DPDP / GDPR / DORA) ---
   contractStart: timestamp("contract_start", { mode: "date" }),
   contractEnd: timestamp("contract_end", { mode: "date" }),
+  // toggle to disable contract auto-renewal (true = auto-renews, false = disabled / manual renewal)
+  contractAutoRenewal: boolean("contract_auto_renewal").notNull().default(true),
   // not_signed | signed | na
   dpaStatus: text("dpa_status").notNull().default("not_signed"),
   // free-text list of personal-data categories processed (DPDP/GDPR scope)
@@ -134,13 +138,18 @@ export const assessments = pgTable("assessments", {
     .notNull()
     .references(() => questionTemplates.id),
   version: integer("version").notNull().default(1),
-  // draft | issued | in_review | decision_pending | approved |
+  // draft | issued | query_raised | in_review | decision_pending | approved |
   // conditionally_approved | on_hold | expired
   status: text("status").notNull().default("draft"),
   triggerReason: text("trigger_reason"),
   issuedAt: timestamp("issued_at", { mode: "date" }),
   dueAt: timestamp("due_at", { mode: "date" }),
   submittedAt: timestamp("submitted_at", { mode: "date" }),
+  // intermediate query / clarification step between submission and breach/review
+  queryNotes: text("query_notes").notNull().default(""),
+  queryRaisedAt: timestamp("query_raised_at", { mode: "date" }),
+  queryResponse: text("query_response").notNull().default(""),
+  queryResolvedAt: timestamp("query_resolved_at", { mode: "date" }),
   reviewerId: integer("reviewer_id"),
   reviewerRationale: text("reviewer_rationale"),
   decision: text("decision"), // approved | conditionally_approved | on_hold | rejected

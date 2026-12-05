@@ -98,7 +98,7 @@ export default async function NewVendorPage() {
               <label className="mb-1 block text-[13.5px] font-medium text-zinc-300">Notes</label>
               <textarea name="notes" rows={2} className="textarea" placeholder="Context, contract notes, prior incidents…" />
             </div>
-            <div className="flex items-center gap-6 md:col-span-2">
+            <div className="flex flex-wrap items-center gap-6 md:col-span-2">
               <label className="flex items-center gap-2 text-[13.5px] text-zinc-300">
                 <input type="checkbox" name="personalDataFlag" className="accent-teal-400" />
                 Processes personal data <span className="text-zinc-600">(DPDP screening flag)</span>
@@ -106,6 +106,10 @@ export default async function NewVendorPage() {
               <label className="flex items-center gap-2 text-[13.5px] text-zinc-300">
                 <input type="checkbox" name="aiUseFlag" className="accent-teal-400" />
                 Uses AI in service delivery <span className="text-zinc-600">(AI-governance flag)</span>
+              </label>
+              <label className="flex items-center gap-2 text-[13.5px] text-amber-300">
+                <input type="checkbox" name="disableAutoRenewal" className="accent-amber-400" />
+                Disable contract auto-renewal <span className="text-zinc-500">(require manual renewal sign-off)</span>
               </label>
             </div>
           </div>

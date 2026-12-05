@@ -5,7 +5,8 @@ import { requireUser, can } from "@/lib/auth";
 import { isServerlessDemo } from "@/db";
 import { getAssessmentBundle } from "@/lib/data";
 import {
-  decideAssessmentAction, sendForDecisionAction, submitAssessmentAction,
+  decideAssessmentAction, raiseAssessmentQueryAction, respondAssessmentQueryAction,
+  sendForDecisionAction, submitAssessmentAction,
 } from "@/app/actions";
 import { AnswerRow } from "@/components/assessment-forms";
 import { AssessmentStatusPill, Card, EmptyState, Pill, ScoreDial, SectionTitle, VendorStatusPill } from "@/components/ui";
@@ -14,7 +15,7 @@ import { cn, effectiveEvidenceStatus, fmtDate, daysFromNow } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
 
-const STEPS = ["issued", "in_review", "decision_pending", "approved"] as const;
+const STEPS = ["issued", "query_raised", "in_review", "decision_pending", "approved"] as const;
 
 export default async function AssessmentDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const user = await requireUser();
@@ -34,15 +35,17 @@ export default async function AssessmentDetailPage({ params }: { params: Promise
 
   const decided = ["approved", "conditionally_approved", "on_hold"].includes(assessment.status);
   const stepIdx = assessment.status === "approved" || assessment.status === "conditionally_approved"
-    ? 3
+    ? 4
     : assessment.status === "on_hold"
-      ? 3
+      ? 4
       : STEPS.indexOf(assessment.status as (typeof STEPS)[number]);
 
-  const vendorCanAnswer = !decided && ["issued", "draft"].includes(assessment.status) &&
+  const vendorCanAnswer = !decided && ["issued", "draft", "query_raised"].includes(assessment.status) &&
     (user.role === "admin" || (user.role === "vendor" && user.vendorId === vendor.id));
   const canReview = can(user, "review");
   const canDecide = can(user, "decide");
+  const canRespondQuery = assessment.status === "query_raised" &&
+    (user.role === "admin" || canReview || (user.role === "vendor" && user.vendorId === vendor.id));
 
   const evidenceOptions = evidence.map((e) => ({
     id: e.id,
@@ -91,8 +94,8 @@ export default async function AssessmentDetailPage({ params }: { params: Promise
 
         {/* lifecycle stepper */}
         <div className="mt-6 flex items-center gap-0 no-print">
-          {["Issued", "Responses & evidence", "In review", "Human decision"].map((label, i) => {
-            const state = assessment.status === "on_hold" && i === 3 ? "hold" : i < stepIdx ? "done" : i === stepIdx ? "current" : "todo";
+          {["Issued", "Query / clarification", "In review", "Decision pending", "Human decision"].map((label, i) => {
+            const state = assessment.status === "on_hold" && i === 4 ? "hold" : i < stepIdx ? "done" : i === stepIdx ? "current" : "todo";
             return (
               <div key={label} className="flex flex-1 items-center">
                 <div className="flex items-center gap-2">
@@ -109,12 +112,80 @@ export default async function AssessmentDetailPage({ params }: { params: Promise
                     {state === "hold" ? "On hold" : label}
                   </span>
                 </div>
-                {i < 3 && <div className={cn("mx-3 h-px flex-1", state === "done" ? "bg-white/[0.04]0" : "bg-white/10")} />}
+                {i < 4 && <div className={cn("mx-3 h-px flex-1", state === "done" ? "bg-white/25" : "bg-white/10")} />}
               </div>
             );
           })}
         </div>
       </header>
+
+      {/* Intermediate Query / Clarification Step (between Submission & Breach/Review) */}
+      {!decided && (canReview || assessment.status === "query_raised" || assessment.queryNotes) && (
+        <Card className="border-violet-400/25 bg-violet-500/[0.04]">
+          <SectionTitle
+            title="Query & clarification gate (pre-breach review)"
+            hint="Intermediate clarification step between submission and breach/non-compliance flagging."
+          />
+          {assessment.queryNotes && (
+            <div className="mb-3 rounded-xl border border-violet-400/20 bg-white/[0.03] p-3.5 text-[13.5px]">
+              <div className="text-[11.5px] font-semibold uppercase tracking-wider text-violet-300">
+                Reviewer query {assessment.queryRaisedAt ? `· ${fmtDate(assessment.queryRaisedAt)}` : ""}
+              </div>
+              <p className="mt-1 text-zinc-200">{assessment.queryNotes}</p>
+              {assessment.queryResponse && (
+                <div className="mt-2.5 border-t border-white/10 pt-2.5">
+                  <div className="text-[11.5px] font-semibold uppercase tracking-wider text-emerald-300">
+                    Vendor clarification {assessment.queryResolvedAt ? `· ${fmtDate(assessment.queryResolvedAt)}` : ""}
+                  </div>
+                  <p className="mt-1 text-zinc-300">{assessment.queryResponse}</p>
+                </div>
+              )}
+            </div>
+          )}
+
+          <div className="grid gap-3 md:grid-cols-2">
+            {canReview && assessment.status !== "query_raised" && (
+              <form action={raiseAssessmentQueryAction} className="space-y-2">
+                <input type="hidden" name="assessmentId" value={assessment.id} />
+                <label className="block text-[12.5px] font-medium text-zinc-300">
+                  Raise clarification query before flagging breach
+                </label>
+                <div className="flex gap-2">
+                  <input
+                    name="queryNotes"
+                    required
+                    placeholder="Ask vendor to clarify missing evidence or ambiguous control answer…"
+                    className="input flex-1"
+                  />
+                  <button type="submit" className="btn border border-violet-400/35 bg-violet-500/15 text-violet-200 hover:bg-violet-500/25 shrink-0">
+                    <ShieldQuestion className="h-3.5 w-3.5" /> Raise query
+                  </button>
+                </div>
+              </form>
+            )}
+
+            {canRespondQuery && (
+              <form action={respondAssessmentQueryAction} className="space-y-2">
+                <input type="hidden" name="assessmentId" value={assessment.id} />
+                <label className="block text-[12.5px] font-medium text-emerald-300">
+                  Submit clarification response (returns assessment to review)
+                </label>
+                <div className="flex gap-2">
+                  <input
+                    name="queryResponse"
+                    required
+                    placeholder="Provide clarification details or updated control context…"
+                    className="input flex-1"
+                  />
+                  <button type="submit" className="btn btn-primary shrink-0">
+                    <Send className="h-3.5 w-3.5" /> Submit clarification
+                  </button>
+                </div>
+              </form>
+            )}
+          </div>
+        </Card>
+      )}
 
       {/* Decision banner */}
       {decided && (

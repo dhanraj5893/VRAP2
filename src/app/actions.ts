@@ -7,6 +7,7 @@ import {
   assessments,
   auditEvents,
   auditReports,
+  businessServices,
   evaluationFeedback,
   evaluationTasks,
   evidence,
@@ -162,6 +163,7 @@ export async function createVendorAction(formData: FormData) {
       notes: str(formData, "notes"),
       contractStart: dateOrNull(str(formData, "contractStart")),
       contractEnd: dateOrNull(str(formData, "contractEnd")),
+      contractAutoRenewal: str(formData, "disableAutoRenewal") !== "on",
       dpaStatus: str(formData, "dpaStatus") || "not_signed",
       dataCategories: str(formData, "dataCategories"),
       crossBorder: str(formData, "crossBorder"),
@@ -243,6 +245,118 @@ export async function deleteVendorAction(formData: FormData) {
   revalidatePath("/vendors");
   revalidatePath("/");
   redirect("/vendors");
+}
+
+/* --------------------- auto-renewal / query / benchmark ------------------- */
+
+export async function toggleAutoRenewalAction(formData: FormData) {
+  const user = await mustUser();
+  if (!can(user, "intake")) throw new Error("Not permitted");
+  const vendorId = intOrNull(str(formData, "vendorId"));
+  if (!vendorId) throw new Error("Missing vendorId");
+
+  const existing = await db.query.vendors.findFirst({ where: eq(vendors.id, vendorId) });
+  if (!existing) throw new Error("Vendor not found");
+
+  const nextState = !existing.contractAutoRenewal;
+  await db
+    .update(vendors)
+    .set({ contractAutoRenewal: nextState })
+    .where(eq(vendors.id, vendorId));
+
+  await audit(
+    "vendor",
+    vendorId,
+    nextState ? "Auto-renewal enabled" : "Auto-renewal disabled",
+    `${existing.name}: contract auto-renewal ${nextState ? "enabled" : "disabled (manual renewal required)"} by ${user.name}.`,
+    user.id,
+  );
+
+  revalidatePath(`/vendors/${vendorId}`);
+  revalidatePath("/vendors");
+  revalidatePath("/monitoring");
+}
+
+export async function raiseAssessmentQueryAction(formData: FormData) {
+  const user = await mustUser();
+  if (!can(user, "review")) throw new Error("Not permitted");
+  const assessmentId = intOrNull(str(formData, "assessmentId"));
+  const queryNotes = str(formData, "queryNotes");
+  if (!assessmentId || !queryNotes) throw new Error("Assessment ID and query notes required");
+
+  await db
+    .update(assessments)
+    .set({
+      status: "query_raised",
+      queryNotes,
+      queryRaisedAt: new Date(),
+      queryResponse: "",
+      queryResolvedAt: null,
+    })
+    .where(eq(assessments.id, assessmentId));
+
+  await audit(
+    "assessment",
+    assessmentId,
+    "Query raised",
+    `Clarification query raised before breach/non-compliance decision: ${queryNotes}`,
+    user.id,
+  );
+
+  revalidatePath(`/assessments/${assessmentId}`);
+  revalidatePath("/assessments");
+}
+
+export async function respondAssessmentQueryAction(formData: FormData) {
+  const user = await mustUser();
+  if (!can(user, "answer") && !can(user, "review")) throw new Error("Not permitted");
+  const assessmentId = intOrNull(str(formData, "assessmentId"));
+  const queryResponse = str(formData, "queryResponse");
+  if (!assessmentId || !queryResponse) throw new Error("Assessment ID and response required");
+
+  await db
+    .update(assessments)
+    .set({
+      status: "in_review",
+      queryResponse,
+      queryResolvedAt: new Date(),
+    })
+    .where(eq(assessments.id, assessmentId));
+
+  await audit(
+    "assessment",
+    assessmentId,
+    "Query resolved",
+    `Clarification response submitted by ${user.name}: ${queryResponse}`,
+    user.id,
+  );
+
+  revalidatePath(`/assessments/${assessmentId}`);
+  revalidatePath("/assessments");
+}
+
+export async function updateServiceBenchmarkWindowAction(formData: FormData) {
+  const user = await mustUser();
+  if (!can(user, "intake")) throw new Error("Not permitted");
+  const serviceId = intOrNull(str(formData, "serviceId"));
+  const days = intOrNull(str(formData, "benchmarkWindowDays"));
+  if (!serviceId || !days) throw new Error("Service ID and benchmark window required");
+  const clamped = Math.max(7, Math.min(180, days));
+
+  await db
+    .update(businessServices)
+    .set({ benchmarkWindowDays: clamped })
+    .where(eq(businessServices.id, serviceId));
+
+  await audit(
+    "business_service",
+    serviceId,
+    "Benchmark window updated",
+    `Peer benchmarking SLA window updated to ${clamped} days by ${user.name}.`,
+    user.id,
+  );
+
+  revalidatePath("/services");
 }
 
 async function createAssessmentInternal(vendorId: number, reason: string, actorId: number) {

@@ -3,7 +3,7 @@ import { drizzle as drizzlePglite } from "drizzle-orm/pglite";
 import { PGlite } from "@electric-sql/pglite";
 import { Pool } from "pg";
 import * as schema from "./schema";
-import { DDL_STATEMENTS } from "./ensure-schema";
+import { DDL_STATEMENTS, ALTER_MIGRATIONS } from "./ensure-schema";
 import { seedData } from "./seed";
 
 /* -------------------------------------------------------------------------- */
@@ -85,8 +85,9 @@ if (usePglite) {
   db = drizzlePg(pool, { schema });
   if (!globalForDb.__arenaPgReady) {
     globalForDb.__arenaPgReady = (async () => {
-      // Fast path: if the users table already exists and has rows, skip DDL & seeding.
+      // Fast path: ensure incremental columns exist, then check if users table has rows.
       try {
+        await pool.query(ALTER_MIGRATIONS.join(";\n"));
         const existing = await db.select({ id: schema.users.id }).from(schema.users).limit(1);
         if (existing.length > 0) {
           globalForDb.__arenaPgSeeded = true;

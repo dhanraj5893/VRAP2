@@ -1,22 +1,26 @@
 import { NextResponse } from "next/server";
-import { reseedDatabase, usePgliteForVercel } from "@/db";
+import { reseedPglite, usePgliteForVercel } from "@/db";
+
+/* -------------------------------------------------------------------------- */
+/*  POST /api/seed                                                             */
+/*  (Re)seeds the PGlite database with the fictional demo dataset.             */
+/*  Intended for the Vercel demo deployment, where the in-memory PGlite        */
+/*  database is reset on each cold start and auto-seeded. Call this endpoint   */
+/*  to force a re-seed without redeploying.                                    */
+/* -------------------------------------------------------------------------- */
 
 export const dynamic = "force-dynamic";
 
-export async function POST(request: Request) {
+export async function POST() {
   if (!usePgliteForVercel) {
-    const token = process.env.SEED_TOKEN;
-    const auth = request.headers.get("authorization") ?? "";
-    if (!token || auth !== `Bearer ${token}`) {
-      return NextResponse.json(
-        { error: "Unauthorized: valid SEED_TOKEN bearer header required in PostgreSQL mode." },
-        { status: 401 },
-      );
-    }
+    return NextResponse.json(
+      { error: "Seeding via API is only available in PGlite mode." },
+      { status: 400 },
+    );
   }
 
   try {
-    await reseedDatabase();
+    await reseedPglite();
     return NextResponse.json({ ok: true, message: "Database reseeded." });
   } catch (err) {
     return NextResponse.json(

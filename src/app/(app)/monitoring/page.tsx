@@ -1,12 +1,10 @@
 import { redirect } from "next/navigation";
 import { requireUser, can } from "@/lib/auth";
 import { listMonitoring } from "@/lib/data";
-import { addIncidentAction, updateIncidentStatusAction, addSubProcessorAction, removeSubProcessorAction, raiseTriggerAction, resolveTriggerAction } from "@/app/actions";
+import { addIncidentAction, updateIncidentStatusAction, addSubProcessorAction, removeSubProcessorAction, raiseTriggerAction, resolveTriggerAction, toggleAutoRenewalAction } from "@/app/actions";
 import { SeverityPill, Card, SectionTitle, Pill } from "@/components/ui";
-import { db } from "@/db";
-import { vendors } from "@/db/schema";
-import { AlertTriangle, MoreHorizontal, Play } from "lucide-react";
-import { cn } from "@/lib/utils";
+import { AlertTriangle, MoreHorizontal, Play, RefreshCwOff } from "lucide-react";
+import { cn, fmtDate } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
 
@@ -23,6 +21,7 @@ export default async function MonitoringPage() {
   const openIncidents = incidents.filter((i) => i.inc.status !== "closed");
   const activeTriggers = triggers.filter((t) => t.trg.status === "open");
   const unsignedSubs = subProcessors.filter((s) => s.sp.dpaStatus !== "signed");
+  const manualRenewalVendors = vends.filter((v) => !v.contractAutoRenewal);
 
   return (
     <div className="mx-auto max-w-7xl space-y-6">
@@ -43,9 +42,55 @@ export default async function MonitoringPage() {
       <div className="grid gap-3 lg:grid-cols-4">
         <Stat card label="Open incidents" value={openIncidents.length} tone="danger" icon={<AlertTriangle className="h-4 w-4" />} />
         <Stat card label="Open triggers" value={activeTriggers.length} tone="warn" icon={<Play className="h-4 w-4" />} />
-        <Stat card label="Unsigned DPAs" value={unsignedSubs.length} tone="warn" icon={<MoreHorizontal className="h-4 w-4" />} />
-        <Stat card label="Sub-processors" value={subProcessors.length} tone="default" icon={<Play className="h-4 w-4" />} />
+        <Stat card label="Auto-renewal disabled" value={manualRenewalVendors.length} tone="warn" icon={<RefreshCwOff className="h-4 w-4" />} />
+        <Stat card label="Unsigned DPAs" value={unsignedSubs.length} tone="default" icon={<MoreHorizontal className="h-4 w-4" />} />
       </div>
+
+      {/* Contract Auto-Renewal & Expiry Governance */}
+      <Card>
+        <SectionTitle
+          title="Contract auto-renewal & expiration controls"
+          hint="Disable auto-renewal to require manual risk review before contract rollover."
+        />
+        <div className="grid gap-2.5 md:grid-cols-2 lg:grid-cols-3">
+          {vends.map((v) => (
+            <div
+              key={v.id}
+              className="flex items-center justify-between gap-3 rounded-xl border border-white/8 bg-white/[0.02] px-3.5 py-2.5"
+            >
+              <div className="min-w-0">
+                <a href={`/vendors/${v.id}`} className="block truncate text-[13.5px] font-medium text-zinc-100 hover:underline">
+                  {v.name}
+                </a>
+                <div className="mt-0.5 flex flex-wrap items-center gap-1.5 text-[11.5px] text-zinc-500">
+                  {v.contractAutoRenewal ? (
+                    <Pill label="Auto-renewal ON" cls="border-emerald-400/25 bg-emerald-400/10 text-emerald-300" />
+                  ) : (
+                    <Pill label="Auto-renewal OFF · Manual alert" cls="border-amber-400/30 bg-amber-400/10 text-amber-300" />
+                  )}
+                  {v.contractEnd && <span>Ends {fmtDate(v.contractEnd)}</span>}
+                </div>
+              </div>
+              {canManage && (
+                <form action={toggleAutoRenewalAction} className="shrink-0">
+                  <input type="hidden" name="vendorId" value={v.id} />
+                  <button
+                    type="submit"
+                    className={cn(
+                      "rounded-lg border px-2.5 py-1 text-[11.5px] font-medium transition-colors",
+                      v.contractAutoRenewal
+                        ? "border-amber-500/30 bg-amber-500/10 text-amber-300 hover:bg-amber-500/20"
+                        : "border-emerald-500/30 bg-emerald-500/10 text-emerald-300 hover:bg-emerald-500/20",
+                    )}
+                  >
+                    {v.contractAutoRenewal ? "Disable" : "Enable"}
+                  </button>
+                </form>
+              )}
+            </div>
+          ))}
+        </div>
+      </Card>
 
       <div className="grid gap-4 lg:grid-cols-3">
         {/* Incidents */}
