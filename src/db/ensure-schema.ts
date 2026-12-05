@@ -24,7 +24,8 @@ export const DDL_STATEMENTS: string[] = [
     description TEXT NOT NULL DEFAULT '',
     criticality TEXT NOT NULL DEFAULT 'medium',
     owner TEXT NOT NULL DEFAULT '',
-    rto_hours INTEGER
+    rto_hours INTEGER,
+    benchmark_window_days INTEGER NOT NULL DEFAULT 30
   )`,
   `CREATE TABLE IF NOT EXISTS vendors (
     id SERIAL PRIMARY KEY,
@@ -46,6 +47,7 @@ export const DDL_STATEMENTS: string[] = [
     next_reassessment_at TIMESTAMP,
     contract_start TIMESTAMP,
     contract_end TIMESTAMP,
+    contract_auto_renewal BOOLEAN NOT NULL DEFAULT true,
     dpa_status TEXT NOT NULL DEFAULT 'not_signed',
     data_categories TEXT NOT NULL DEFAULT '',
     cross_border TEXT NOT NULL DEFAULT '',
@@ -93,6 +95,10 @@ export const DDL_STATEMENTS: string[] = [
     issued_at TIMESTAMP,
     due_at TIMESTAMP,
     submitted_at TIMESTAMP,
+    query_notes TEXT NOT NULL DEFAULT '',
+    query_raised_at TIMESTAMP,
+    query_response TEXT NOT NULL DEFAULT '',
+    query_resolved_at TIMESTAMP,
     reviewer_id INTEGER,
     reviewer_rationale TEXT,
     decision TEXT,
@@ -293,4 +299,14 @@ export const DDL_STATEMENTS: string[] = [
   `ALTER TABLE questions ADD COLUMN IF NOT EXISTS control_ref TEXT NOT NULL DEFAULT ''`,
   `ALTER TABLE evidence ADD COLUMN IF NOT EXISTS standard_ref TEXT NOT NULL DEFAULT ''`,
   `ALTER TABLE findings ADD COLUMN IF NOT EXISTS standard_ref TEXT NOT NULL DEFAULT ''`,
+];
+
+/** Idempotent column migrations for existing PostgreSQL databases. */
+export const ALTER_MIGRATIONS: string[] = [
+  `ALTER TABLE vendors ADD COLUMN IF NOT EXISTS contract_auto_renewal BOOLEAN NOT NULL DEFAULT true`,
+  `ALTER TABLE business_services ADD COLUMN IF NOT EXISTS benchmark_window_days INTEGER NOT NULL DEFAULT 30`,
+  `ALTER TABLE assessments ADD COLUMN IF NOT EXISTS query_notes TEXT NOT NULL DEFAULT ''`,
+  `ALTER TABLE assessments ADD COLUMN IF NOT EXISTS query_raised_at TIMESTAMP`,
+  `ALTER TABLE assessments ADD COLUMN IF NOT EXISTS query_response TEXT NOT NULL DEFAULT ''`,
+  `ALTER TABLE assessments ADD COLUMN IF NOT EXISTS query_resolved_at TIMESTAMP`,
 ];
